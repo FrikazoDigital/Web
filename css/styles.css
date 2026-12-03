@@ -33,7 +33,7 @@
 	--top10-badge-scale: 0.9;
 	
 	/* Velocidad del Banner ANIMADO*/
-	--movie-banner-duration: 400s;
+	--movie-banner-duration: 350s;
 }
 
 
@@ -312,9 +312,9 @@ button {
 
 .clear-filters {
     padding: 9px 16px;
-    border: 1px solid #1976D2;
+    border: 1px solid #B52A36;
     border-radius: 7px;
-    background: linear-gradient(135deg, #2196F3, #075BFF);
+    background: linear-gradient(135deg, #F44336, #C62828);
     color: #FFFFFF;
     font-weight: 900;
     cursor: pointer;
@@ -350,7 +350,7 @@ button {
 
 .clear-filters:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.35);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.35);
 }
 
 .filters-container {
@@ -1564,6 +1564,7 @@ button {
 .filters-actions {
     display: flex;
     align-items: center;
+	justify-content: flex-end;
     gap: 10px;
     flex-wrap: wrap;
 }
@@ -4231,6 +4232,220 @@ button {
     .fullscreen-toggle {
         opacity: 0.8;
     }
+}
+
+/* Desplegable de filtros */
+.filters-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.filters-toggle-row {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.toggle-filters-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 9px 16px;
+
+    border: 1px solid #4B5563;
+    border-radius: 7px;
+
+    background: linear-gradient(135deg, #4B5563, #1F2937);
+    color: #FFFFFF;
+
+    font: inherit;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.toggle-filters-button:hover {
+    background: linear-gradient(135deg, #374151, #111827);
+    border-color: #6B7280;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.toggle-filters-button svg {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.25s ease;
+}
+
+/* Cuando los filtros están contraídos */
+.toggle-filters-button[aria-expanded="false"] svg {
+    transform: rotate(-90deg);
+}
+
+/* Ocultar el contenido de filtros */
+.filters-container.filters-collapsed {
+    display: none;
+}
+
+/* Separación de los botones de navegación */
+.filters-actions {
+    margin-bottom: 15px;
+}
+
+/* Encabezado de Explorar catálogo */
+.filters-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* Botón desplegable alineado a la derecha */
+.filters-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 600px) {
+    .filters-heading {
+        gap: 8px;
+    }
+
+    .toggle-filters-button {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+}
+
+/* =========================================================
+   ENCABEZADO DE RESULTADOS DEL CATÁLOGO
+   ========================================================= */
+
+.results-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+/* Primera fila: título y selector */
+.results-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+}
+
+.results-title-row h3 {
+    margin: 0;
+}
+
+/* Segunda fila: información y página */
+.results-info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+}
+
+.results-info-row p {
+    margin: 0;
+}
+
+.view-indicator {
+    flex-shrink: 0;
+    text-align: right;
+}
+
+/* Selector de información de las tarjetas */
+.movie-meta-selector {
+    max-width: 180px;
+    min-width: 130px;
+    flex-shrink: 0;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+
+    .results-heading {
+        gap: 12px;
+    }
+
+    .results-title-row {
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .results-title-row h3 {
+        flex: 1 1 100%;
+    }
+
+    .movie-meta-selector {
+        width: 100%;
+        max-width: none;
+    }
+
+    .results-info-row {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    .results-info-row p {
+        flex: 1 1 100%;
+    }
+
+    .view-indicator {
+        width: 100%;
+        text-align: left;
+    }
+}
+
+/* =========================================================
+   ESTILO GENERAL DE LOS FILTROS Y SELECTORES
+   ========================================================= */
+
+.multi-filter-button,
+#sortFilter,
+#movieMetaSelector {
+    background: linear-gradient(135deg, #4B5563, #1F2937);
+    border: 1px solid #4B5563;
+    color: #FFFFFF;
+}
+
+/* EFECTO AL PASAR EL CURSOR */
+
+.multi-filter-button:hover,
+#sortFilter:hover,
+#movieMetaSelector:hover {
+    background: linear-gradient(135deg, #374151, #111827);
+    border-color: #6B7280;
+}
+
+/* OPCIONES DE LOS SELECTORES NATIVOS */
+
+#sortFilter option,
+#movieMetaSelector option {
+    background: #1F2937;
+    color: #FFFFFF;
+}
+
+/* ANCHO FLEXIBLE DEL SELECTOR DE INFORMACIÓN */
+
+#movieMetaSelector {
+    width: max-content;
+    min-width: max-content;
+    max-width: none;
+    flex-shrink: 0;
 }
 
 

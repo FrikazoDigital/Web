@@ -201,58 +201,82 @@
 
         <!-- FILTROS -->
         <section class="filters-section">
+			
+			<div class="filters-actions">
 
+				<!-- MI COLECCIÓN -->
+				<button
+					type="button"
+					id="myCollectionButton"
+					class="my-collection-button"
+				>
+					<!--<svg viewBox="0 0 24 24" aria-hidden="true">
+						<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+						<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+						<path d="M8 7h8"/>
+						<path d="M8 11h8"/>
+					</svg>-->
+					📚 Mi Colección
+				</button>
+
+				<!-- TOP 10 -->
+				<button
+					type="button"
+					id="top10Button"
+					class="top10-button"
+				>
+					🥇 TOP 10
+				</button>
+
+				<!-- PELÍCULAS ALEATORIAS -->
+				<button
+					type="button"
+					id="randomMoviesButton"
+					class="random-movies-button"
+				>
+					🎲 ¿Qué veré hoy?
+				</button>
+
+				<!-- CARRITO -->
+				<button
+					type="button"
+					id="cartButton"
+					class="cart-button"
+				>
+					🛒 Carrito (<span id="cartCount">0</span>)
+				</button>
+
+			</div>
+			
             <div class="filters-heading">
 				<h3>Explorar catálogo</h3>
-
-				<div class="filters-actions">
-
-					<!-- MI COLECCIÓN -->
+				
+				<div class="filters-toggle-row">
 					<button
+						id="toggleFiltersButton"
+						class="toggle-filters-button"
 						type="button"
-						id="myCollectionButton"
-						class="my-collection-button"
+						aria-expanded="true"
+						aria-controls="filtersContainer"
 					>
-						<!--<svg viewBox="0 0 24 24" aria-hidden="true">
-							<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-							<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
-							<path d="M8 7h8"/>
-							<path d="M8 11h8"/>
-						</svg>-->
-						📚 Mi Colección
-					</button>
+						<span id="toggleFiltersText">Ocultar filtros</span>
 
-					<!-- TOP 10 -->
-					<button
-						type="button"
-						id="top10Button"
-						class="top10-button"
-					>
-						🥇 TOP 10
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path
+								d="m6 9 6 6 6-6"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							/>
+						</svg>
 					</button>
-
-					<!-- PELÍCULAS ALEATORIAS -->
-					<button
-						type="button"
-						id="randomMoviesButton"
-						class="random-movies-button"
-					>
-						🎲 ¿Qué veré hoy?
-					</button>
-
-					<!-- CARRITO -->
-					<button
-						type="button"
-						id="cartButton"
-						class="cart-button"
-					>
-						🛒 Carrito (<span id="cartCount">0</span>)
-					</button>
-
 				</div>
+				
 			</div>
-
-            <div class="filters-container">
+			
+            <div id="filtersContainer" class="filters-container">
 
                 <div class="filter-group">
 					<label>Género</label>
@@ -364,23 +388,12 @@
 				<!-- SELECTOR DE INFORMACIÓN Y BOTÓN LIMPIAR FILTROS -->
 				<div class="clear-filters-container">
 
-					<select
-						id="movieMetaSelector"
-						class="movie-meta-selector"
-						title="Información que se mostrará en las tarjetas"
-					>
-						<option value="Idioma">Idioma</option>
-						<option value="Duracion">Duración</option>
-						<option value="Calidad Visual">Calidad Visual</option>
-						<option value="Tamaño">Tamaño</option>
-					</select>
-
 					<button
 						type="button"
 						id="clearFilters"
 						class="clear-filters"
 					>
-						Limpiar Filtros
+						🗑️ Limpiar Filtros
 					</button>
 
 				</div>
@@ -745,19 +758,38 @@
 
             <div class="results-heading">
 
-                <div>
-                    <h3 id="resultsTitle">Resultados en el Catálogo</h3>
+				<!-- PRIMERA FILA -->
+				<div class="results-title-row">
 
-                    <p id="resultsInfo">
-                        Preparando catálogo...
-                    </p>
-                </div>
+					<h3 id="resultsTitle">Resultados en el Catálogo</h3>
 
-                <div class="view-indicator">
-                    <span id="currentPageInfo"></span>
-                </div>
+					<select
+						id="movieMetaSelector"
+						class="movie-meta-selector"
+						title="Información que se mostrará en las tarjetas"
+					>
+						<option value="Idioma">Mostrar Idioma</option>
+						<option value="Duracion">Mostrar Duración</option>
+						<option value="Calidad Visual">Mostrar Calidad Visual</option>
+						<option value="Tamaño">Mostrar Tamaño</option>
+					</select>
 
-            </div>
+				</div>
+
+				<!-- SEGUNDA FILA -->
+				<div class="results-info-row">
+
+					<p id="resultsInfo">
+						Preparando catálogo...
+					</p>
+
+					<div class="view-indicator">
+						<span id="currentPageInfo"></span>
+					</div>
+
+				</div>
+
+			</div>
 
 
             <!-- ESTADO DE CARGA -->

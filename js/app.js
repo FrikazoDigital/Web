@@ -150,6 +150,12 @@
 
 		filtersContainer: document.querySelector(".filters-container"),
 		catalogSection: document.querySelector(".catalog-section"),
+		
+		filtersHeading: document.querySelector(".filters-heading"),
+		collectionHeading: document.querySelector(".collection-heading"),
+		filtersToggleRow: document.querySelector(".filters-toggle-row"),
+		toggleFiltersButton: document.getElementById("toggleFiltersButton"),
+		toggleFiltersText: document.getElementById("toggleFiltersText"),
 
         detailModal: document.getElementById("detailModal"),
         modalOverlay: document.getElementById("modalOverlay"),
@@ -2161,6 +2167,8 @@
 			// RESTAURAR ELEMENTOS DEL CATÁLOGO
 
 			elements.heroSection.hidden = false;
+			elements.filtersHeading.hidden = false;
+
 			elements.myCollectionButton.hidden = false;
 			elements.cartButton.hidden = false;
 			elements.randomMoviesButton.hidden = false;
@@ -2191,6 +2199,8 @@
 		// OCULTAR ELEMENTOS QUE NO SE UTILIZAN EN ESTA VISTA
 
 		elements.heroSection.hidden = true;
+		elements.filtersHeading.hidden = true;
+
 		elements.myCollectionButton.hidden = true;
 		elements.cartButton.hidden = true;
 		elements.randomMoviesButton.hidden = true;
@@ -2975,6 +2985,9 @@
 
 		isTop10View = !isTop10View;
 
+		const filtersActions =
+			elements.filtersSection.querySelector(".filters-actions");
+
 		if (isTop10View) {
 
 			// Limpiar búsquedas y filtros anteriores.
@@ -3002,19 +3015,16 @@
 
 			elements.sortFilter.value = "date-desc";
 
-			// Ocultar buscador y filtros.
+			// Ocultar buscador, filtros y encabezado.
 			elements.heroSection.hidden = true;
 			elements.filtersContainer.hidden = true;
+			elements.filtersHeading.hidden = true;
 
-			// Ocultar botones de otras secciones,
-			// conservando el botón TOP 10 para poder regresar.
-			elements.filtersSection
-				.querySelectorAll(".filters-heading button")
-				.forEach(button => {
-					if (button !== elements.top10Button) {
-						button.hidden = true;
-					}
-				});
+			// Ocultar los botones de otras secciones.
+			// Mantener únicamente el botón TOP 10.
+			filtersActions.querySelectorAll("button").forEach(button => {
+				button.hidden = button !== elements.top10Button;
+			});
 
 			// Mostrar únicamente el TOP 10.
 			filteredMovies = getTop10Movies();
@@ -3029,16 +3039,15 @@
 			elements.top10Button.textContent = "🥇 TOP 10";
 			elements.top10Button.classList.remove("active");
 
-			// Restaurar buscador y filtros.
+			// Restaurar buscador, filtros y encabezado.
 			elements.heroSection.hidden = false;
 			elements.filtersContainer.hidden = false;
+			elements.filtersHeading.hidden = false;
 
 			// Restaurar botones de las demás secciones.
-			elements.filtersSection
-				.querySelectorAll(".filters-heading button")
-				.forEach(button => {
-					button.hidden = false;
-				});
+			filtersActions.querySelectorAll("button").forEach(button => {
+				button.hidden = false;
+			});
 
 			setTop10ControlsDisabled(false);
 
@@ -3558,7 +3567,31 @@
 
     }
 
+	
+	// =====================================================
+	// MOSTRAR Y OCULTAR FILTROS
+	// =====================================================
 
+	function toggleFilters() {
+
+		const isExpanded =
+			elements.toggleFiltersButton.getAttribute("aria-expanded") === "true";
+
+		elements.filtersContainer.classList.toggle(
+			"filters-collapsed",
+			isExpanded
+		);
+
+		elements.toggleFiltersButton.setAttribute(
+			"aria-expanded",
+			String(!isExpanded)
+		);
+
+		elements.toggleFiltersText.textContent =
+			isExpanded ? "Mostrar Filtros" : "Ocultar Filtros";
+
+	}
+	
     // =====================================================
     // MOSTRAR CATÁLOGO
     // =====================================================
@@ -4143,22 +4176,32 @@
     // =====================================================
 
     function openMyCollection() {
+
 		if (isRandomMoviesView) toggleRandomMovies();
 		if (isTop10View) toggleTop10();
 
+		// Mantener visible la sección de filtros.
 		elements.filtersSection.hidden = false;
-		elements.filtersSection.querySelector(".filters-heading").hidden = true;
 
+		// Mantener visible el encabezado "Explorar catálogo".
+		elements.filtersHeading.hidden = false;
+
+		// Ocultar únicamente los botones de navegación.
+		elements.filtersSection.querySelector(".filters-actions").hidden = true;
+
+		// Cambiar las secciones visibles.
 		elements.catalogSection.hidden = true;
 		elements.myCollectionSection.hidden = false;
-		
+
 		currentCollectionType = "favorites";
+
 		filterMovies();
 
 		elements.myCollectionSection.scrollIntoView({
 			behavior: "smooth",
 			block: "start"
 		});
+
 	}
 
 
@@ -4167,19 +4210,29 @@
     // =====================================================
 
     function closeMyCollection() {
+
 		elements.collectionImportFeedback.hidden = true;
+
 		elements.myCollectionSection.hidden = true;
+
+		// Restaurar el encabezado "Explorar catálogo".
+		elements.filtersHeading.hidden = false;
+
+		// Restaurar los botones de navegación.
+		elements.filtersSection.querySelector(".filters-actions").hidden = false;
+
+		// Mostrar nuevamente el catálogo.
 		elements.filtersSection.hidden = false;
-		elements.filtersSection.querySelector(".filters-heading").hidden = false;
 		elements.catalogSection.hidden = false;
-		
+
 		// Actualizar el catálogo con los datos actuales de Mi Colección.
 		filterMovies();
-		
+
 		elements.filtersSection.scrollIntoView({
 			behavior: "smooth",
 			block: "start"
 		});
+
 	}
 	
     function openDetails(movie) {
@@ -5008,6 +5061,11 @@
 		connectRandomFilterEvents();
 		
 		connectMovieBannerEvents();
+		
+		elements.toggleFiltersButton.addEventListener(
+			"click",
+			toggleFilters
+		);
 
 		elements.randomMoviesButton.addEventListener(
 			"click",
