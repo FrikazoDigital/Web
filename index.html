@@ -18,9 +18,45 @@
     <!-- Aplicación -->
     <script src="js/drive.js" defer></script>
     <script src="js/app.js" defer></script>
+	<script src="js/fullscreen.js" defer></script>
 </head>
 
 <body>
+	
+	<!-- BOTÓN DE PANTALLA COMPLETA -->
+    <button
+        type="button"
+        id="fullscreenToggle"
+        class="fullscreen-toggle"
+        aria-label="Activar pantalla completa"
+        title="Activar pantalla completa"
+        hidden
+    >
+        <!-- ICONO: ACTIVAR PANTALLA COMPLETA -->
+        <svg
+            id="fullscreenEnterIcon"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+        >
+            <path d="M8 3H5a2 2 0 0 0-2 2v3"/>
+            <path d="M16 3h3a2 2 0 0 1 2 2v3"/>
+            <path d="M3 16v3a2 2 0 0 0 2 2h3"/>
+            <path d="M21 16v3a2 2 0 0 1-2 2h-3"/>
+        </svg>
+
+        <!-- ICONO: SALIR DE PANTALLA COMPLETA -->
+        <svg
+            id="fullscreenExitIcon"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            hidden
+        >
+            <path d="M8 3v5H3"/>
+            <path d="M16 3v5h5"/>
+            <path d="M3 16h5v5"/>
+            <path d="M21 16h-5v5"/>
+        </svg>
+    </button>
 	
 	<!-- VISOR AMPLIADO DE POSTER -->
 	<div id="posterViewer" class="poster-viewer">

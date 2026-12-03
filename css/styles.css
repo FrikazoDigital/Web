@@ -4153,6 +4153,81 @@ button {
         0 0 25px rgba(255, 0, 120, 0.8);
 }
 
+/* =========================================================
+   BOTÓN DE PANTALLA COMPLETA
+   ========================================================= */
+
+.fullscreen-toggle {
+    position: fixed;
+
+    top: calc(14px + env(safe-area-inset-top, 0px));
+    right: calc(14px + env(safe-area-inset-right, 0px));
+
+    z-index: 9998;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    background: rgba(20, 24, 32, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+
+    color: #FFFFFF;
+
+    cursor: pointer;
+
+    opacity: 0.65;
+
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    transition:
+        opacity 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.fullscreen-toggle svg {
+    width: 21px;
+    height: 21px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.fullscreen-toggle:hover,
+.fullscreen-toggle:focus-visible {
+    opacity: 1;
+    background: rgba(20, 24, 32, 0.92);
+    border-color: rgba(229, 161, 43, 0.75);
+}
+
+.fullscreen-toggle:active {
+    transform: scale(0.92);
+}
+
+.fullscreen-toggle:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* Mayor visibilidad en dispositivos táctiles */
+@media (hover: none) {
+    .fullscreen-toggle {
+        opacity: 0.8;
+    }
+}
+
 
 
 
