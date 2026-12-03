@@ -5505,7 +5505,12 @@
         configureBrand();
 		
 		loadMovieMetaPreference();
-
+		
+		// Iniciar con los filtros ocultos.
+		elements.filtersContainer.classList.add("filters-collapsed");
+		elements.toggleFiltersButton.setAttribute("aria-expanded", "false");
+		elements.toggleFiltersText.textContent = "Mostrar Filtros";
+		
         connectEvents();
 
         try {
