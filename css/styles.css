@@ -4206,6 +4206,10 @@ button {
     stroke-linejoin: round;
 }
 
+.fullscreen-toggle svg[hidden] {
+    display: none !important;
+}
+
 .fullscreen-toggle:hover,
 .fullscreen-toggle:focus-visible {
     opacity: 1;

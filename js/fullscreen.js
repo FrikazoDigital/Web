@@ -49,22 +49,25 @@
         // Actualizar el botón según el estado actual
         const updateFullscreenButton = () => {
 
-            const isFullscreen = Boolean(getFullscreenElement());
+			const isFullscreen = Boolean(getFullscreenElement());
 
-            enterIcon.hidden = isFullscreen;
-            exitIcon.hidden = !isFullscreen;
+			enterIcon.hidden = false;
+			exitIcon.hidden = false;
 
-            button.setAttribute(
-                "aria-label",
-                isFullscreen
-                    ? "Salir de pantalla completa"
-                    : "Activar pantalla completa"
-            );
+			enterIcon.style.display = isFullscreen ? "none" : "block";
+			exitIcon.style.display = isFullscreen ? "block" : "none";
 
-            button.title = isFullscreen
-                ? "Salir de pantalla completa"
-                : "Activar pantalla completa";
-        };
+			button.setAttribute(
+				"aria-label",
+				isFullscreen
+					? "Salir de pantalla completa"
+					: "Activar pantalla completa"
+			);
+
+			button.title = isFullscreen
+				? "Salir de pantalla completa"
+				: "Activar pantalla completa";
+		};
 
         // Activar o salir de pantalla completa
         button.addEventListener("click", async () => {
