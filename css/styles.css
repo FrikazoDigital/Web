@@ -4448,6 +4448,68 @@ button {
     flex-shrink: 0;
 }
 
+/* ENCABEZADO DE FILTROS EN CELULARES */
+
+@media (max-width: 600px) {
+
+    .filters-heading {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        text-align: left;
+        width: 100%;
+    }
+
+    .filters-heading h3 {
+        text-align: left;
+        margin: 0;
+    }
+
+    .filters-toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        margin: 0;
+        flex-shrink: 0;
+    }
+
+    .toggle-filters-button {
+        white-space: nowrap;
+    }
+}
+
+/* FILA DE RESULTADOS Y PAGINACIÓN EN CELULARES */
+
+@media (max-width: 600px) {
+
+    .results-meta-row {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 8px;
+        width: 100%;
+        text-align: left;
+    }
+
+    #resultsInfo {
+        text-align: left;
+        margin: 0;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .view-indicator {
+        margin-left: auto;
+        flex-shrink: 0;
+        white-space: nowrap;
+        text-align: right;
+    }
+}
+
 
 
 
