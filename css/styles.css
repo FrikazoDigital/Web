@@ -4484,7 +4484,7 @@ button {
 
 @media (max-width: 600px) {
 
-    .results-meta-row {
+    .results-info-row {
         display: flex;
         flex-direction: row;
         align-items: center;
@@ -4492,23 +4492,23 @@ button {
         flex-wrap: nowrap;
         gap: 8px;
         width: 100%;
-        text-align: left;
     }
 
-    #resultsInfo {
-        text-align: left;
-        margin: 0;
-        flex: 1;
+    .results-info-row p {
+        flex: 1 1 auto;
         min-width: 0;
+        margin: 0;
+        text-align: left;
     }
 
-    .view-indicator {
-        margin-left: auto;
-        flex-shrink: 0;
+    .results-info-row .view-indicator {
+        flex: 0 0 auto;
+        margin: 0;
         white-space: nowrap;
         text-align: right;
     }
 }
+
 
 
 
