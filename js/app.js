@@ -3789,11 +3789,10 @@
 
 			if (releaseDate) {
 
-				metaValue = "Estreno: " +
+				metaValue = 
 					releaseDate.toLocaleDateString("es-CO", {
 						day: "numeric",
-						month: "short",
-						year: "numeric"
+						month: "short"
 					});
 
 			}
@@ -4706,12 +4705,11 @@
 			elements.detailSubtitle.textContent = [
 				movie["Año"],
 				releaseDate
-					? "Estreno: " + releaseDate.toLocaleDateString(
+					? releaseDate.toLocaleDateString(
 						"es-CO",
 						{
 							day: "numeric",
-							month: "long",
-							year: "numeric"
+							month: "long"
 						}
 					)
 					: ""
