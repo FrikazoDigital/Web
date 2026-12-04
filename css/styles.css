@@ -4462,9 +4462,10 @@ button {
 	}
 
     .filters-heading h3 {
-        text-align: left;
-        margin: 0;
-    }
+		order: 0;
+		text-align: left;
+		margin: 0;
+	}
 
     .filters-toggle-row {
         display: flex;
