@@ -5058,7 +5058,7 @@
 			"Vista"
 		];
 		
-		const fieldOrder = isUpcomingMovie
+		const fieldOrder = isUpcomingDetail
 		? [
 			"Titulo Ingles",
 			"Fecha Estreno",
