@@ -4495,11 +4495,14 @@ button {
     }
 
     .results-info-row p {
-        flex: 1 1 auto;
-        min-width: 0;
-        margin: 0;
-        text-align: left;
-    }
+		flex: 1 1 auto;
+		min-width: 0;
+		margin: 0;
+		text-align: left;
+		white-space: nowrap;
+		font-size: clamp(10px, 2.8vw, 12px);
+		line-height: 1.2;
+	}
 
     .results-info-row .view-indicator {
         flex: 0 0 auto;
