@@ -20,6 +20,8 @@
 
     let allMovies = [];
     let filteredMovies = [];
+	let upcomingMovies = [];
+	let isUpcomingDetail = false;
 
     let currentPage = 1;
 	let currentCollectionPage = 1;
@@ -107,6 +109,14 @@
         clearSearch: document.getElementById("clearSearch"),
 		searchButton: document.getElementById("searchButton"),
 		catalogResultsSection: document.getElementById("catalogResultsSection"),
+		
+		// PRÓXIMAMENTE
+		proximamenteButton: document.getElementById("proximamenteButton"),
+		proximamenteSection: document.getElementById("proximamenteSection"),
+		backFromProximamente: document.getElementById("backFromProximamente"),
+		proximamenteProntoGrid: document.getElementById("proximamenteProntoGrid"),
+		proximamenteCinesGrid: document.getElementById("proximamenteCinesGrid"),
+		proximamenteMonths: document.getElementById("proximamenteMonths"),
 
         genreFilter: document.getElementById("genreFilter"),
         yearFilter: document.getElementById("yearFilter"),
@@ -210,6 +220,10 @@
 		importCollectionButton: document.getElementById("importCollectionButton"),
 		importCollectionFile: document.getElementById("importCollectionFile"),
 		clearCollectionButton: document.getElementById("clearCollectionButton"),
+		
+		// ACCIONES DE LA FICHA DE DETALLES PROXIMAMENTE
+		detailCollectionActions: document.querySelector(".detail-collection-actions"),
+		detailCartActions: document.querySelector(".detail-cart-actions"),
 		
 		// MI COLECCIÓN
 		myCollectionButton: document.getElementById("myCollectionButton"),
@@ -1078,6 +1092,289 @@
         return data;
 
     }
+	
+	// =====================================================
+	// CARGAR PELÍCULAS PRÓXIMAMENTE
+	// =====================================================
+
+	async function loadUpcomingMovies() {
+
+		const response = await fetch("Proximamente.json", {
+			cache: "no-store"
+		});
+
+		if (!response.ok) {
+
+			throw new Error(
+				"No se pudo cargar Proximamente.json. " +
+				"Código HTTP: " +
+				response.status
+			);
+
+		}
+
+		const data = await response.json();
+
+		if (!Array.isArray(data)) {
+
+			throw new Error(
+				"El archivo Proximamente.json debe contener un arreglo de películas."
+			);
+
+		}
+
+		return data.filter(movie => {
+
+			if (!movie || typeof movie !== "object") {
+				return false;
+			}
+
+			if (!movie.Titulo) {
+				return false;
+			}
+
+			return true;
+
+		});
+
+	}
+	
+	// =====================================================
+	// CONVERTIR FECHA DE ESTRENO
+	// =====================================================
+
+	function parseUpcomingDate(fecha) {
+
+		if (!fecha) return null;
+
+		const partes = String(fecha).trim().split("/");
+
+		if (partes.length !== 3) return null;
+
+		const [dia, mes, año] = partes.map(Number);
+
+		if (
+			!dia || !mes || !año ||
+			mes < 1 || mes > 12 ||
+			dia < 1 || dia > 31
+		) {
+			return null;
+		}
+
+		const date = new Date(año, mes - 1, dia);
+
+		// Comprobar que la fecha sea válida.
+		if (
+			date.getFullYear() !== año ||
+			date.getMonth() !== mes - 1 ||
+			date.getDate() !== dia
+		) {
+			return null;
+		}
+
+		date.setHours(0, 0, 0, 0);
+
+		return date;
+
+	}
+
+
+	// =====================================================
+	// CLASIFICAR DISPONIBILIDAD DEL ESTRENO
+	// =====================================================
+
+	function getUpcomingAvailability(movie) {
+
+		const releaseDate = parseUpcomingDate(
+			movie["Fecha Estreno"]
+		);
+
+		if (!releaseDate) return null;
+
+		const today = new Date();
+
+		today.setHours(0, 0, 0, 0);
+
+		const difference = Math.round(
+			(releaseDate - today) / 86400000
+		);
+
+		// Estrenos futuros.
+		if (difference > 0) {
+
+			return "future";
+
+		}
+
+		// Estrenos de hoy o de los últimos 30 días.
+		if (difference >= -30) {
+
+			return "cines";
+
+		}
+
+		// Estrenos de hace más de 30 días.
+		return "pronto";
+
+	}
+	
+	// =====================================================
+	// RENDERIZAR PELÍCULAS PRÓXIMAMENTE
+	// =====================================================
+
+	function renderUpcomingMovies() {
+
+		const pronto = [];
+		const cines = [];
+		const future = [];
+
+		// Clasificar las películas según su fecha de estreno.
+		upcomingMovies.forEach(movie => {
+
+			const availability = getUpcomingAvailability(movie);
+
+			if (availability === "pronto") {
+
+				pronto.push(movie);
+
+			} else if (availability === "cines") {
+
+				cines.push(movie);
+
+			} else if (availability === "future") {
+
+				future.push(movie);
+
+			}
+
+		});
+
+
+		// Ordenar por fecha de estreno.
+		const sortByDate = (a, b) => {
+
+			return (
+				parseUpcomingDate(a["Fecha Estreno"]) -
+				parseUpcomingDate(b["Fecha Estreno"])
+			);
+
+		};
+
+		pronto.sort(sortByDate);
+		cines.sort(sortByDate);
+		future.sort(sortByDate);
+
+
+		// -------------------------------------------------
+		// MOSTRAR PRONTO Y EN CINES
+		// -------------------------------------------------
+
+		function renderGroup(movies, grid) {
+
+			const group = grid.closest(".proximamente-group");
+
+			grid.innerHTML = "";
+
+			group.hidden = movies.length === 0;
+
+			movies.forEach(movie => {
+
+				grid.appendChild(createMovieCard(movie));
+
+			});
+
+		}
+
+		renderGroup(
+			pronto,
+			elements.proximamenteProntoGrid
+		);
+
+		renderGroup(
+			cines,
+			elements.proximamenteCinesGrid
+		);
+
+
+		// -------------------------------------------------
+		// AGRUPAR ESTRENOS FUTUROS POR MES
+		// -------------------------------------------------
+
+		elements.proximamenteMonths.innerHTML = "";
+
+		const months = new Map();
+
+		future.forEach(movie => {
+
+			const date = parseUpcomingDate(
+				movie["Fecha Estreno"]
+			);
+
+			const key =
+				date.getFullYear() + "-" +
+				String(date.getMonth() + 1).padStart(2, "0");
+
+			if (!months.has(key)) {
+
+				months.set(key, []);
+
+			}
+
+			months.get(key).push(movie);
+
+		});
+
+
+		// Crear cada grupo mensual.
+		months.forEach((movies, key) => {
+
+			const [year, month] = key.split("-").map(Number);
+
+			const monthDate = new Date(year, month - 1, 1);
+
+			let monthName = monthDate.toLocaleDateString(
+				"es-CO",
+				{
+					month: "long",
+					year: "numeric"
+				}
+			);
+
+			monthName =
+				monthName.charAt(0).toUpperCase() +
+				monthName.slice(1);
+
+
+			const group = document.createElement("div");
+
+			group.className = "proximamente-group";
+
+
+			const heading = document.createElement("h3");
+
+			heading.textContent = "📅 " + monthName;
+
+
+			const grid = document.createElement("div");
+
+			grid.className = "catalog-grid";
+
+
+			movies.forEach(movie => {
+
+				grid.appendChild(createMovieCard(movie));
+
+			});
+
+
+			group.appendChild(heading);
+			group.appendChild(grid);
+
+			elements.proximamenteMonths.appendChild(group);
+
+		});
+
+	}
 
 
     // =====================================================
@@ -1135,13 +1432,34 @@
 
     function getMoviePoster(movie) {
 
-        return window.CATALOGO_DRIVE.findPoster(
-            movie.Genero,
-            movie.Titulo
-        );
+		// Identificar si pertenece a Próximamente.
+		const isUpcomingMovie = upcomingMovies.includes(movie);
 
-    }
+		// Buscar en la carpeta correspondiente.
+		const folder = isUpcomingMovie
+			? "Proximamente"
+			: movie.Genero;
+
+		return window.CATALOGO_DRIVE.findPoster(
+			folder,
+			movie.Titulo
+		);
+
+	}
 	
+	// =====================================================
+	// OBTENER CANDIDATOS PARA RELACIONES
+	// =====================================================
+
+	function getAllRelatedMovieCandidates() {
+
+		return [
+			...allMovies,
+			...upcomingMovies
+		];
+
+	}
+
 	function getRelatedMovies(movie, field) {
 
 		// Obtener los nombres relacionados del registro actual
@@ -1155,12 +1473,12 @@
 		}
 
 		// Buscar películas y series que compartan alguna relación
-		return allMovies.filter(candidate => {
+		return getAllRelatedMovieCandidates().filter(candidate => {
 
 			// EXCLUIR LA PELÍCULA ACTUAL SEGÚN LA CONFIGURACIÓN
 			if (
 				!INCLUIR_PELICULA_ACTUAL_EN_RELACIONES &&
-				candidate.Codigo === movie.Codigo
+				normalize(candidate.Titulo) === normalize(movie.Titulo)
 			) {
 				return false;
 			}
@@ -1206,7 +1524,7 @@
 			if (!INCLUIR_PELICULA_ACTUAL_EN_RELACIONES) {
 
 				relatedMovies = relatedMovies.filter(relatedMovie =>
-					relatedMovie.Codigo !== movie.Codigo
+					normalize(relatedMovie.Titulo) !== normalize(movie.Titulo)
 				);
 
 			}
@@ -1250,8 +1568,11 @@
 					);
 				}
 
-				// ETIQUETA NUEVO
-				if (esNuevo(relatedMovie)) {
+				// ETIQUETA NUEVO (SOLO CATÁLOGO)
+				if (
+					!upcomingMovies.includes(relatedMovie) &&
+					esNuevo(relatedMovie)
+				) {
 
 					const newBadge = document.createElement("span");
 
@@ -1269,7 +1590,10 @@
 
 				collectionIcons.className = "collection-status-icons";
 
-				if (esNuevo(relatedMovie)) {
+				if (
+					!upcomingMovies.includes(relatedMovie) &&
+					esNuevo(relatedMovie)
+				) {
 					collectionIcons.classList.add("has-new");
 				}
 
@@ -1312,7 +1636,10 @@
 
 				statusDefinitions.forEach(status => {
 
-					if (isInCollection(status.type, relatedMovie)) {
+					if (
+						!upcomingMovies.includes(relatedMovie) &&
+						isInCollection(status.type, relatedMovie)
+					) {
 
 						const icon = document.createElement("span");
 
@@ -3103,7 +3430,10 @@
 	}
 
     function createMovieCard(movie) {
-
+		
+		// Identificar si pertenece a Próximamente.
+		const isUpcomingMovie = upcomingMovies.includes(movie);
+		
         const card = document.createElement("article");
 
         card.className = "movie-card";
@@ -3120,7 +3450,9 @@
 
         posterContainer.className = "movie-poster";
 		
-		const topPosition = getTopPosition(movie);
+		const topPosition = isUpcomingMovie
+			? 0
+			: getTopPosition(movie);
 
 		if (topPosition > 0) {
 			const topBadge = document.createElement("span");
@@ -3313,7 +3645,7 @@
 		
 		// Etiqueta NUEVO
 
-		if (esNuevo(movie)) {
+		if (!isUpcomingMovie && esNuevo(movie)) {
 
 			const newBadge = document.createElement("span");
 
@@ -3335,9 +3667,9 @@
         collectionIcons.className = "collection-status-icons";
 
         // Si existe la etiqueta NUEVO, bajar los indicadores.
-        if (esNuevo(movie)) {
-            collectionIcons.classList.add("has-new");
-        }
+        if (!isUpcomingMovie && esNuevo(movie)) {
+			collectionIcons.classList.add("has-new");
+		}
 
         const statusDefinitions = [
 			{
@@ -3378,7 +3710,10 @@
 
 		statusDefinitions.forEach(status => {
 
-			if (isInCollection(status.type, movie)) {
+			if (
+				!isUpcomingMovie &&
+				isInCollection(status.type, movie)
+			) {
 
 				const icon = document.createElement("span");
 
@@ -3446,30 +3781,51 @@
 		// Obtener el valor según la opción seleccionada.
 		let metaValue = "";
 
-		switch (currentMovieMeta) {
+		if (isUpcomingMovie) {
 
-			case "Idioma":
-				metaValue = "Idioma " + movie.Idioma || "";
-				break;
+			const releaseDate = parseUpcomingDate(
+				movie["Fecha Estreno"]
+			);
 
-			case "Duracion":
-				metaValue = movie.Duracion || "";
-				break;
+			if (releaseDate) {
 
-			case "Calidad Visual":
-				metaValue = movie["Calidad Visual"] || "";
-				break;
+				metaValue = "Estreno: " +
+					releaseDate.toLocaleDateString("es-CO", {
+						day: "numeric",
+						month: "short",
+						year: "numeric"
+					});
 
-			case "Tamaño":
+			}
 
-				const sizeMB = Number(movie["Tamaño (MB)"]);
+		} else {
 
-				if (Number.isFinite(sizeMB) && sizeMB > 0) {
-					metaValue = sizeMB.toLocaleString("es-CO") + " MB";
-				}
+			// Obtener el valor según la opción seleccionada.
+			switch (currentMovieMeta) {
 
-				break;
+				case "Idioma":
+					metaValue = "Idioma " + movie.Idioma || "";
+					break;
 
+				case "Duracion":
+					metaValue = movie.Duracion || "";
+					break;
+
+				case "Calidad Visual":
+					metaValue = movie["Calidad Visual"] || "";
+					break;
+
+				case "Tamaño":
+
+					const sizeMB = Number(movie["Tamaño (MB)"]);
+
+					if (Number.isFinite(sizeMB) && sizeMB > 0) {
+						metaValue = sizeMB.toLocaleString("es-CO") + " MB";
+					}
+
+					break;
+
+			}
 		}
 
 		// Mostrar el año.
@@ -3753,15 +4109,29 @@
 
 		if (!currentDetailMovie) return;
 
-		const title = String(currentDetailMovie.Titulo || "").trim();
-		const year = String(currentDetailMovie["Año"] || "").trim();
+		const title = String(
+			currentDetailMovie.Titulo || ""
+		).trim();
 
-		const searchText = `${title} ${year} trailer`;
+		const originalTitle = String(
+			currentDetailMovie["Titulo Ingles"] || ""
+		).trim();
+
+		const year = String(
+			currentDetailMovie["Año"] || ""
+		).trim();
+
+		const searchTitle = originalTitle
+			? `${title} ${originalTitle}`
+			: title;
+
+		const searchText = `${searchTitle} ${year} trailer`;
 
 		const youtubeURL =
 			`https://www.youtube.com/results?search_query=${encodeURIComponent(searchText)}`;
 
 		window.open(youtubeURL, "_blank");
+
 	}
 	
 	// =====================================================
@@ -4235,11 +4605,84 @@
 
 	}
 	
+	// =====================================================
+	// ABRIR PRÓXIMAMENTE
+	// =====================================================
+
+	function openProximamente() {
+
+		// Cerrar vistas especiales si estuvieran activas.
+		if (isRandomMoviesView) {
+			toggleRandomMovies();
+		}
+
+		if (isTop10View) {
+			toggleTop10();
+		}
+
+		// Ocultar las secciones del catálogo.
+		elements.heroSection.hidden = true;
+		elements.filtersSection.hidden = true;
+		elements.catalogSection.hidden = true;
+		elements.myCollectionSection.hidden = true;
+
+		// Mostrar Próximamente.
+		elements.proximamenteSection.hidden = false;
+
+		// Renderizar las películas.
+		renderUpcomingMovies();
+
+		elements.proximamenteSection.scrollIntoView({
+			behavior: "smooth",
+			block: "start"
+		});
+
+	}
+
+
+	// =====================================================
+	// VOLVER AL CATÁLOGO DESDE PRÓXIMAMENTE
+	// =====================================================
+
+	function closeProximamente() {
+
+		elements.proximamenteSection.hidden = true;
+
+		elements.heroSection.hidden = false;
+		elements.filtersSection.hidden = false;
+		elements.catalogSection.hidden = false;
+		elements.myCollectionSection.hidden = true;
+
+		elements.filtersHeading.hidden = false;
+
+		elements.filtersSection.querySelector(
+			".filters-actions"
+		).hidden = false;
+
+		elements.filtersSection.scrollIntoView({
+			behavior: "smooth",
+			block: "start"
+		});
+
+	}
+	
     function openDetails(movie) {
 		
 		currentDetailMovie = movie;
 		
-		updateCollectionButtons();
+		// Identificar si la película pertenece a Próximamente.
+		isUpcomingDetail = upcomingMovies.includes(movie);
+
+		// Mostrar u ocultar las acciones según el origen.
+		elements.detailCollectionActions.hidden = isUpcomingDetail;
+		elements.addToCart.hidden = isUpcomingDetail;
+		elements.cartFeedback.hidden = isUpcomingDetail;
+
+		// Actualizar los botones de Mi Colección solo para el catálogo.
+		if (!isUpcomingDetail) {
+			updateCollectionButtons();
+		}
+	
 		elements.collectionFeedback.hidden = true;
 
 		elements.addToCart.textContent = "🛒 Agregar al Carrito";
@@ -4254,12 +4697,36 @@
 			getGenreHue(movie.Genero)
 		);
 
-        elements.detailSubtitle.textContent =
-            [
-                movie["Año"],
-                movie.Idioma ? "Idioma " + movie.Idioma : "",
-                movie.Duracion
-            ].filter(Boolean).join(" · ");
+        if (isUpcomingDetail) {
+
+			const releaseDate = parseUpcomingDate(
+				movie["Fecha Estreno"]
+			);
+
+			elements.detailSubtitle.textContent = [
+				movie["Año"],
+				releaseDate
+					? "Estreno: " + releaseDate.toLocaleDateString(
+						"es-CO",
+						{
+							day: "numeric",
+							month: "long",
+							year: "numeric"
+						}
+					)
+					: ""
+			].filter(Boolean).join(" · ");
+
+		} else {
+
+			elements.detailSubtitle.textContent =
+				[
+					movie["Año"],
+					movie.Idioma ? "Idioma " + movie.Idioma : "",
+					movie.Duracion
+				].filter(Boolean).join(" · ");
+
+		}
 
         const posterUrl = getMoviePoster(movie);
 
@@ -4590,9 +5057,18 @@
 			"#",
 			"Vista"
 		];
-
-		const fieldOrder = [
+		
+		const fieldOrder = isUpcomingMovie
+		? [
 			"Titulo Ingles",
+			"Fecha Estreno",
+			"Disponibilidad",
+			"Capitulos",
+			"Observaciones"
+		]
+		: [
+			"Titulo Ingles",
+			"Fecha Estreno",
 			"Imagen",
 			"Resolucion",
 			"Calidad Visual",
@@ -4602,18 +5078,6 @@
 			/*"Fecha Ingreso",
 			"Observaciones"*/
 		];
-
-		/*const fieldIcons = {
-			"Titulo Ingles": "🌎",
-			"Imagen": "🖼️",
-			"Calidad Visual": "👁️",
-			"Resolucion": "🖥️",
-			"Tamaño (MB)": "💾",
-			"Formato": "🎞️",
-			"Capitulos": "📺",
-			"Fecha Ingreso": "📅",
-			"Observaciones": "📝"
-		};*/
 		
 		const fieldIcons = {
 
@@ -4627,7 +5091,15 @@
 					<path d="M15 17h4"/>
 				</svg>
 			`,
-
+			
+			"Fecha Estreno": `
+				<svg viewBox="0 0 24 24">
+					<rect x="3" y="5" width="18" height="16" rx="2"/>
+					<path d="M16 3v4M8 3v4M3 11h18"/>
+					<path d="m9 16 2 2 4-4"/>
+				</svg>
+			`,
+			
 			"Imagen": `
 				<svg viewBox="0 0 24 24">
 					<rect x="3" y="3" width="18" height="18" rx="2"/>
@@ -4786,7 +5258,9 @@
 
 		});
 
-		connectQualityPopupEvents();
+		if (!isUpcomingDetail) {
+			connectQualityPopupEvents();
+		}
 
 	}
 	
@@ -5354,6 +5828,20 @@
             "click",
             closeMyCollection
         );
+		
+		// =====================================================
+		// EVENTOS DE NAVEGACIÓN DE PRÓXIMAMENTE
+		// =====================================================
+
+		elements.proximamenteButton.addEventListener(
+			"click",
+			openProximamente
+		);
+
+		elements.backFromProximamente.addEventListener(
+			"click",
+			closeProximamente
+		);
 
         // Cambiar entre categorías
 		elements.collectionTabs.addEventListener("click", event => {
@@ -5524,6 +6012,19 @@
             allMovies = await loadCatalog();
 
             allMovies = validateCatalog(allMovies);
+			
+			// Cargar Próximamente sin afectar el funcionamiento del catálogo.
+			try {
+
+				upcomingMovies = await loadUpcomingMovies();
+
+			} catch (error) {
+
+				console.error("Error cargando Próximamente:", error);
+
+				upcomingMovies = [];
+
+			}
 
             if (CONFIG.DEBUG) {
 

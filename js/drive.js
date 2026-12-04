@@ -308,7 +308,10 @@ window.CATALOGO_DRIVE = (() => {
 
 		const genreMap = CONFIG.GENRE_FOLDER_MAP || {};
 
-		const folderGenre = genreMap[genre] || genre;
+		// Resolver el nombre de la carpeta.
+		const folderGenre = genre === "Proximamente"
+			? "Proximamente"
+			: (genreMap[genre] || genre);
 
 		const key = createPosterKey(folderGenre, title);
 

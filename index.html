@@ -11,6 +11,7 @@
           content="Explora y consulta mi catálogo de películas y series.">
 
     <link rel="stylesheet" href="css/styles.css">
+	<link rel="stylesheet" href="css/proximamente.css">
 
     <!-- Configuración del catálogo -->
     <script src="js/config.js" defer></script>
@@ -146,7 +147,68 @@
             </div>
 
         </section>
+		
+		<!-- SECCIÓN PRÓXIMAMENTE -->
+		<section
+			id="proximamenteSection"
+			class="proximamente-section"
+			tabindex="-1"
+			hidden
+		>
 
+			<div class="proximamente-heading">
+
+				<div>
+					<h2>🎬 Próximamente</h2>
+					<p>
+						Descubre las Peliculas que se vienen,
+						Actualmente se encuentran en Cines y Muy Pronto estarán Disponibles en el Catalogo.
+					</p>
+				</div>
+
+				<button
+					type="button"
+					id="backFromProximamente"
+					class="back-from-proximamente"
+				>
+					↩ Volver al Catálogo
+				</button>
+
+			</div>
+
+			<!-- PRONTO -->
+			<div class="proximamente-group" id="proximamentePronto">
+
+				<h3>🔜 Pronto</h3>
+
+				<div
+					id="proximamenteProntoGrid"
+					class="catalog-grid"
+				></div>
+
+			</div>
+
+			<!-- EN CINES -->
+			<div class="proximamente-group" id="proximamenteCines">
+
+				<h3>🍿 En Cines</h3>
+
+				<div
+					id="proximamenteCinesGrid"
+					class="catalog-grid"
+				></div>
+
+			</div>
+
+			<!-- PRÓXIMOS ESTRENOS POR MES -->
+			<div
+				id="proximamenteMonths"
+				class="proximamente-months"
+			>
+				<!-- Los grupos por mes se generan desde JavaScript -->
+			</div>
+
+		</section>
 
         <!-- PRESENTACIÓN Y BÚSQUEDA -->
         <section class="hero">
@@ -203,6 +265,15 @@
         <section class="filters-section">
 			
 			<div class="filters-actions">
+				
+				<!-- PRÓXIMAMENTE -->
+				<button
+					type="button"
+					id="proximamenteButton"
+					class="my-collection-button"
+				>
+					🎬 Próximamente
+				</button>
 
 				<!-- MI COLECCIÓN -->
 				<button
