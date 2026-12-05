@@ -41,6 +41,9 @@
     font-weight: 600;
     cursor: pointer;
     transition: 0.25s ease;
+	
+	width: fit-content;
+	align-self: flex-start;
 }
 
 .back-from-proximamente:hover {
