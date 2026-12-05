@@ -4761,7 +4761,8 @@
 							day: "numeric",
 							month: "long"
 						}
-					)
+					).replace(/(\sde\s)([a-záéíóúñ])/, (match, separator, letter) =>
+						separator + letter.toUpperCase()
 					: ""
 			].filter(Boolean).join(" · ");
 
