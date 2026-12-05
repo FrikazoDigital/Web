@@ -1568,11 +1568,37 @@
 					);
 				}
 
-				// ETIQUETA NUEVO (SOLO CATÁLOGO)
-				if (
-					!upcomingMovies.includes(relatedMovie) &&
-					esNuevo(relatedMovie)
-				) {
+				// ETIQUETAS DE ESTADO PARA PELÍCULAS RELACIONADAS
+
+				if (upcomingMovies.includes(relatedMovie)) {
+
+					const availability = getUpcomingAvailability(relatedMovie);
+
+					const upcomingLabels = {
+						pronto: "PRONTO",
+						cines: "EN CINES",
+						future: "PROXIMAMENTE"
+					};
+
+					if (upcomingLabels[availability]) {
+
+						const badge = document.createElement("span");
+
+						badge.className =
+							"new-badge new-badge-" +
+							(CONFIG.NEW_BADGE_STYLE || "ribbon") +
+							" upcoming-badge upcoming-badge-" +
+							availability;
+
+						badge.textContent = upcomingLabels[availability];
+
+						posterContainer.appendChild(badge);
+
+					}
+
+				} else if (esNuevo(relatedMovie)) {
+
+					// ETIQUETA NUEVO (SOLO CATÁLOGO)
 
 					const newBadge = document.createElement("span");
 
@@ -1583,6 +1609,7 @@
 					newBadge.textContent = "NUEVO";
 
 					posterContainer.appendChild(newBadge);
+
 				}
 
 				// INDICADORES DE MI COLECCIÓN

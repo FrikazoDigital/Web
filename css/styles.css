@@ -4516,6 +4516,31 @@ button {
     }
 }
 
+/* ETIQUETAS DE ESTADO EN PELÍCULAS RELACIONADAS */
+
+/* PRONTO - Naranja rojizo */
+.new-badge.upcoming-badge-pronto {
+    background: #e64b2f !important;
+    background-color: #e64b2f !important;
+    color: #ffffff !important;
+    border-color: #e64b2f !important;
+}
+
+/* EN CINES - Azul */
+.new-badge.upcoming-badge-cines {
+    background: #1976d2 !important;
+    background-color: #1976d2 !important;
+    color: #ffffff !important;
+    border-color: #1976d2 !important;
+}
+
+/* PRÓXIMAMENTE - Morado */
+.new-badge.upcoming-badge-future {
+    background: #7b3fc6 !important;
+    background-color: #7b3fc6 !important;
+    color: #ffffff !important;
+    border-color: #7b3fc6 !important;
+}
 
 
 
