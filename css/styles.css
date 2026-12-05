@@ -4582,8 +4582,10 @@ button {
     width: auto;
     height: auto;
 
-    padding: 5px 10px;
-    margin-right: 9px;
+    padding: 7px 14px;
+    margin-right: 10px;
+
+    border-radius: 8px;
 
     font-size: 0.72rem;
     font-weight: 900;
