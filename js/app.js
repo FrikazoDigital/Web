@@ -5253,6 +5253,7 @@
 						
 					value = value.replace(/(en )([a-záéíóúñ])/, (match, prefijo, letra) =>
 						prefijo + letra.toUpperCase()
+					);
 				}
 				else {
 					value = null;
