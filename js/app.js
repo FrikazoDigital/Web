@@ -1352,7 +1352,21 @@
 
 			const heading = document.createElement("h3");
 
-			heading.textContent = "📅 " + monthName;
+			// ETIQUETA PRÓXIMAMENTE
+			const badge = document.createElement("span");
+
+			badge.className =
+				"new-badge upcoming-heading-badge upcoming-badge-future";
+
+			badge.textContent = "PROXIMAMENTE";
+
+			heading.appendChild(badge);
+
+			heading.appendChild(
+				document.createTextNode(
+					"📅 Salen en " + monthName.replace(" de ", " ")
+				)
+			);
 
 
 			const grid = document.createElement("div");

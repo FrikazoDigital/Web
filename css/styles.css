@@ -4571,6 +4571,30 @@ button {
     border-color: #7b3fc6 !important;
 }
 
+/* =========================================================
+   ETIQUETAS DE ESTADO EN ENCABEZADOS DE PRÓXIMAMENTE
+   ========================================================= */
+
+.upcoming-heading-badge {
+    position: static !important;
+
+    display: inline-block;
+    width: auto;
+    height: auto;
+
+    padding: 5px 10px;
+    margin-right: 9px;
+
+    font-size: 0.72rem;
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+
+    vertical-align: middle;
+
+    transform: none !important;
+}
+
 
 
 
