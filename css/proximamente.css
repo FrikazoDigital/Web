@@ -90,8 +90,9 @@
     }
 
     .back-from-proximamente {
-        width: 100%;
-    }
+		width: fit-content;
+		align-self: flex-start;
+	}
 
 }
 

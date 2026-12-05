@@ -850,7 +850,7 @@
 		 // Convertir MB a MB o GB
 		function formatSize(sizeMB) {
 			const size = Number(
-				String(sizeMB ?? "").trim().replace(",", ".")
+				String(sizeMB ?? "").trim().replace(/,/g, "")
 			);
 
 			if (!Number.isFinite(size) || size < 0) {
@@ -892,7 +892,7 @@
 				
 				// Calcular tamaño
 				const sizeMB = movie
-					? Number(String(movie["Tamaño (MB)"] ?? "").trim().replace(",", "."))
+					? Number(String(movie["Tamaño (MB)"] ?? "").trim().replace(/,/g, ""))
 					: NaN;
 
 				let sizeText;
@@ -2497,6 +2497,7 @@
 			elements.filtersHeading.hidden = false;
 
 			elements.myCollectionButton.hidden = false;
+			elements.proximamenteButton.hidden = false;
 			elements.cartButton.hidden = false;
 			elements.randomMoviesButton.hidden = false;
 
@@ -2529,6 +2530,7 @@
 		elements.filtersHeading.hidden = true;
 
 		elements.myCollectionButton.hidden = true;
+		elements.proximamenteButton.hidden = true;
 		elements.cartButton.hidden = true;
 		elements.randomMoviesButton.hidden = true;
 
@@ -3198,8 +3200,13 @@
 			const durationA = (Number(a.h) || 0) * 60 + (Number(a.m) || 0);
 			const durationB = (Number(b.h) || 0) * 60 + (Number(b.m) || 0);
 
-			const sizeA = Number(a["Tamaño (MB)"]) || 0;
-			const sizeB = Number(b["Tamaño (MB)"]) || 0;
+			const sizeA = Number(
+				String(a["Tamaño (MB)"] || "").replace(/,/g, "")
+			) || 0;
+
+			const sizeB = Number(
+				String(b["Tamaño (MB)"] || "").replace(/,/g, "")
+			) || 0;
 
             switch (sort) {
 
@@ -3248,7 +3255,7 @@
 			.map((movie, index) => ({
 				movie: movie,
 				value: Number(
-					String(movie.TOP ?? "").trim().replace(",", ".")
+					String(movie.TOP ?? "").trim().replace(/,/g, "")
 				),
 				originalIndex: index
 			}))
@@ -3816,7 +3823,9 @@
 
 				case "Tamaño":
 
-					const sizeMB = Number(movie["Tamaño (MB)"]);
+					const sizeMB = Number(
+						String(movie["Tamaño (MB)"]).replace(/,/g, "")
+					);
 
 					if (Number.isFinite(sizeMB) && sizeMB > 0) {
 						metaValue = sizeMB.toLocaleString("es-CO") + " MB";
@@ -5217,7 +5226,9 @@
 			content.className = "detail-field-value";
 
 			if (key === "Tamaño (MB)") {
-				content.textContent = Number(value).toLocaleString("es-CO");
+				content.textContent = Number(
+					String(value).replace(/,/g, "")
+				).toLocaleString("es-CO");
 			} else {
 				content.textContent = value;
 			}

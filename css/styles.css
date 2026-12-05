@@ -1751,6 +1751,10 @@ button {
 		width: 100%;
 		gap: 10px;
 	}
+	
+	#proximamenteButton {
+		grid-column: 1 / -1;
+	}
 
     .filters-actions button {
 		width: 100%;
