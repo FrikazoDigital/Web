@@ -3840,7 +3840,7 @@
 				metaValue = 
 					releaseDate.toLocaleDateString("es-CO", {
 						day: "numeric",
-						month: "short"
+						month: "long"
 					});
 
 			}
@@ -5221,7 +5221,39 @@
 
 		fieldOrder.forEach(key => {
 
-			const value = movie[key];
+			let value = movie[key];
+
+			if (key === "Disponibilidad") {
+
+				const releaseDate = parseUpcomingDate(
+					movie["Fecha Estreno"]
+				);
+
+				const availability = getUpcomingAvailability(movie);
+
+				if (availability === "pronto") {
+					value = "Muy Pronto en el Catalogo";
+				}
+				else if (availability === "cines") {
+					value = "Actualmente en Cines";
+				}
+				else if (availability === "future" && releaseDate) {
+
+					const monthYear = releaseDate.toLocaleDateString(
+						"es-CO",
+						{
+							month: "long",
+							year: "numeric"
+						}
+					);
+
+					value = "Sale en " +
+						monthYear.replace(" de ", " ");
+				}
+				else {
+					value = null;
+				}
+			}
 
 			if (
 				value === null ||

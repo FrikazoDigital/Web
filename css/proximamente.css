@@ -99,6 +99,24 @@
 
 }
 
+/* ENCABEZADOS DE PRÓXIMAMENTE EN CELULARES */
+
+@media (max-width: 600px) {
+
+    #proximamenteSection h3 {
+        white-space: nowrap;
+        font-size: clamp(0.62rem, 3.4vw, 0.9rem);
+    }
+
+    #proximamenteSection .upcoming-heading-badge {
+        font-size: 0.55rem;
+        padding: 4px 7px;
+        margin-right: 5px;
+        letter-spacing: 0.2px;
+    }
+
+}
+
 
 
 
