@@ -4524,6 +4524,7 @@ button {
     background-color: #e64b2f !important;
     color: #ffffff !important;
     border-color: #e64b2f !important;
+	--badge-glow-color: rgba(230, 75, 47, 0.75);
 }
 
 /* EN CINES - Azul */
@@ -4532,6 +4533,7 @@ button {
     background-color: #1976d2 !important;
     color: #ffffff !important;
     border-color: #1976d2 !important;
+	--badge-glow-color: rgba(25, 118, 210, 0.75);
 }
 
 /* PRÓXIMAMENTE - Morado */
@@ -4540,6 +4542,7 @@ button {
     background-color: #7b3fc6 !important;
     color: #ffffff !important;
     border-color: #7b3fc6 !important;
+	--badge-glow-color: rgba(123, 63, 198, 0.75);
 }
 
 
