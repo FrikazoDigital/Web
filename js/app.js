@@ -5249,6 +5249,10 @@
 
 					value = "Sale en " +
 						monthYear.replace(" de ", " ");
+						
+					value = value.charAt(0) +
+						value.charAt(1).toUpperCase() +
+						value.slice(2);
 				}
 				else {
 					value = null;
