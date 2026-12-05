@@ -32,7 +32,10 @@
 }
 
 .back-from-proximamente {
-    flex-shrink: 0;
+    flex: 0 0 auto;
+    display: inline-flex;
+    width: auto !important;
+    max-width: max-content;
     padding: 11px 18px;
     border: 1px solid var(--border-color);
     border-radius: 10px;
@@ -41,9 +44,7 @@
     font-weight: 600;
     cursor: pointer;
     transition: 0.25s ease;
-	
-	width: fit-content;
-	align-self: flex-start;
+    align-self: flex-start;
 }
 
 .back-from-proximamente:hover {
