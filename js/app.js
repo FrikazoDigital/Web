@@ -5251,9 +5251,8 @@
 					value = "Sale en " +
 						monthYear.replace(" de ", " ");
 						
-					value = value.charAt(0) +
-						value.charAt(1).toUpperCase() +
-						value.slice(2);
+					value = value.replace(/(en )([a-záéíóúñ])/, (match, prefijo, letra) =>
+						prefijo + letra.toUpperCase()
 				}
 				else {
 					value = null;
