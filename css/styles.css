@@ -1535,6 +1535,35 @@ button {
     }
 }
 
+/* BRILLO DE ETIQUETAS DE ESTRENOS */
+
+.upcoming-badge-pronto {
+    animation: upcomingGlowPronto 1.8s ease-in-out infinite alternate;
+}
+
+.upcoming-badge-cines {
+    animation: upcomingGlowCines 1.8s ease-in-out infinite alternate;
+}
+
+.upcoming-badge-future {
+    animation: upcomingGlowFuture 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes upcomingGlowPronto {
+    from { box-shadow: 0 0 5px #E64B2F; }
+    to   { box-shadow: 0 0 15px #E64B2F; }
+}
+
+@keyframes upcomingGlowCines {
+    from { box-shadow: 0 0 5px #1976D2; }
+    to   { box-shadow: 0 0 15px #1976D2; }
+}
+
+@keyframes upcomingGlowFuture {
+    from { box-shadow: 0 0 5px #7B3FC6; }
+    to   { box-shadow: 0 0 15px #7B3FC6; }
+}
+
 .top-badge {
     position: absolute;
     z-index: 10;
@@ -4524,7 +4553,6 @@ button {
     background-color: #e64b2f !important;
     color: #ffffff !important;
     border-color: #e64b2f !important;
-	--badge-glow-color: rgba(230, 75, 47, 0.75);
 }
 
 /* EN CINES - Azul */
@@ -4533,7 +4561,6 @@ button {
     background-color: #1976d2 !important;
     color: #ffffff !important;
     border-color: #1976d2 !important;
-	--badge-glow-color: rgba(25, 118, 210, 0.75);
 }
 
 /* PRÓXIMAMENTE - Morado */
@@ -4542,7 +4569,6 @@ button {
     background-color: #7b3fc6 !important;
     color: #ffffff !important;
     border-color: #7b3fc6 !important;
-	--badge-glow-color: rgba(123, 63, 198, 0.75);
 }
 
 
