@@ -5659,6 +5659,9 @@
 	function clearFilters() {
 
 		elements.searchInput.value = "";
+		
+		// Restablecer selector de observaciones
+		elements.observacionesSelector.value = "";
 
 		elements.clearSearch.classList.remove("visible");
 
@@ -5823,6 +5826,8 @@
             filterMovies("search");
 
             elements.searchInput.focus();
+			
+			elements.observacionesSelector.value = "";
 
         });
 
