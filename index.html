@@ -236,7 +236,7 @@
 					<input
 						type="search"
 						id="searchInput"
-						placeholder="Buscar por título, género, año..."
+						placeholder="Buscar por Titulo Español o Ingles, Genero, Año..."
 						autocomplete="off"
 					>
 
@@ -1158,6 +1158,35 @@
         </p>
 
     </footer>
+	
+	<!-- REGISTRO DE CACHÉ PERSISTENTE DE IMÁGENES -->
+    <script>
+        if ("serviceWorker" in navigator) {
 
+            window.addEventListener("load", async () => {
+
+                try {
+
+                    await navigator.serviceWorker.register("./sw.js");
+
+                    // Solicitar almacenamiento persistente cuando esté disponible
+                    if (navigator.storage && navigator.storage.persist) {
+                        await navigator.storage.persist();
+                    }
+
+                } catch (error) {
+
+                    console.error(
+                        "Error al activar la caché de imágenes:",
+                        error
+                    );
+
+                }
+
+            });
+
+        }
+    </script>
+	
 </body>
 </html>

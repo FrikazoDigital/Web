@@ -111,7 +111,7 @@ window.CATALOGO_DRIVE = (() => {
                 pageSize: "1000",
 
                 fields:
-                    "nextPageToken,files(id,name,mimeType)",
+                    "nextPageToken,files(id,name,mimeType,modifiedTime)",
 
                 orderBy: "name"
 
@@ -142,6 +142,7 @@ window.CATALOGO_DRIVE = (() => {
 
     // =====================================================
     // CONSTRUIR URL DEL PÓSTER
+    // Incluye versión según la fecha de modificación
     // =====================================================
 
     function getImageUrl(file) {
@@ -150,11 +151,15 @@ window.CATALOGO_DRIVE = (() => {
             return "";
         }
 
+        const version = file.modifiedTime || "0";
+
         return (
             "https://drive.google.com/thumbnail?id=" +
             encodeURIComponent(file.id) +
             "&sz=w" +
-            CONFIG.POSTER_WIDTH
+            CONFIG.POSTER_WIDTH +
+            "&frikazo_v=" +
+            encodeURIComponent(version)
         );
 
     }
@@ -212,6 +217,8 @@ window.CATALOGO_DRIVE = (() => {
                 genre: folder.name,
 
                 title: title,
+
+                modifiedTime: file.modifiedTime || null,
 
                 url: getImageUrl(file)
 
@@ -306,20 +313,20 @@ window.CATALOGO_DRIVE = (() => {
 
     function findPoster(genre, title) {
 
-		const genreMap = CONFIG.GENRE_FOLDER_MAP || {};
+        const genreMap = CONFIG.GENRE_FOLDER_MAP || {};
 
-		// Resolver el nombre de la carpeta.
-		const folderGenre = genre === "Proximamente"
-			? "Proximamente"
-			: (genreMap[genre] || genre);
+        // Resolver el nombre de la carpeta.
+        const folderGenre = genre === "Proximamente"
+            ? "Proximamente"
+            : (genreMap[genre] || genre);
 
-		const key = createPosterKey(folderGenre, title);
+        const key = createPosterKey(folderGenre, title);
 
-		const poster = posterIndex.get(key);
+        const poster = posterIndex.get(key);
 
-		return poster ? poster.url : null;
+        return poster ? poster.url : null;
 
-	}
+    }
 
 
     // =====================================================
