@@ -184,6 +184,7 @@
         detailGenre: document.getElementById("detailGenre"),
         detailTitle: document.getElementById("detailTitle"),
         detailSubtitle: document.getElementById("detailSubtitle"),
+		detailEnglishTitle: document.getElementById("detailEnglishTitle"),
         detailFields: document.getElementById("detailFields"),
 		
 		// CARRITO DE COMPRAS
@@ -4741,7 +4742,13 @@
 		elements.cartFeedback.hidden = true;
 
         elements.detailTitle.textContent = movie.Titulo || "";
+		
+		elements.detailEnglishTitle.textContent =
+			movie["Titulo Ingles"] || "";
 
+		elements.detailEnglishTitle.hidden =
+			!movie["Titulo Ingles"];
+			
         elements.detailGenre.textContent = movie.Genero || "";
 		elements.detailGenre.style.setProperty(
 			"--genre-hue",
@@ -5099,7 +5106,7 @@
 		const ignoredFields = [
 			"Codigo",
 			"Titulo",
-			/*"Titulo Ingles",*/
+			"Titulo Ingles",
 			"Genero",
 			"Idioma",
 			"Año",
@@ -5111,14 +5118,12 @@
 		
 		const fieldOrder = isUpcomingDetail
 		? [
-			"Titulo Ingles",
 			"Fecha Estreno",
 			"Disponibilidad",
 			"Capitulos",
 			/*"Observaciones"*/
 		]
 		: [
-			"Titulo Ingles",
 			"Fecha Estreno",
 			"Imagen",
 			"Resolucion",
