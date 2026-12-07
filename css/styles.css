@@ -321,9 +321,12 @@ button {
     transition: all 0.2s ease;
 }
 
-/* SELECTOR DE INFORMACIÓN DE LAS TARJETAS */
+/* =========================================================
+   SELECTORES DE INFORMACIÓN Y OBSERVACIONES
+   ========================================================= */
 
-.movie-meta-selector {
+.movie-meta-selector,
+#observacionesSelector {
     width: auto;
     height: 42px;
     padding: 0 12px;
@@ -339,12 +342,14 @@ button {
     font-weight: 700;
 }
 
-.movie-meta-selector option {
+.movie-meta-selector option,
+#observacionesSelector option {
     background: var(--surface);
     color: var(--text);
 }
 
-.movie-meta-selector:focus {
+.movie-meta-selector:focus,
+#observacionesSelector:focus {
     border-color: var(--primary);
 }
 
@@ -4609,7 +4614,56 @@ button {
     transform: none !important;
 }
 
+/* =========================================================
+   SELECTOR DE OBSERVACIONES
+   ========================================================= */
 
+.observaciones-selector-container {
+    width: 100%;
+    max-width: 620px;
+    margin: 14px auto 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    text-align: left;
+}
+
+.observaciones-selector-container label {
+    color: #D6DEE9;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* SELECTOR CON EL MISMO ESTILO DE LOS FILTROS */
+
+#observacionesSelector {
+    background: linear-gradient(135deg, #4B5563, #1F2937);
+    border: 1px solid #4B5563;
+    color: #FFFFFF;
+}
+
+/* EFECTO AL PASAR EL CURSOR */
+
+#observacionesSelector:hover {
+    background: linear-gradient(135deg, #374151, #111827);
+    border-color: #6B7280;
+}
+
+/* OPCIONES DEL SELECTOR */
+
+#observacionesSelector option {
+    background: #1F2937;
+    color: #FFFFFF;
+}
+
+/* ESTADO AL ENFOCAR */
+
+#observacionesSelector:focus {
+    outline: none;
+    border-color: #6B7280;
+}
 
 
 

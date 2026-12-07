@@ -105,6 +105,7 @@
         totalPosters: document.getElementById("totalPosters"),
 
         searchInput: document.getElementById("searchInput"),
+		observacionesSelector: document.getElementById("observacionesSelector"),
 		heroSection: document.querySelector(".hero"),
         clearSearch: document.getElementById("clearSearch"),
 		searchButton: document.getElementById("searchButton"),
@@ -1091,6 +1092,74 @@
         }
 		
         return data;
+
+    }
+	
+	// =====================================================
+    // CARGAR OBSERVACIONES DEL CATÁLOGO
+    // =====================================================
+
+    function populateObservacionesSelector() {
+
+        const selector = elements.observacionesSelector;
+
+        if (!selector) return;
+
+        const observations = new Map();
+
+        allMovies.forEach(movie => {
+
+            const rawObservation = String(
+                movie.Observaciones || ""
+            );
+
+            // Separar observaciones por comas
+            rawObservation.split(",").forEach(item => {
+
+                const observation = item.trim();
+
+                if (!observation) return;
+
+                // Evitar duplicados ignorando mayúsculas y minúsculas
+                const key = observation.toLocaleLowerCase("es");
+
+                if (!observations.has(key)) {
+                    observations.set(key, observation);
+                }
+
+            });
+
+        });
+
+        const sortedObservations = Array.from(
+            observations.values()
+        ).sort((a, b) =>
+            a.localeCompare(b, "es", {
+                sensitivity: "base"
+            })
+        );
+
+        selector.innerHTML = "";
+
+        const defaultOption = document.createElement("option");
+
+        defaultOption.value = "";
+        defaultOption.textContent = "Selecciona una Observación";
+
+        selector.appendChild(defaultOption);
+
+        sortedObservations.forEach(observation => {
+
+            const option = document.createElement("option");
+
+            option.value = observation;
+            option.textContent = observation;
+
+            selector.appendChild(option);
+
+        });
+
+        selector.disabled = sortedObservations.length === 0;
 
     }
 	
@@ -5671,6 +5740,39 @@
 
         });
 		
+		// SELECTOR DE OBSERVACIONES
+
+        if (elements.observacionesSelector) {
+
+            elements.observacionesSelector.addEventListener(
+                "change",
+                () => {
+
+                    const observation =
+                        elements.observacionesSelector.value;
+
+                    if (!observation) return;
+
+                    // Copiar la observación al buscador.
+                    elements.searchInput.value = observation;
+
+                    // Ejecutar el buscador existente.
+                    elements.searchInput.dispatchEvent(
+                        new Event("input", {
+                            bubbles: true
+                        })
+                    );
+
+                    // Desplazarse a los resultados.
+                    if (elements.searchButton) {
+                        elements.searchButton.click();
+                    }
+
+                }
+            );
+
+        }
+		
 		// BOTÓN DE BÚSQUEDA
 
 		elements.searchButton.addEventListener("click", () => {
@@ -6114,6 +6216,8 @@
             allMovies = await loadCatalog();
 
             allMovies = validateCatalog(allMovies);
+			
+			populateObservacionesSelector();
 			
 			// Cargar Próximamente sin afectar el funcionamiento del catálogo.
 			try {
