@@ -1144,7 +1144,7 @@
         const defaultOption = document.createElement("option");
 
         defaultOption.value = "";
-        defaultOption.textContent = "Selecciona una Observación";
+        defaultOption.textContent = "Selecciona una Etiqueta";
 
         selector.appendChild(defaultOption);
 
