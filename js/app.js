@@ -203,6 +203,7 @@
 		cartFeedback: document.getElementById("cartFeedback"),
 		filtersSection: document.querySelector(".filters-section"),
 		searchTrailer: document.getElementById("searchTrailer"),
+		reserveMovie: document.getElementById("reserveMovie"),
 		
 		// MI COLECCIÓN - FICHA DE DETALLES
         collectionFavoriteButton: document.getElementById("collectionFavoriteButton"),
@@ -4787,6 +4788,61 @@
 
 	}
 	
+	// Apartar una película o serie próxima mediante WhatsApp.
+	function reserveUpcomingMovie() {
+
+		if (!currentDetailMovie || !isUpcomingDetail) return;
+
+		const title = String(
+			currentDetailMovie.Titulo || ""
+		).trim();
+
+		const genre = String(
+			currentDetailMovie.Genero || ""
+		).trim().toLowerCase();
+
+		const type = genre === "series" ? "serie" : "película";
+
+		const releaseDate = parseUpcomingDate(
+			currentDetailMovie["Fecha Estreno"]
+		);
+		
+		if (!releaseDate) {
+			alert("No se encontró una Fecha de Estreno Válida para este Título.");
+			return;
+		}
+		
+		let releaseText = "";
+
+		if (releaseDate) {
+
+			const day = releaseDate.getDate();
+
+			const month = releaseDate.toLocaleDateString(
+				"es-CO",
+				{ month: "long" }
+			);
+
+			const year = releaseDate.getFullYear();
+
+			releaseText = ` que sale el día ${day} de ${month} del año ${year}`;
+
+		}
+
+		const message =
+			`¡Hola, Frikazo Digital! 👋\n\n` +
+			`Quiero Apartar la ${type} ${title}` +
+			releaseText +
+			` para cuando esté disponible en el catálogo.\n\n` +
+			`¡Muchas gracias!`;
+
+		const whatsappURL =
+			`https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+		window.open(whatsappURL, "_blank");
+
+	}
+	
     function openDetails(movie) {
 		
 		currentDetailMovie = movie;
@@ -4798,6 +4854,9 @@
 		elements.detailCollectionActions.hidden = isUpcomingDetail;
 		elements.addToCart.hidden = isUpcomingDetail;
 		elements.cartFeedback.hidden = isUpcomingDetail;
+		
+		// Mostrar Apartar únicamente para películas próximas.
+		elements.reserveMovie.hidden = !isUpcomingDetail;
 
 		// Actualizar los botones de Mi Colección solo para el catálogo.
 		if (!isUpcomingDetail) {
@@ -6021,6 +6080,8 @@
 		elements.makeOrder.addEventListener("click", makeWhatsAppOrder);
 		
 		elements.searchTrailer.addEventListener("click", searchMovieTrailer);
+		
+		elements.reserveMovie.addEventListener("click", reserveUpcomingMovie);
 		
 		// =====================================================
         // EVENTOS DE NAVEGACIÓN DE MI COLECCIÓN
