@@ -4854,7 +4854,7 @@
 
 			const formattedMonth = monthName.charAt(0).toUpperCase() + monthName.slice(1);
 
-			sectionText = `📅 Actualmente en la Sección: 📆 Próximamente en ${formattedMonth} ${year}.`;
+			sectionText = `📅 Actualmente está en la Sección:\n📆 Próximamente en ${formattedMonth} ${year}.`;
 
 		}
 		
