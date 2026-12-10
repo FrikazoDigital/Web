@@ -3968,8 +3968,9 @@
 
 			metaSpan.textContent = metaValue;
 
-			// Mantener los colores de Calidad Visual únicamente en su texto.
-			if (currentMovieMeta === "Calidad Visual") {
+			// Aplicar los colores de Calidad Visual únicamente
+			// a las tarjetas del catálogo, nunca a Próximamente.
+			if (!isUpcomingMovie && currentMovieMeta === "Calidad Visual") {
 				metaSpan.classList.add("quality-" + normalize(metaValue));
 			}
 
@@ -4811,6 +4812,12 @@
 			alert("No se encontró una Fecha de Estreno Válida para este Título.");
 			return;
 		}
+		
+		// Obtener la disponibilidad actual del título.
+		const availability = getUpcomingAvailability(currentDetailMovie);
+
+		// Preparar el texto que se enviará por WhatsApp.
+		let sectionText = "";
 
 		const day = releaseDate.getDate();
 
