@@ -4821,11 +4821,42 @@
 
 		const year = releaseDate.getFullYear();
 
+		// Determinar si el título ya se estrenó o está próximo a estrenarse.
+		const today = new Date();
+		today.setHours(0, 0, 0, 0);
+
+		const comparisonDate = new Date(releaseDate);
+		comparisonDate.setHours(0, 0, 0, 0);
+
+		const releaseVerb = comparisonDate < today ? "Salió" : "Sale";
+		
+		if (availability === "pronto") {
+
+			sectionText = "📅 Actualmente en la Sección: ⌛ Muy Pronto en el Catálogo.";
+
+		} else if (availability === "cines") {
+
+			sectionText = "📅 Actualmente en la Sección: 🍿 Actualmente en Cines.";
+
+		} else if (availability === "future") {
+
+			const monthName = releaseDate.toLocaleDateString(
+				"es-CO",
+				{ month: "long" }
+			);
+
+			const formattedMonth = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+
+			sectionText = `📅 Actualmente en la Sección: 📆 Próximamente en ${formattedMonth} ${year}.`;
+
+		}
+		
 		const message =
 			`¡Hola, Frikazo Digital! 👋\n\n` +
 			`Quiero Apartar la ${type}:\n` +
 			`🎬 ${title}\n` +
-			`📅 Sale el día ${day} de ${month} del año ${year}\n` +
+			`📅 ${releaseVerb} el día ${day} de ${month} del año ${year}\n` +
+			`${sectionText}\n\n` +
 			`Para cuando esté Disponible en el Catálogo.\n\n` +
 			`¡Muchas gracias!`;
 
