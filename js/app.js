@@ -4839,11 +4839,11 @@
 		
 		if (availability === "pronto") {
 
-			sectionText = "📅 Actualmente en la Sección: ⌛ Muy Pronto en el Catálogo.";
+			sectionText = "📆 Está en la Sección:\n" + "⌛ Muy Pronto en el Catálogo.";
 
 		} else if (availability === "cines") {
 
-			sectionText = "📅 Actualmente en la Sección: 🍿 Actualmente en Cines.";
+			sectionText = "📆 Está en la Sección:\n" + "🍿 Actualmente en Cines.";
 
 		} else if (availability === "future") {
 
@@ -4852,9 +4852,10 @@
 				{ month: "long" }
 			);
 
-			const formattedMonth = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+			const formattedMonth =
+				monthName.charAt(0).toUpperCase() + monthName.slice(1);
 
-			sectionText = `📅 Actualmente está en la Sección:\n📆 Próximamente en ${formattedMonth} ${year}.`;
+			sectionText = `📆 Está en la Sección:\n📅 Próximamente en ${formattedMonth} ${year}.`;
 
 		}
 		
@@ -4862,7 +4863,7 @@
 			`¡Hola, Frikazo Digital! 👋\n\n` +
 			`Quiero Apartar la ${type}:\n` +
 			`🎬 ${title}\n` +
-			`📅 ${releaseVerb} el día ${day} de ${month} del año ${year}\n` +
+			`📅 ${releaseVerb} el día ${day} de ${month.charAt(0).toUpperCase() + month.slice(1)} del Año ${year}\n` +
 			`${sectionText}\n\n` +
 			`Para cuando esté Disponible en el Catálogo.\n\n` +
 			`¡Muchas gracias!`;
