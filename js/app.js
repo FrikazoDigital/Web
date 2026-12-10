@@ -4806,34 +4806,27 @@
 		const releaseDate = parseUpcomingDate(
 			currentDetailMovie["Fecha Estreno"]
 		);
-		
+
 		if (!releaseDate) {
 			alert("No se encontró una Fecha de Estreno Válida para este Título.");
 			return;
 		}
-		
-		let releaseText = "";
 
-		if (releaseDate) {
+		const day = releaseDate.getDate();
 
-			const day = releaseDate.getDate();
+		const month = releaseDate.toLocaleDateString(
+			"es-CO",
+			{ month: "long" }
+		);
 
-			const month = releaseDate.toLocaleDateString(
-				"es-CO",
-				{ month: "long" }
-			);
-
-			const year = releaseDate.getFullYear();
-
-			releaseText = ` que sale el día ${day} de ${month} del año ${year}`;
-
-		}
+		const year = releaseDate.getFullYear();
 
 		const message =
 			`¡Hola, Frikazo Digital! 👋\n\n` +
-			`Quiero Apartar la ${type} ${title}` +
-			releaseText +
-			` para cuando esté disponible en el catálogo.\n\n` +
+			`Quiero Apartar la ${type}:\n` +
+			`🎬 ${title}\n` +
+			`📅 Sale el día ${day} de ${month} del año ${year}\n` +
+			`Para cuando esté Disponible en el Catálogo.\n\n` +
 			`¡Muchas gracias!`;
 
 		const whatsappURL =
