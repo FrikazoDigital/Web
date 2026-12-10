@@ -4863,7 +4863,7 @@
 			`¡Hola, Frikazo Digital! 👋\n\n` +
 			`Quiero Apartar la ${type}:\n` +
 			`🎬 ${title}\n` +
-			`📅 ${releaseVerb} el día ${day} de ${month.charAt(0).toUpperCase() + month.slice(1)} del Año ${year}\n` +
+			`📅 ${releaseVerb} el Día ${day} de ${month.charAt(0).toUpperCase() + month.slice(1)} del Año ${year}\n` +
 			`${sectionText}\n\n` +
 			`Para cuando esté Disponible en el Catálogo.\n\n` +
 			`¡Muchas gracias!`;
