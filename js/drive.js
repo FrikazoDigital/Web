@@ -11,6 +11,9 @@ window.CATALOGO_DRIVE = (() => {
 
     // Almacena los pósteres encontrados
     let posterIndex = new Map();
+	
+	// Índice independiente de pósteres de Smart Games
+	let smartGamePosterIndex = new Map();
 
     // =====================================================
     // NORMALIZAR TEXTOS
@@ -343,7 +346,109 @@ window.CATALOGO_DRIVE = (() => {
         return posterIndex.get(key) || null;
 
     }
+	
+	// =====================================================
+    // CARGAR PÓSTERES DE SMART GAMES
+    // =====================================================
 
+    async function loadSmartGamesPosters(folderId) {
+
+        smartGamePosterIndex.clear();
+
+        if (!folderId) {
+            throw new Error(
+                "No se indicó el ID de la carpeta de Smart Games."
+            );
+        }
+
+        // Obtener las subcarpetas de Smart Games
+        const folders = await listFolder(folderId);
+
+        const imageFolders = folders.filter(folder =>
+            folder.mimeType === "application/vnd.google-apps.folder"
+        );
+
+        // Consultar cada subcarpeta
+        await Promise.all(imageFolders.map(async folder => {
+
+            const files = await listFolder(folder.id);
+
+            const images = files.filter(file =>
+                file.mimeType && file.mimeType.startsWith("image/")
+            );
+
+            // Identificar la carpeta correspondiente
+            const folderKey = normalize(folder.name);
+
+            // Carpeta interna "Smart Games":
+            // contiene los pósteres de emuladores e instaladores.
+            const isPlatformFolder = folderKey === "smartgames";
+
+            // Las demás carpetas corresponden a consolas.
+            // Ejemplo: Smart Games (R GameCube) -> gamecube
+            const abbreviation = isPlatformFolder
+                ? ""
+                : folderKey.replace(/^smartgamesr?/, "");
+
+            images.forEach(file => {
+
+                const title = getFileNameWithoutExtension(file.name);
+                const titleKey = normalize(title);
+
+                const key = isPlatformFolder
+                    ? `platform|${titleKey}`
+                    : `game|${abbreviation}|${titleKey}`;
+
+                smartGamePosterIndex.set(key, getImageUrl(file));
+
+            });
+
+        }));
+
+        if (CONFIG.DEBUG) {
+            console.log(
+                "Pósteres de Smart Games encontrados:",
+                smartGamePosterIndex.size
+            );
+        }
+
+        return {
+            folders: imageFolders.length,
+            posters: smartGamePosterIndex.size
+        };
+
+    }
+
+
+    // =====================================================
+    // BUSCAR PÓSTER DE SMART GAMES
+    // =====================================================
+
+    function findSmartGamePoster(type, abbreviation, title) {
+
+        const titleKey = normalize(title);
+
+        let key;
+
+        if (type === "platform") {
+
+            key = `platform|${titleKey}`;
+
+        } else if (type === "game") {
+
+            const abbreviationKey = normalize(abbreviation);
+
+            key = `game|${abbreviationKey}|${titleKey}`;
+
+        } else {
+
+            return null;
+
+        }
+
+        return smartGamePosterIndex.get(key) || null;
+
+    }
 
     // =====================================================
     // OBTENER ESTADÍSTICAS
@@ -366,16 +471,20 @@ window.CATALOGO_DRIVE = (() => {
 
     return {
 
-        loadAllPosters,
+		loadAllPosters,
 
-        findPoster,
+		findPoster,
 
-        findPosterInfo,
+		findPosterInfo,
 
-        getStats,
+		loadSmartGamesPosters,
 
-        normalize
+		findSmartGamePoster,
 
-    };
+		getStats,
+
+		normalize
+
+	};
 
 })();
