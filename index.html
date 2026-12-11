@@ -12,6 +12,7 @@
 
     <link rel="stylesheet" href="css/styles.css">
 	<link rel="stylesheet" href="css/proximamente.css">
+	<link rel="stylesheet" href="css/smartgames.css">
 
     <!-- Configuración del catálogo -->
     <script src="js/config.js" defer></script>
@@ -20,6 +21,7 @@
     <script src="js/drive.js" defer></script>
     <script src="js/app.js" defer></script>
 	<script src="js/fullscreen.js" defer></script>
+	<script src="js/smartgames.js" defer></script>
 </head>
 
 <body>
@@ -120,11 +122,54 @@
         </div>
 
     </header>
+	
+	<!-- SELECTOR PRINCIPAL DE SECCIONES -->
+    <nav class="catalog-mode-nav" aria-label="Secciones principales">
 
+        <button
+            type="button"
+            id="showMoviesMode"
+            class="catalog-mode-button active"
+            aria-pressed="true"
+        >
+            🎬 Películas y Series
+        </button>
+
+        <button
+            type="button"
+            id="showSmartGamesMode"
+            class="catalog-mode-button"
+            aria-pressed="false"
+        >
+            🎮 Smart Games
+        </button>
+
+    </nav>
 
     <!-- CONTENIDO PRINCIPAL -->
     <main class="main-container">
+		
+		<!-- BANNER ANIMADO DE SMART GAMES -->
+		<section id="smartGamesBanner" class="sg-banner" hidden>
 
+			<div class="sg-banner-heading">
+				<div>
+					<h2>🎮 Descubre el Mundo de Smart Games !!!</h2>
+				</div>
+
+				<span class="sg-banner-hint">
+					🎮 Explora tus Videojuegos Favoritos !!!
+				</span>
+			</div>
+
+			<div class="sg-banner-window">
+				<div id="smartGamesBannerTrack" class="sg-banner-track">
+					<!-- Los videojuegos se generan desde JavaScript -->
+				</div>
+			</div>
+
+		</section>
+		
         <!-- BANNER ANIMADO DE PELÍCULAS Y SERIES -->
         <section id="movieBanner" class="movie-banner" hidden>
 
@@ -147,6 +192,143 @@
             </div>
 
         </section>
+		
+		<!-- SECCIÓN PRINCIPAL DE SMART GAMES -->
+		<section id="smartGamesSection" class="smart-games-section" hidden>
+
+			<!-- BUSCADOR GENERAL -->
+			<div class="sg-search-section">
+				<input
+					type="text"
+					id="smartGamesSearch"
+					placeholder="Buscar videojuegos..."
+					autocomplete="off"
+				>
+
+				<button type="button" id="clearSmartGamesSearch">
+					Limpiar
+				</button>
+
+				<div id="smartGamesSearchInfo" hidden></div>
+				<div id="smartGamesSearchResults"></div>
+				<div id="smartGamesSearchPagination"></div>
+			</div>
+
+			<!-- VISTA PRINCIPAL: PLATAFORMAS -->
+			<div id="smartGamesMainView">
+
+				<div id="smartGamesLoading" hidden>
+					Cargando Smart Games...
+				</div>
+
+				<div id="smartGamesError" hidden></div>
+				<div id="smartGamesEmpty" hidden></div>
+
+				<div id="smartGamesPlatformGrid"></div>
+
+			</div>
+
+			<!-- VISTA INTERNA DE UNA PLATAFORMA -->
+			<div id="smartGamesPlatformView" hidden>
+
+				<button type="button" id="backToSmartGames">
+					← Volver a Smart Games
+				</button>
+
+				<h2 id="smartGamesPlatformTitle"></h2>
+
+				<p id="smartGamesPlatformDescription"></p>
+
+				<img
+					id="smartGamesPlatformPoster"
+					src=""
+					alt=""
+					hidden
+				>
+
+				<p id="smartGamesPlatformObservations"></p>
+
+				<button type="button" id="smartGamesPlatformAdd">
+					Agregar al Carrito
+				</button>
+
+				<div id="smartGamesCollectionNotice"></div>
+
+				<div id="smartGamesGamesGrid"></div>
+
+				<div id="smartGamesPagination"></div>
+
+			</div>
+			
+			<!-- BOTÓN DEL CARRITO DE SMART GAMES -->
+			<button
+				type="button"
+				id="smartGamesCartButton"
+				class="sg-cart-button"
+			>
+				🛒 Carrito
+			</button>
+			
+		</section>
+
+		<!-- VENTANA DE DETALLES DEL VIDEOJUEGO -->
+		<div id="smartGameDetail" hidden>
+
+			<div id="smartGameDetailOverlay"></div>
+
+			<div class="sg-detail-content">
+
+				<button
+					type="button"
+					id="smartGameDetailClose"
+					aria-label="Cerrar detalles"
+				>
+					✕
+				</button>
+
+				<img
+					id="smartGameDetailPoster"
+					src=""
+					alt=""
+				>
+
+				<div class="sg-detail-information">
+
+					<h2 id="smartGameDetailTitle"></h2>
+
+					<p id="smartGameDetailEnglish"></p>
+
+					<p id="smartGameDetailConsole"></p>
+
+					<p id="smartGameDetailCategory"></p>
+
+					<p id="smartGameDetailSize"></p>
+
+					<p id="smartGameDetailObservations"></p>
+
+					<div class="sg-detail-actions">
+
+						<button
+							type="button"
+							id="smartGameDetailPurchase"
+						>
+							Comprar
+						</button>
+
+						<button
+							type="button"
+							id="smartGameDetailAdd"
+						>
+							Agregar al Carrito
+						</button>
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</div>
 		
 		<!-- SECCIÓN PRÓXIMAMENTE -->
 		<section

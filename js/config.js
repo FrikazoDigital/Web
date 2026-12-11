@@ -63,7 +63,31 @@ window.CATALOGO_CONFIG = {
 	//Precios Peliculas y Series
 	MOVIE_PRICE: 4000,
 	SERIES_PRICE: 20000,
-	TICKET_VALUE: 100
+	TICKET_VALUE: 100,
+	
+	// =====================================================
+    // CONFIGURACIÓN SMART GAMES
+    // =====================================================
+
+    // Archivo JSON de videojuegos
+    SMART_GAMES_JSON_URL: "SmartGames.json",
+
+    // ID de la carpeta raíz "Smart Games" de Google Drive
+    SMART_GAMES_POSTERS_FOLDER_ID: "1JJpIkIXARVXnO_uCVINi1cYo_4GtgM9m",
+
+    // Videojuegos por página
+    SMART_GAMES_PAGE_SIZE: 18,
+
+    // Precios por categoría (COP)
+    // Bronce: precio de la colección completa
+    // Plata, Oro y Diamante: precio por videojuego individual
+    SMART_GAMES_PRICE_BRONCE: 50000,
+    SMART_GAMES_PRICE_PLATA: 10000,
+    SMART_GAMES_PRICE_ORO: 20000,
+    SMART_GAMES_PRICE_DIAMANTE: 30000,
+
+    // Videojuegos por categoría que aparecerán en el banner
+    BANNER_GAMES_PER_CATEGORY: 10
 };
 
 
