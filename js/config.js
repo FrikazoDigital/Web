@@ -76,7 +76,7 @@ window.CATALOGO_CONFIG = {
     SMART_GAMES_POSTERS_FOLDER_ID: "1JJpIkIXARVXnO_uCVINi1cYo_4GtgM9m",
 
     // Videojuegos por página
-    SMART_GAMES_PAGE_SIZE: 18,
+    SMART_GAMES_PAGE_SIZE: 20,
 
     // Precios por categoría (COP)
     // Bronce: precio de la colección completa
