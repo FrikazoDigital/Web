@@ -194,44 +194,59 @@
         </section>
 		
 		<!-- SECCIÓN PRINCIPAL DE SMART GAMES -->
-		<section id="smartGamesSection" class="smart-games-section" hidden>
+		<section id="smartGamesSection" class="smartgames-section" hidden>
 
 			<!-- BUSCADOR GENERAL -->
-			<div class="sg-search-section">
-				<input
-					type="text"
-					id="smartGamesSearch"
-					placeholder="Buscar videojuegos..."
-					autocomplete="off"
-				>
+			<div class="sg-search-panel">
 
-				<button type="button" id="clearSmartGamesSearch">
-					Limpiar
-				</button>
+				<label for="smartGamesSearch">Buscar Videojuegos</label>
 
-				<div id="smartGamesSearchInfo" hidden></div>
-				<div id="smartGamesSearchResults"></div>
-				<div id="smartGamesSearchPagination"></div>
+				<div class="sg-search-box">
+
+					<input
+						type="text"
+						id="smartGamesSearch"
+						placeholder="Buscar videojuegos..."
+						autocomplete="off"
+					>
+
+					<button
+						type="button"
+						id="clearSmartGamesSearch"
+						aria-label="Limpiar búsqueda"
+					>
+						×
+					</button>
+
+				</div>
+
+				<div id="smartGamesSearchInfo" class="sg-search-info" hidden></div>
+
+				<div id="smartGamesSearchResults" class="sg-game-grid" hidden></div>
+
+				<div id="smartGamesSearchPagination" class="sg-pagination" hidden></div>
+
 			</div>
 
 			<!-- VISTA PRINCIPAL: PLATAFORMAS -->
 			<div id="smartGamesMainView">
 
-				<div id="smartGamesLoading" hidden>
+				<div id="smartGamesLoading" class="sg-status" hidden>
 					Cargando Smart Games...
 				</div>
 
-				<div id="smartGamesError" hidden></div>
-				<div id="smartGamesEmpty" hidden></div>
+				<div id="smartGamesError" class="sg-status sg-error" hidden></div>
 
-				<div id="smartGamesPlatformGrid"></div>
+				<div id="smartGamesEmpty" class="sg-status" hidden></div>
+
+				<div id="smartGamesPlatformGrid" class="sg-platform-grid"></div>
 
 			</div>
 
 			<!-- VISTA INTERNA DE UNA PLATAFORMA -->
 			<div id="smartGamesPlatformView" hidden>
 
-				<button type="button" id="backToSmartGames">
+				<button type="button" id="backToSmartGames" class="sg-back-button">
 					← Volver a Smart Games
 				</button>
 
@@ -241,6 +256,7 @@
 
 				<img
 					id="smartGamesPlatformPoster"
+					class="sg-platform-detail-poster"
 					src=""
 					alt=""
 					hidden
@@ -248,15 +264,15 @@
 
 				<p id="smartGamesPlatformObservations"></p>
 
-				<button type="button" id="smartGamesPlatformAdd">
+				<button type="button" id="smartGamesPlatformAdd" class="sg-primary-button">
 					Agregar al Carrito
 				</button>
 
-				<div id="smartGamesCollectionNotice"></div>
+				<div id="smartGamesCollectionNotice" class="sg-collection-notice" hidden></div>
 
-				<div id="smartGamesGamesGrid"></div>
+				<div id="smartGamesGamesGrid" class="sg-game-grid"></div>
 
-				<div id="smartGamesPagination"></div>
+				<div id="smartGamesPagination" class="sg-pagination"></div>
 
 			</div>
 			
@@ -272,15 +288,16 @@
 		</section>
 
 		<!-- VENTANA DE DETALLES DEL VIDEOJUEGO -->
-		<div id="smartGameDetail" hidden>
+		<div id="smartGameDetail" class="sg-detail-modal" aria-hidden="true">
 
-			<div id="smartGameDetailOverlay"></div>
+			<div id="smartGameDetailOverlay" class="sg-detail-overlay"></div>
 
 			<div class="sg-detail-content">
 
 				<button
 					type="button"
 					id="smartGameDetailClose"
+					class="sg-detail-close"
 					aria-label="Cerrar detalles"
 				>
 					✕
@@ -292,11 +309,11 @@
 					alt=""
 				>
 
-				<div class="sg-detail-information">
+				<div class="sg-detail-info">
 
 					<h2 id="smartGameDetailTitle"></h2>
 
-					<p id="smartGameDetailEnglish"></p>
+					<p id="smartGameDetailEnglish" class="sg-detail-english"></p>
 
 					<p id="smartGameDetailConsole"></p>
 
@@ -306,18 +323,14 @@
 
 					<p id="smartGameDetailObservations"></p>
 
+					<p class="sg-detail-purchase" id="smartGameDetailPurchase"></p>
+
 					<div class="sg-detail-actions">
 
 						<button
 							type="button"
-							id="smartGameDetailPurchase"
-						>
-							Comprar
-						</button>
-
-						<button
-							type="button"
 							id="smartGameDetailAdd"
+							class="sg-detail-add"
 						>
 							Agregar al Carrito
 						</button>

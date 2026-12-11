@@ -135,3 +135,54 @@
     .sg-detail-content > img { width:min(210px,100%); max-height:260px; margin:auto; }
     .sg-detail-info { padding:0; }
 }
+
+/* Ajustes de la ventana de detalles */
+.sg-detail-info h2 {
+    margin: 0 0 7px;
+    font-size: 1.55rem;
+}
+
+.sg-detail-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.sg-detail-purchase {
+    margin: 0;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-secondary);
+    background: var(--surface);
+}
+
+.sg-detail-add {
+    cursor: pointer;
+}
+
+.sg-platform-detail-poster[hidden],
+.sg-collection-notice[hidden] {
+    display: none;
+}
+
+/* Botones principales de navegación y acciones */
+.sg-back-button,
+.sg-primary-button,
+.sg-secondary-button,
+.sg-cart-button,
+.sg-detail-close,
+.sg-detail-add {
+    cursor: pointer;
+}
+
+/* Botón para agregar una colección */
+#smartGamesPlatformAdd {
+    margin: 12px 0 20px;
+}
+
+/* Botón para regresar a las plataformas */
+#backToSmartGames {
+    margin-bottom: 18px;
+}
