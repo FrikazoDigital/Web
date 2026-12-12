@@ -788,7 +788,7 @@
 
 			year.textContent = item.type === "smartgame"
 				? `Categoría: ${item.category || "No Disponible"}`
-				: movie
+				: movie
 					? movie["Año"] || "Año No Disponible"
 					: "";
 
