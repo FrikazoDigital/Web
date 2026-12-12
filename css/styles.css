@@ -2878,7 +2878,7 @@ button {
     }
 
     .movie-banner-heading h2 {
-        font-size: 17px;
+        font-size: 15px;
     }
 
     .movie-banner-hint {
@@ -4668,6 +4668,9 @@ button {
 html {
     scrollbar-gutter: stable;
 }
+
+
+
 
 
 
