@@ -351,6 +351,12 @@
 
 		elements.cartCount.textContent = cartItems.length;
 
+		const smartGamesCartButton = document.getElementById("smartGamesCartButton");
+
+		if (smartGamesCartButton) {
+			smartGamesCartButton.textContent = `🛒 Carrito (${cartItems.length})`;
+		}
+
 	}
 	
 	// =====================================================

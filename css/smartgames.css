@@ -64,7 +64,21 @@
 .smartgames-section { width:100%; padding:18px 0 55px; animation:sgFadeIn .35s ease; }
 @keyframes sgFadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
 .sg-intro { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:24px; }
-.sg-cart-button { padding:10px 15px; border:1px solid rgba(46,174,113,.4); border-radius:10px; color:#fff; background:#12613e; font-weight:700; white-space:nowrap; }
+.sg-cart-button {
+    padding: 9px 16px;
+    border: 1px solid #E87516;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: #252525;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+.sg-cart-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 165, 0, .35);
+}
 .sg-intro h2 { font-size:2rem; margin-bottom:7px; }
 .sg-intro p,.sg-section-heading p,.sg-platform-heading p { color:var(--text-muted); }
 .sg-search-panel { padding:20px; margin-bottom:30px; border:1px solid var(--border); border-radius:15px; background:var(--surface); }
