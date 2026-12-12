@@ -238,14 +238,6 @@
         open.textContent = "Explorar Videojuegos";
         open.addEventListener("click", () => openPlatform(platform));
         actions.appendChild(open);
-        if (normalize(platform.Categoria) === "bronce") {
-            const add = document.createElement("button");
-            add.type = "button";
-            add.className = "sg-secondary-button";
-            add.textContent = `🛒 Agregar al Carrito`;
-            add.addEventListener("click", () => addCollectionToCart(platform));
-            actions.appendChild(add);
-        }
         info.append(title, meta, size, actions);
         card.append(poster, info);
         return card;
