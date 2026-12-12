@@ -1,5 +1,5 @@
 /* =========================================================
-   FRIKAZO DIGITAL - MÃ“DULO SMART GAMES
+   FRIKAZO DIGITAL - MODULO SMART GAMES
    Archivo: smartgames.js
    ========================================================= */
 
@@ -96,7 +96,7 @@
 
     function formatSize(value) {
         const n = numberValue(value);
-        if (n === null) return "Tama?o No Disponible";
+        if (n === null) return "TamaÃ±o No Disponible";
         return n >= 1024 ? `${(n / 1024).toFixed(2)} GB` : `${Math.round(n)} MB`;
     }
 
@@ -163,12 +163,12 @@
             img.onerror = () => {
                 img.remove();
                 holder.classList.add("is-placeholder");
-                holder.textContent = "ðŸŽ®";
+                holder.textContent = "é¦ƒå¹ƒ";
             };
             holder.appendChild(img);
         } else {
             holder.classList.add("is-placeholder");
-            holder.textContent = "ðŸŽ®";
+            holder.textContent = "é¦ƒå¹ƒ";
         }
         return holder;
     }
@@ -227,9 +227,9 @@
         const title = document.createElement("h4");
         title.textContent = platform.Titulo;
         const meta = document.createElement("p");
-        meta.textContent = `${platform.Tipo} ¡¤ ${platform.Categoria} ¡¤ ${getGameCount(platform)} Videojuegos`;
+        meta.textContent = `${platform.Tipo} Â· ${platform.Categoria} Â· ${getGameCount(platform)} Videojuegos`;
         const size = document.createElement("p");
-        size.textContent = `Tama?o: ${formatSize(platform["Tama?o (MB)"])}`;
+        size.textContent = `TamaÃ±o: ${formatSize(platform["TamaÃ±o (MB)"])}`;
         const actions = document.createElement("div");
         actions.className = "sg-card-actions";
         const open = document.createElement("button");
@@ -242,7 +242,7 @@
             const add = document.createElement("button");
             add.type = "button";
             add.className = "sg-secondary-button";
-            add.textContent = `?? Agregar al Carrito`;
+            add.textContent = `ðŸ›’ Agregar al Carrito`;
             add.addEventListener("click", () => addCollectionToCart(platform));
             actions.appendChild(add);
         }
@@ -271,7 +271,7 @@
             platform: platform.Titulo,
             abbreviation: platform.Abreviatura,
             category: platform.Categoria,
-            sizeMB: numberValue(platform["Tama?o (MB)"]),
+            sizeMB: numberValue(platform["TamaÃ±o (MB)"]),
             price,
             posterUrl: getPoster(platform, true),
             code: platform.Codigo
@@ -299,7 +299,7 @@
             platform: platform?.Titulo || game.Consola || game.Abreviatura,
             abbreviation: game.Abreviatura,
             category: game.Categoria,
-            sizeMB: numberValue(game["Tama?o (MB)"]),
+            sizeMB: numberValue(game["TamaÃ±o (MB)"]),
             price,
             posterUrl: getPoster(game, false),
             code: game.Codigo
@@ -324,9 +324,9 @@
         english.textContent = game["Titulo Ingles"] || "";
         english.hidden = !game["Titulo Ingles"];
         const meta = document.createElement("p");
-        meta.textContent = `${game.Consola || game.Abreviatura} ¡¤ ${game.Categoria}`;
+        meta.textContent = `${game.Consola || game.Abreviatura} Â· ${game.Categoria}`;
         const size = document.createElement("p");
-        size.textContent = formatSize(game["Tama?o (MB)"]);
+        size.textContent = formatSize(game["TamaÃ±o (MB)"]);
         const actions = document.createElement("div");
         actions.className = "sg-card-actions";
         const open = document.createElement("button");
@@ -351,7 +351,7 @@
             const add = document.createElement("button");
             add.type = "button";
             add.className = "sg-primary-button";
-            add.textContent = `?? Agregar al Carrito`;
+            add.textContent = `ðŸ›’ Agregar al Carrito`;
             add.addEventListener("click", () => addGameToCart(game));
             actions.appendChild(add);
         }
@@ -382,12 +382,12 @@
             button.addEventListener("click", () => callback(target));
             el.pagination.appendChild(button);
         };
-        addButton("?", page - 1, page === 1);
+        addButton("â€¹", page - 1, page === 1);
         for (let p = 1; p <= totalPages; p++) {
             if (totalPages > 7 && Math.abs(p - page) > 2 && p !== 1 && p !== totalPages) continue;
             addButton(String(p), p, false, p === page);
         }
-        addButton("?", page + 1, page === totalPages);
+        addButton("â€º", page + 1, page === totalPages);
     }
 
     function renderSearchPagination(totalPages, page) {
@@ -406,12 +406,12 @@
             });
             el.searchPagination.appendChild(button);
         };
-        addButton("?", page - 1, page === 1);
+        addButton("â€¹", page - 1, page === 1);
         for (let p = 1; p <= totalPages; p++) {
             if (totalPages > 7 && Math.abs(p - page) > 2 && p !== 1 && p !== totalPages) continue;
             addButton(String(p), p, false, p === page);
         }
-        addButton("?", page + 1, page === totalPages);
+        addButton("â€º", page + 1, page === totalPages);
     }
 
     function renderGlobalSearchPage() {
@@ -433,7 +433,7 @@
         el.platformView.hidden = false;
         el.platformTitle.textContent = platform.Titulo;
         const games = gamesForPlatform(platform);
-        el.platformDescription.textContent = `${platform.Consola || platform.Titulo} ¡¤ ${platform.Tipo} ¡¤ ${platform.Categoria} ¡¤ ${games.length} Videojuegos ¡¤ ${formatSize(platform["Tama?o (MB)"])}`;
+        el.platformDescription.textContent = `${platform.Consola || platform.Titulo} Â· ${platform.Tipo} Â· ${platform.Categoria} Â· ${games.length} Videojuegos Â· ${formatSize(platform["TamaÃ±o (MB)"])}`;
         const platformPoster = getPoster(platform, true);
         el.platformPoster.onerror = () => { el.platformPoster.hidden = true; };
         el.platformPoster.onload = () => { el.platformPoster.hidden = false; };
@@ -443,7 +443,7 @@
         el.platformObservations.hidden = !platform.Observaciones;
         const isBronze = normalize(platform.Categoria) === "bronce";
         el.platformAdd.hidden = !isBronze;
-        el.platformAdd.textContent = `?? Agregar al Carrito`;
+        el.platformAdd.textContent = `ðŸ›’ Agregar al Carrito`;
         if (isBronze) {
             el.notice.hidden = false;
             el.notice.innerHTML = `<strong>Coleccion Bronce:</strong> Esta Plataforma se ofrece como Coleccion Completa. Los Videojuegos No se Ofrecen Individualmente.`;
@@ -519,7 +519,7 @@
         el.detailEnglish.hidden = !game["Titulo Ingles"];
         el.detailConsole.textContent = game.Consola || game.Abreviatura || "No disponible";
         el.detailCategory.textContent = game.Categoria || "No disponible";
-        el.detailSize.textContent = formatSize(game["Tama?o (MB)"]);
+        el.detailSize.textContent = formatSize(game["TamaÃ±o (MB)"]);
         el.detailObservations.textContent = game.Observaciones || "";
         el.detailObservations.hidden = !game.Observaciones;
         if (normalize(game.Categoria) === "bronce") {
@@ -528,7 +528,7 @@
         } else {
             el.detailPurchase.textContent = `Compra Individual`;
             el.detailAdd.hidden = false;
-            el.detailAdd.textContent = "?? Agregar al Carrito";
+            el.detailAdd.textContent = "ðŸ›’ Agregar al Carrito";
         }
         el.detail.classList.add("open");
         el.detail.setAttribute("aria-hidden", "false");
@@ -573,7 +573,7 @@
                 const title = document.createElement("span");
                 title.textContent = game.Titulo;
                 const category = document.createElement("small");
-                category.textContent = `${game.Consola || game.Abreviatura} ¡¤ ${game.Categoria}`;
+                category.textContent = `${game.Consola || game.Abreviatura} Â· ${game.Categoria}`;
                 button.append(poster, title, category);
                 button.addEventListener("click", () => {
                     const platform = getPlatformForGame(game);
@@ -644,7 +644,7 @@
             allRecords = data.filter(record => record && typeof record === "object" && record.Codigo && record.Titulo && record.Tipo);
             if (!allRecords.length) throw new Error("SmartGames.json No contiene Registros Validos.");
             platforms = allRecords.filter(record => record.Tipo === "Emulador" || record.Tipo === "Instalador");
-            platforms.sort((a, b) => CATEGORY_ORDER.indexOf(a.Categoria) - CATEGORY_ORDER.indexOf(b.Categoria) || a.Titulo.localeCompare(b.Titulo, "es"));
+            /*platforms.sort((a, b) => CATEGORY_ORDER.indexOf(a.Categoria) - CATEGORY_ORDER.indexOf(b.Categoria) || a.Titulo.localeCompare(b.Titulo, "es"));*/
             el.loading.hidden = true;
             renderPlatforms();
             try {

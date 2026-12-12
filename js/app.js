@@ -715,7 +715,16 @@
 
 			posterContainer.className = "cart-item-poster";
 
-			if (movie) {
+			if (item.type === "smartgame" && item.posterUrl) {
+
+				const image = document.createElement("img");
+				image.src = item.posterUrl;
+				image.alt = item.title;
+				image.loading = "lazy";
+
+				posterContainer.appendChild(image);
+
+			} else if (movie) {
 
 				const poster = getMoviePoster(movie);
 
@@ -738,6 +747,7 @@
 					`;
 
 					posterContainer.appendChild(zoomHint);
+
 				} else {
 
 					posterContainer.textContent = "🎬";
@@ -746,7 +756,7 @@
 
 			} else {
 
-				posterContainer.textContent = "🎬";
+				posterContainer.textContent = "🎮";
 
 			}
 
@@ -761,19 +771,33 @@
 
 			const genre = document.createElement("p");
 
-			genre.textContent = movie
-				? movie.Genero || "Género no disponible"
-				: "No disponible en el catálogo";
+			if (item.type === "smartgame") {
+
+				genre.textContent =
+					`${item.productType === "collection" ? "Coleccion Completa" : "Videojuego Individual"} · ${item.platform || "Plataforma No Disponible"}`;
+
+			} else {
+
+				genre.textContent = movie
+					? movie.Genero || "Genero No Disponible"
+					: "No Disponible en el Catálogo";
+
+			}
 
 			const year = document.createElement("p");
 
-			year.textContent = movie
-				? movie["Año"] || "Año no disponible"
-				: "";
+			year.textContent = item.type === "smartgame"
+				? `Categoría: ${item.category || "No Disponible"}`
+				: movie
+					? movie["Año"] || "Año No Disponible"
+					: "";
 
 			information.appendChild(title);
 			information.appendChild(genre);
-			information.appendChild(year);
+
+			if (year.textContent) {
+				information.appendChild(year);
+			}
 
 			// BOTÓN ELIMINAR
 			const removeButton = document.createElement("button");
@@ -846,7 +870,7 @@
 	function makeWhatsAppOrder() {
 
 		if (cartItems.length === 0) {
-			alert("Tu carrito está Vacío. Agrega Películas o Series antes de hacer un Pedido.");
+			alert("Tu Carrito está Vacío. Agrega Productos Antes de Hacer un Pedido.");
 			return;
 		}
 		
@@ -879,52 +903,63 @@
 		
 		let missingSizes = false;
 		let missingPrices = false;
+		let missingTickets = false;
 		
 		const movieList = cartItems
 			.map((item, index) => {
 
-				const movie = findCartMovie(item);
+				const isSmartGame = item.type === "smartgame";
+				const movie = isSmartGame ? null : findCartMovie(item);
 
 				const year = movie
-					? movie["Año"] || "No disponible"
-					: "No disponible";
+					? movie["Año"] || "No Disponible"
+					: "No Disponible";
 
-				const genre = movie
-					? movie.Genero || "No disponible"
-					: "No disponible";
-				
+				const genre = isSmartGame
+					? `${item.productType === "collection" ? "Coleccion Completa" : "Videojuego Individual"} · ${item.platform || "Plataforma No Disponible"} · ${item.category || "Categoría No Disponible"}`
+					: movie
+						? movie.Genero || "No Disponible"
+						: "No Disponible";
+
 				// Calcular tamaño
-				const sizeMB = movie
-					? Number(String(movie["Tamaño (MB)"] ?? "").trim().replace(/,/g, ""))
-					: NaN;
+				const sizeMB = isSmartGame
+					? Number(item.sizeMB)
+					: movie
+						? Number(String(movie["Tamaño (MB)"] ?? "").trim().replace(/,/g, ""))
+						: NaN;
 
 				let sizeText;
-				
+
 				if (Number.isFinite(sizeMB) && sizeMB >= 0) {
 					totalSizeMB += sizeMB;
 					sizeText = formatSize(sizeMB);
 				} else {
-					sizeText = "No disponible";
+					sizeText = "No Disponible";
 					missingSizes = true;
 				}
-				
+
 				// Determinar si es serie
 				const isSeries = movie
 					? normalize(movie.Genero) === normalize("Series")
 					: false;
 
-				// Determinar precio según el género
+				// Determinar precio
 				let itemPrice = NaN;
 
-				if (movie) {
+				if (isSmartGame) {
+
+					itemPrice = Number(item.price);
+
+				} else if (movie) {
 
 					itemPrice = Number(
 						isSeries
 							? CONFIG.SERIES_PRICE
 							: CONFIG.MOVIE_PRICE
 					);
+
 				}
-				
+
 				let priceText;
 				let ticketsText;
 
@@ -936,28 +971,39 @@
 					const ticketValue = Number(CONFIG.TICKET_VALUE);
 
 					if (Number.isFinite(ticketValue) && ticketValue > 0) {
+
 						const itemTickets = Math.floor(itemPrice / ticketValue);
 
 						totalTickets += itemTickets;
 						ticketsText = itemTickets.toLocaleString("es-CO");
+
 					} else {
-						ticketsText = "No disponible";
+
+						ticketsText = "No Disponible";
+						missingTickets = true;
+
 					}
 
 				} else {
-					priceText = "No disponible";
-					ticketsText = "No disponible";
+
+					priceText = "No Disponible";
+					ticketsText = "No Disponible";
 					missingPrices = true;
+
 				}
-				
+
 				const chaptersText = isSeries
-					? `   📺 Capítulos: ${movie?.Capitulos || "No disponible"}\n`
+					? `   📺 Capítulos: ${movie?.Capitulos || "No Disponible"}\n`
 					: "";
+
+				const yearText = isSmartGame
+					? ""
+					: `   📅 Año: ${year}\n`;
 
 				return `${index + 1}. ${item.title}\n` +
 					`   🎭 Género: ${genre}\n` +
 					chaptersText +
-					`   📅 Año: ${year}\n` +
+					yearText +
 					`   💾 Peso: ${sizeText}\n` +
 					`   💰 Valor: ${priceText}\n` +
 					`   🎟️ Tickets: ${ticketsText}`;
@@ -974,10 +1020,10 @@
 			`¡Hola, Frikazo Digital! 👋\n\n` +
 			`Quiero realizar el siguiente pedido:\n\n` +
 			`${movieList}\n\n` +
-			`🎬 Títulos Totales: ${cartItems.length}\n` +
+			`🎬 Productos Totales: ${cartItems.length}\n` +
 			`💾 Peso Total: ${totalSizeText}\n` +
 			`💰 Valor Total: ${totalPriceText}\n` +
-			`🎟️ Tickets Totales: ${missingPrices ? "No disponible" : totalTickets.toLocaleString("es-CO")}\n\n` +
+			`🎟️ Tickets Totales: ${(missingPrices || missingTickets) ? "No Disponible" : totalTickets.toLocaleString("es-CO")}\n\n` +
 			`📢 Recuerda Ver los Combos y Promociones Vigentes para Aplicar a Descuentos !!!` +
 			(missingSizes
 				? `\n⚠️ Algunos Tamaños no están Disponibles en el Catálogo.`
@@ -996,21 +1042,28 @@
 	// Abrir sección del carrito
 	function openCart() {
 
-		// Salir de películas aleatorias si está activa
-		if (isRandomMoviesView) {
-			toggleRandomMovies();
-		}
+		const fromSmartGames =
+			window.FRIKAZO_SMARTGAMES?.isActive?.() === true;
 
-		// Salir de TOP 10 si está activo
-		if (isTop10View) {
-			toggleTop10();
-		}
-		
-		elements.heroSection.hidden = true;
-		
-		elements.filtersSection.hidden = true;
+		if (fromSmartGames) {
 
-		elements.catalogSection.hidden = true;
+			window.FRIKAZO_SMARTGAMES.onCartOpen();
+
+		} else {
+
+			if (isRandomMoviesView) {
+				toggleRandomMovies();
+			}
+
+			if (isTop10View) {
+				toggleTop10();
+			}
+
+			elements.heroSection.hidden = true;
+			elements.filtersSection.hidden = true;
+			elements.catalogSection.hidden = true;
+
+		}
 
 		elements.cartSection.hidden = false;
 
@@ -1028,11 +1081,17 @@
 	function closeCart() {
 
 		elements.cartSection.hidden = true;
-		
-		elements.heroSection.hidden = false;
-		
-		elements.filtersSection.hidden = false;
 
+		if (window.FRIKAZO_SMARTGAMES?.isActive?.() === true) {
+
+			window.FRIKAZO_SMARTGAMES.onCartClose();
+
+			return;
+
+		}
+
+		elements.heroSection.hidden = false;
+		elements.filtersSection.hidden = false;
 		elements.catalogSection.hidden = false;
 
 		elements.filtersSection.scrollIntoView({
@@ -1041,7 +1100,50 @@
 		});
 
 	}
+	
+	// =====================================================
+	// CONEXIÓN DEL CARRITO CON OTROS MÓDULOS
+	// =====================================================
 
+	window.FRIKAZO_CART = {
+
+		open: openCart,
+
+		close: closeCart,
+
+		addItem: function(item) {
+
+			if (
+				!item ||
+				typeof item.key !== "string" ||
+				typeof item.title !== "string"
+			) {
+				return false;
+			}
+
+			const alreadyExists = cartItems.some(existingItem =>
+				existingItem.key === item.key
+			);
+
+			if (alreadyExists) {
+				alert("Este Producto Ya se Encuentra en tu Carrito.");
+				return false;
+			}
+
+			cartItems.push(item);
+
+			saveCart();
+
+			if (!elements.cartSection.hidden) {
+				renderCart();
+			}
+
+			return true;
+
+		}
+
+	};
+	
     // =====================================================
     // CONFIGURAR IDENTIDAD DEL CATÁLOGO
     // =====================================================
