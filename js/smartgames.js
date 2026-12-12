@@ -382,12 +382,12 @@
             button.addEventListener("click", () => callback(target));
             el.pagination.appendChild(button);
         };
-        addButton("â€?, page - 1, page === 1);
+        addButton("?", page - 1, page === 1);
         for (let p = 1; p <= totalPages; p++) {
             if (totalPages > 7 && Math.abs(p - page) > 2 && p !== 1 && p !== totalPages) continue;
             addButton(String(p), p, false, p === page);
         }
-        addButton("â€?, page + 1, page === totalPages);
+        addButton("?", page + 1, page === totalPages);
     }
 
     function renderSearchPagination(totalPages, page) {
@@ -406,12 +406,12 @@
             });
             el.searchPagination.appendChild(button);
         };
-        addButton("â€?, page - 1, page === 1);
+        addButton("?", page - 1, page === 1);
         for (let p = 1; p <= totalPages; p++) {
             if (totalPages > 7 && Math.abs(p - page) > 2 && p !== 1 && p !== totalPages) continue;
             addButton(String(p), p, false, p === page);
         }
-        addButton("â€?, page + 1, page === totalPages);
+        addButton("?", page + 1, page === totalPages);
     }
 
     function renderGlobalSearchPage() {
