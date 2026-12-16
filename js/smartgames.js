@@ -31,6 +31,7 @@
         searchResults: document.getElementById("smartGamesSearchResults"),
         mainView: document.getElementById("smartGamesMainView"),
         platformGrid: document.getElementById("smartGamesPlatformGrid"),
+		platformPagination: document.getElementById("smartGamesPlatformPagination"),
         platformView: document.getElementById("smartGamesPlatformView"),
         platformTitle: document.getElementById("smartGamesPlatformTitle"),
         platformDescription: document.getElementById("smartGamesPlatformDescription"),
@@ -65,6 +66,7 @@
     let currentPlatform = null;
     let currentPage = 1;
     let searchPage = 1;
+	let platformPage = 1;
     let isActive = false;
     let pausedForCart = false;
     let currentDetailRecord = null;
@@ -219,35 +221,43 @@
     }
 
     function createPlatformCard(platform) {
-        const card = document.createElement("article");
-        card.className = "sg-platform-card";
-        const poster = createPoster(getPoster(platform, true), platform.Titulo);
-        const info = document.createElement("div");
-        info.className = "sg-card-info";
-        const title = document.createElement("h4");
-        title.textContent = platform.Titulo;
-        const meta = document.createElement("p");
-        meta.textContent = `${platform.Tipo} · ${platform.Categoria} · ${getGameCount(platform)} Videojuegos`;
-        const size = document.createElement("p");
-        size.textContent = `Tamaño: ${formatSize(platform["Tamaño (MB)"])}`;
-        const actions = document.createElement("div");
-        actions.className = "sg-card-actions";
-        const open = document.createElement("button");
-        open.type = "button";
-        open.className = "sg-primary-button";
-        open.textContent = "Explorar Videojuegos";
-        open.addEventListener("click", () => openPlatform(platform));
-        actions.appendChild(open);
-        info.append(title, meta, size, actions);
-        card.append(poster, info);
-        return card;
-    }
+		const card = document.createElement("article");
+		card.className = "sg-platform-card";
+
+		const poster = createPoster(getPoster(platform, true), platform.Titulo);
+
+		const info = document.createElement("div");
+		info.className = "sg-card-info";
+
+		const title = document.createElement("h4");
+		title.textContent = platform.Titulo;
+
+		const meta = document.createElement("p");
+		meta.textContent = `${platform.Tipo} · ${platform.Categoria}`;
+
+		info.append(title, meta);
+		card.append(poster, info);
+
+		return card;
+	}
 
     function renderPlatforms() {
-        el.platformGrid.innerHTML = "";
-        platforms.forEach(platform => el.platformGrid.appendChild(createPlatformCard(platform)));
-        el.empty.hidden = platforms.length > 0;
-    }
+		el.platformGrid.innerHTML = "";
+
+		const totalPages = Math.max(1, Math.ceil(platforms.length / PAGE_SIZE));
+		const start = (platformPage - 1) * PAGE_SIZE;
+
+		platforms.slice(start, start + PAGE_SIZE).forEach(platform => {
+			el.platformGrid.appendChild(createPlatformCard(platform));
+		});
+
+		renderPagination(totalPages, platformPage, page => {
+			platformPage = page;
+			renderPlatforms();
+		}, el.platformPagination);
+
+		el.empty.hidden = platforms.length > 0;
+	}
 
     function addCollectionToCart(platform) {
         const price = priceFor(platform.Categoria);
@@ -362,25 +372,29 @@
         return safePage;
     }
 
-    function renderPagination(totalPages, page, callback) {
-        el.pagination.innerHTML = "";
-        if (totalPages <= 1) return;
-        const addButton = (label, target, disabled = false, active = false) => {
-            const button = document.createElement("button");
-            button.type = "button";
-            button.textContent = label;
-            button.disabled = disabled;
-            button.classList.toggle("active", active);
-            button.addEventListener("click", () => callback(target));
-            el.pagination.appendChild(button);
-        };
-        addButton("‹", page - 1, page === 1);
-        for (let p = 1; p <= totalPages; p++) {
-            if (totalPages > 7 && Math.abs(p - page) > 2 && p !== 1 && p !== totalPages) continue;
-            addButton(String(p), p, false, p === page);
-        }
-        addButton("›", page + 1, page === totalPages);
-    }
+    function renderPagination(totalPages, page, callback, target = el.pagination) {
+		target.innerHTML = "";
+		if (totalPages <= 1) return;
+
+		const addButton = (label, targetPage, disabled = false, active = false) => {
+			const button = document.createElement("button");
+			button.type = "button";
+			button.textContent = label;
+			button.disabled = disabled;
+			button.classList.toggle("active", active);
+			button.addEventListener("click", () => callback(targetPage));
+			target.appendChild(button);
+		};
+
+		addButton("‹", page - 1, page === 1);
+
+		for (let p = 1; p <= totalPages; p++) {
+			if (totalPages > 7 && Math.abs(p - page) > 2 && p !== 1 && p !== totalPages) continue;
+			addButton(String(p), p, false, p === page);
+		}
+
+		addButton("›", page + 1, page === totalPages);
+	}
 
     function renderSearchPagination(totalPages, page) {
         el.searchPagination.innerHTML = "";
@@ -609,6 +623,14 @@
         el.platformAdd.addEventListener("click", () => {
             if (currentPlatform) addCollectionToCart(currentPlatform);
         });
+		el.platformPoster.addEventListener("click", () => {
+			if (el.platformPoster.hidden || !el.platformPoster.src) return;
+
+			window.FRIKAZO_POSTER_VIEWER?.open(
+				el.platformPoster.src,
+				el.platformPoster.alt
+			);
+		});
         document.addEventListener("keydown", event => {
             if (event.key === "Escape" && el.detail.classList.contains("open")) closeGameDetails();
         });

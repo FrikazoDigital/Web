@@ -5143,16 +5143,20 @@
 
 	}
 
-	function openPosterViewer() {
+	function openPosterViewer(imageUrl = null, imageAlt = null) {
 
-		const posterUrl = elements.detailPoster.src;
+		const posterUrl = imageUrl || elements.detailPoster.src;
 
-		if (!posterUrl || elements.detailPoster.style.display === "none") {
+		if (!posterUrl) return;
+
+		if (!imageUrl && elements.detailPoster.style.display === "none") {
 			return;
 		}
 
 		elements.posterViewerImage.src = posterUrl;
-		elements.posterViewerImage.alt = elements.detailPoster.alt;
+
+		elements.posterViewerImage.alt =
+			imageAlt || elements.detailPoster.alt;
 
 		resetPosterZoom();
 
@@ -5161,6 +5165,10 @@
 		document.body.style.overflow = "hidden";
 
 	}
+	
+	window.FRIKAZO_POSTER_VIEWER = {
+		open: (imageUrl, imageAlt) => openPosterViewer(imageUrl, imageAlt)
+	};
 
 	function closePosterViewer() {
 
