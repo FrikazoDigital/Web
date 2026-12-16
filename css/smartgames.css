@@ -218,8 +218,15 @@
 	.sg-game-grid {
 		grid-template-columns: 1fr;
 	}
-    .sg-platform-card,.sg-game-card { gap:11px; padding:10px; }
-    .sg-poster { width:90px; min-width:90px; height:125px; }
+    .sg-platform-card {
+		padding: 0;
+	}
+
+	.sg-poster {
+		width: 100%;
+		min-width: 0;
+		height: auto;
+	}
     .sg-platform-heading { align-items:flex-start; flex-direction:column; }
     .sg-platform-detail-poster { width:90px; height:120px; flex-basis:90px; }
     .sg-platform-detail-actions { width:100%; }
