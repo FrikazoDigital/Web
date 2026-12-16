@@ -5193,7 +5193,7 @@
 		// Abrir al hacer clic en el póster de la ficha.
 		elements.detailPoster.addEventListener(
 			"click",
-			openPosterViewer
+			() => openPosterViewer()
 		);
 
 		// Cerrar visor.
