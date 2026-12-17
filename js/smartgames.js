@@ -804,8 +804,7 @@
 
 		// Cerrar detalle de emulador o instalador
 		const closePlatformDetail = () => {
-			el.platformDetail.classList.remove("open");
-			el.platformDetail.setAttribute("aria-hidden", "true");
+			showMain();
 		};
 
 		el.platformDetailClose.addEventListener("click", closePlatformDetail);
