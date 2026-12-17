@@ -206,9 +206,9 @@
 .sg-card-info p {
     color: #E0E0E0;
     font-size: .8rem;
-    overflow-wrap: anywhere;
+    white-space: nowrap;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     gap: 4px;
 }
