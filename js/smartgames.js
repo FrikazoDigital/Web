@@ -781,11 +781,8 @@
                 category.textContent = `${game.Consola || game.Abreviatura} · ${game.Categoria}`;
                 button.append(poster, title, category);
                 button.addEventListener("click", () => {
-                    const platform = getPlatformForGame(game);
-                    if (platform) {
-                        setMode(true);
-                        openPlatform(platform, game.Codigo);
-                    }
+                    setMode(true);
+					openGameDetails(game);
                 });
                 if (duplicate) button.tabIndex = -1;
                 group.appendChild(button);
