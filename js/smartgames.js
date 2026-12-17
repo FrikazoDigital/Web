@@ -399,7 +399,7 @@
 
     function createGameCard(game, fromSearch = false) {
         const card = document.createElement("article");
-        card.className = "sg-game-card";
+        card.className = fromSearch ? "sg-platform-card sg-search-game-card" : "sg-game-card";
         const poster = createPoster(getPoster(game, false), game.Titulo);
         const info = document.createElement("div");
         info.className = "sg-card-info";
@@ -420,13 +420,8 @@
         open.className = "sg-secondary-button";
         open.textContent = fromSearch ? "Ver Emulador que lo contiene" : "Ver Detalles";
         open.addEventListener("click", () => {
-            if (fromSearch) {
-                const platform = getPlatformForGame(game);
-                if (platform) openPlatform(platform, game.Codigo);
-            } else {
-                openGameDetails(game);
-            }
-        });
+			openGameDetails(game);
+		});
         actions.appendChild(open);
         if (normalize(game.Categoria) === "bronce") {
             const note = document.createElement("span");
@@ -443,6 +438,12 @@
         }
         info.append(title, english, meta, size, actions);
         card.append(poster, info);
+		if (fromSearch) {
+			card.addEventListener("click", event => {
+				if (event.target.closest("button")) return;
+				openGameDetails(game);
+			});
+		}
         return card;
     }
 

@@ -107,8 +107,8 @@
 
 .sg-game-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 25px 17px;
 }
 
 .sg-platform-card {
@@ -273,7 +273,8 @@
 .sg-detail-purchase { margin:18px 0; padding:13px; border-radius:10px; background:var(--surface); }
 .sg-detail-add { width:100%; padding:12px; border:0; border-radius:9px; color:#fff; font-weight:700; background:#087a50; }
 @media (max-width: 1100px) {
-    .sg-platform-grid {
+    .sg-platform-grid,
+    .sg-game-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
@@ -286,13 +287,10 @@
     .sg-banner-card,.sg-banner-poster { width:105px; }
     .sg-banner-card { flex-basis:105px; }
     .sg-banner-poster { height:140px; }
-    .sg-platform-grid {
+    .sg-platform-grid,
+	.sg-game-grid {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 22px 10px;
-	}
-
-	.sg-game-grid {
-		grid-template-columns: 1fr;
 	}
     .sg-platform-card {
 		padding: 0;
