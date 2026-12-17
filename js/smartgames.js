@@ -804,6 +804,12 @@
 			searchPage = 1;
 			runGlobalSearch();
 		});
+
+		el.search.addEventListener("search", () => {
+			searchPage = 1;
+			runGlobalSearch();
+			el.search.blur();
+		});
 		document.getElementById("searchSmartGamesButton").addEventListener("click", () => {
 			searchPage = 1;
 			runGlobalSearch();
