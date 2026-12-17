@@ -328,3 +328,42 @@
 #backToSmartGames {
     margin-bottom: 18px;
 }
+
+/* ENCABEZADO DEL BUSCADOR SMART GAMES */
+.sg-search-heading {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.sg-search-heading h2 {
+    font-size: clamp(22px, 4vw, 43px);
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 12px;
+    white-space: normal;
+    overflow-wrap: break-word;
+    max-width: 100%;
+}
+
+.sg-search-heading p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    margin-bottom: 27px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 650px) {
+    .sg-search-heading h2 {
+        font-size: 28px;
+    }
+
+    .sg-search-heading p {
+        font-size: 13px;
+    }
+}
+
+
+
