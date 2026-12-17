@@ -446,12 +446,14 @@
 
 /* ENCABEZADO DE LA COLECCIÓN DE JUEGOS */
 #smartGamesCollectionDetailTitle {
+    text-align: center;
     line-height: 1.5;
+    margin-bottom: 30px;
 }
 
 .sg-collection-platform-name {
     display: block;
-    margin-top: 6px;
+    margin-top: 8px;
 }
 
 
