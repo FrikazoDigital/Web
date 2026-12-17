@@ -466,6 +466,24 @@
     margin-top: 8px;
 }
 
+/* FICHAS DE RESULTADOS DE BÚSQUEDA */
+.sg-search-game-card .sg-card-info {
+    gap: 5px;
+}
+
+.sg-search-game-card .sg-card-info h4 {
+    margin: 0;
+    -webkit-line-clamp: 2;
+}
+
+.sg-search-game-card .sg-card-info p {
+    margin: 0;
+    white-space: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
 
 
 

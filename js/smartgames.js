@@ -398,54 +398,76 @@
     }
 
     function createGameCard(game, fromSearch = false) {
-        const card = document.createElement("article");
-        card.className = fromSearch ? "sg-platform-card sg-search-game-card" : "sg-game-card";
-        const poster = createPoster(getPoster(game, false), game.Titulo);
-        const info = document.createElement("div");
-        info.className = "sg-card-info";
-        const title = document.createElement("h4");
-        title.textContent = game.Titulo;
-        const english = document.createElement("p");
-        english.className = "sg-english-title";
-        english.textContent = game["Titulo Ingles"] || "";
-        english.hidden = !game["Titulo Ingles"];
-        const meta = document.createElement("p");
-        meta.textContent = `${game.Consola || game.Abreviatura} · ${game.Categoria}`;
-        const size = document.createElement("p");
-        size.textContent = formatSize(game["Tamaño (MB)"]);
-        const actions = document.createElement("div");
-        actions.className = "sg-card-actions";
-        const open = document.createElement("button");
-        open.type = "button";
-        open.className = "sg-secondary-button";
-        open.textContent = fromSearch ? "Ver Emulador que lo contiene" : "Ver Detalles";
-        open.addEventListener("click", () => {
-			openGameDetails(game);
-		});
-        actions.appendChild(open);
-        if (normalize(game.Categoria) === "bronce") {
-            const note = document.createElement("span");
-            note.className = "sg-included-label";
-            note.textContent = "Incluido en la Coleccion Completa";
-            actions.appendChild(note);
-        } else {
-            const add = document.createElement("button");
-            add.type = "button";
-            add.className = "sg-primary-button";
-            add.textContent = `🛒 Agregar al Carrito`;
-            add.addEventListener("click", () => addGameToCart(game));
-            actions.appendChild(add);
-        }
-        info.append(title, english, meta, size, actions);
-        card.append(poster, info);
+		const card = document.createElement("article");
+		card.className = fromSearch
+			? "sg-platform-card sg-search-game-card"
+			: "sg-game-card";
+
+		const poster = createPoster(getPoster(game, false), game.Titulo);
+
+		const info = document.createElement("div");
+		info.className = "sg-card-info";
+
+		const title = document.createElement("h4");
+		title.textContent = game.Titulo;
+
 		if (fromSearch) {
-			card.addEventListener("click", event => {
-				if (event.target.closest("button")) return;
+			const consoleName = document.createElement("p");
+			consoleName.textContent = game.Consola || game.Abreviatura;
+
+			info.append(title, consoleName);
+			card.append(poster, info);
+
+			card.addEventListener("click", () => {
 				openGameDetails(game);
 			});
+
+			return card;
 		}
-        return card;
-    }
+
+		const english = document.createElement("p");
+		english.className = "sg-english-title";
+		english.textContent = game["Titulo Ingles"] || "";
+		english.hidden = !game["Titulo Ingles"];
+
+		const meta = document.createElement("p");
+		meta.textContent = `${game.Consola || game.Abreviatura} · ${game.Categoria}`;
+
+		const size = document.createElement("p");
+		size.textContent = formatSize(game["Tamaño (MB)"]);
+
+		const actions = document.createElement("div");
+		actions.className = "sg-card-actions";
+
+		const open = document.createElement("button");
+		open.type = "button";
+		open.className = "sg-secondary-button";
+		open.textContent = "Ver Detalles";
+		open.addEventListener("click", () => {
+			openGameDetails(game);
+		});
+
+		actions.appendChild(open);
+
+		if (normalize(game.Categoria) === "bronce") {
+			const note = document.createElement("span");
+			note.className = "sg-included-label";
+			note.textContent = "Incluido en la Coleccion Completa";
+			actions.appendChild(note);
+		} else {
+			const add = document.createElement("button");
+			add.type = "button";
+			add.className = "sg-primary-button";
+			add.textContent = "🛒 Agregar al Carrito";
+			add.addEventListener("click", () => addGameToCart(game));
+			actions.appendChild(add);
+		}
+
+		info.append(title, english, meta, size, actions);
+		card.append(poster, info);
+
+		return card;
+	}
 
     function renderPage(items, target, page, onPageChange, fromSearch = false) {
         target.innerHTML = "";
