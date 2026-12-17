@@ -79,6 +79,7 @@
         detailObservations: document.getElementById("smartGameDetailObservations"),
         detailPurchase: document.getElementById("smartGameDetailPurchase"),
         detailAdd: document.getElementById("smartGameDetailAdd"),
+		detailEmulator: document.getElementById("smartGameDetailEmulator"),
         cartButton: document.getElementById("smartGamesCartButton"),
         searchPagination: document.getElementById("smartGamesSearchPagination")
     };
@@ -727,6 +728,7 @@
         el.detailSize.textContent = `Tamaño (MB): ${numberValue(game["Tamaño (MB)"])?.toLocaleString("es-CO") || "No Disponible"}`;
         el.detailObservations.textContent = game.Observaciones || "";
         el.detailObservations.hidden = !game.Observaciones;
+		el.detailEmulator.hidden = !getPlatformForGame(game);
         if (normalize(game.Categoria) === "bronce") {
             el.detailPurchase.textContent = "Este Videojuego Pertenece a una Coleccion Bronce y No se Ofrece Individualmente. Puedes Adquirir la Coleccion Completa desde la Ficha de su Emulador.";
             el.detailAdd.hidden = true;
@@ -807,6 +809,12 @@
 			runGlobalSearch();
 			el.search.blur();
 		});
+
+		el.search.addEventListener("search", () => {
+			searchPage = 1;
+			runGlobalSearch();
+			el.search.blur();
+		});
 		document.getElementById("searchSmartGamesButton").addEventListener("click", () => {
 			searchPage = 1;
 			runGlobalSearch();
@@ -821,6 +829,16 @@
         el.detailAdd.addEventListener("click", () => {
             if (currentDetailRecord) addGameToCart(currentDetailRecord);
         });
+		el.detailEmulator.addEventListener("click", () => {
+			if (!currentDetailRecord) return;
+
+			const platform = getPlatformForGame(currentDetailRecord);
+
+			if (!platform) return;
+
+			closeGameDetails();
+			openPlatform(platform);
+		});
         el.platformDetailAdd.addEventListener("click", () => {
 			if (!currentPlatform) return;
 

@@ -448,6 +448,22 @@
     transition: all 0.2s ease;
 }
 
+#smartGameDetailEmulator {
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: 9px;
+    color: #fff;
+    font-weight: 700;
+    background: linear-gradient(135deg, #9B45D0, #7026A8);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#smartGameDetailEmulator:hover {
+    filter: brightness(1.12);
+}
+
 #smartGamesViewCollection:hover {
     filter: brightness(1.15);
     transform: translateY(-2px);
