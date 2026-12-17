@@ -240,7 +240,7 @@
 
 		const category = document.createElement("span");
 		category.textContent = platform.Categoria;
-		category.className = `sg-category sg-category-${platform.Categoria.toLowerCase()}`;
+		category.className = `sg-category-badge sg-category-${normalize(platform.Categoria)}`;
 
 		meta.append(type, separator, category);
 
