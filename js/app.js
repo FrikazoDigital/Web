@@ -4330,6 +4330,12 @@
 
     }
 
+	// =====================================================
+	// CONTROL DEL BOTÓN ATRÁS DEL NAVEGADOR
+	// =====================================================
+
+	let detailHistoryActive = false;
+	let posterHistoryActive = false;
 
     // =====================================================
     // ABRIR FICHA DE DETALLES
@@ -5085,7 +5091,16 @@
         renderDetailFields(movie);
 		
 		renderRelatedMovies(movie);
+		
+		if (!detailHistoryActive) {
+            history.pushState(
+                { ...(history.state || {}), frikazoDetail: true },
+                ""
+            );
 
+            detailHistoryActive = true;
+        }
+		
         elements.detailModal.classList.add("open");
 
         elements.detailModal.setAttribute("aria-hidden", "false");
@@ -5161,6 +5176,15 @@
 		resetPosterZoom();
 
 		elements.posterViewer.classList.add("active");
+		
+		if (detailHistoryActive && !posterHistoryActive) {
+            history.pushState(
+                { ...(history.state || {}), frikazoPoster: true },
+                ""
+            );
+
+            posterHistoryActive = true;
+        }
 
 		document.body.style.overflow = "hidden";
 
@@ -5170,19 +5194,28 @@
 		open: (imageUrl, imageAlt) => openPosterViewer(imageUrl, imageAlt)
 	};
 
-	function closePosterViewer() {
+	function closePosterViewer(fromHistory = false) {
 
-		elements.posterViewer.classList.remove("active");
+        elements.posterViewer.classList.remove("active");
 
-		document.body.style.overflow = "";
+        document.body.style.overflow = "";
 
-		posterPointers.clear();
+        posterPointers.clear();
 
-		resetPosterZoom();
+        resetPosterZoom();
 
-		elements.posterViewerImage.removeAttribute("src");
+        elements.posterViewerImage.removeAttribute("src");
 
-	}
+        // Sincronizar el cierre manual con el historial.
+        if (posterHistoryActive) {
+            posterHistoryActive = false;
+
+            if (!fromHistory) {
+                history.back();
+            }
+        }
+
+    }
 
 	/* =========================================================
 	   EVENTOS DEL VISOR
@@ -5841,21 +5874,30 @@
     // CERRAR FICHA
     // =====================================================
 
-    function closeDetails() {
-		
-		closeQualityPopup();
-		
+    function closeDetails(fromHistory = false) {
+
+        closeQualityPopup();
+
         elements.detailModal.classList.remove("open");
 
         elements.detailModal.setAttribute("aria-hidden", "true");
 
         document.body.style.overflow = "";
-		
-		// Actualizar Mi Colección si está abierta
-		if (!elements.myCollectionSection.hidden) {
-			renderCollection();
-		}
-		
+
+        // Sincronizar el cierre manual con el historial.
+        if (detailHistoryActive) {
+            detailHistoryActive = false;
+
+            if (!fromHistory) {
+                history.back();
+            }
+        }
+
+        // Actualizar Mi Colección si está abierta
+        if (!elements.myCollectionSection.hidden) {
+            renderCollection();
+        }
+
     }
 
 
@@ -5912,6 +5954,28 @@
     function connectEvents() {
 		
 		connectPosterViewerEvents();
+		
+		// BOTÓN ATRÁS DEL NAVEGADOR O DISPOSITIVO
+
+        window.addEventListener("popstate", () => {
+
+            // Primero cerrar el visor del póster.
+            if (elements.posterViewer.classList.contains("active")) {
+
+                closePosterViewer(true);
+                return;
+
+            }
+
+            // Después cerrar la ficha de detalles.
+            if (elements.detailModal.classList.contains("open")) {
+
+                closeDetails(true);
+                return;
+
+            }
+
+        });
 		
 		connectRandomFilterEvents();
 		
@@ -6369,11 +6433,20 @@
 
         document.addEventListener("keydown", event => {
 
-            if (event.key === "Escape") {
-                closeDetails();
-            }
+			if (event.key === "Escape") {
 
-        });
+				if (elements.posterViewer.classList.contains("active")) {
+					closePosterViewer();
+					return;
+				}
+
+				if (elements.detailModal.classList.contains("open")) {
+					closeDetails();
+				}
+
+			}
+
+		});
 		
     }
 
