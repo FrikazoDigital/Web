@@ -365,5 +365,30 @@
     }
 }
 
+/* AJUSTE RESPONSIVE DE EMULADOR / INSTALADOR Y CATEGORÍA */
+
+.sg-platform-card {
+    container-type: inline-size;
+}
+
+.sg-card-info {
+    width: 100%;
+    min-width: 0;
+}
+
+.sg-card-info p {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    font-size: clamp(8px, 7.5cqw, 12px);
+    gap: clamp(2px, 1.5cqw, 4px);
+}
+
+.sg-card-info .sg-category-badge {
+    flex-shrink: 0;
+    padding: 2px clamp(2px, 1.5cqw, 6px);
+}
+
 
 
