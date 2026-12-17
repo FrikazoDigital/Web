@@ -560,7 +560,7 @@
 		</div>
 		<div class="detail-field">
 			<span class="detail-field-label">Tamaño (MB)</span>
-			<span class="detail-field-value">${formatSize(platform["Tamaño (MB)"])}</span>
+			<span class="detail-field-value">${Number(platform["Tamaño (MB)"]).toLocaleString("es-CO")}</span>
 		</div>
 		<div class="detail-field">
 			<span class="detail-field-label">Videojuegos Totales</span>
@@ -683,7 +683,7 @@
         el.detailEnglish.hidden = !game["Titulo Ingles"];
         el.detailConsole.textContent = game.Consola || game.Abreviatura || "No disponible";
         el.detailCategory.textContent = game.Categoria || "No disponible";
-        el.detailSize.textContent = formatSize(game["Tamaño (MB)"]);
+        el.detailSize.textContent = `Tamaño (MB): ${Number(game["Tamaño (MB)"]).toLocaleString("es-CO")}`;
         el.detailObservations.textContent = game.Observaciones || "";
         el.detailObservations.hidden = !game.Observaciones;
         if (normalize(game.Categoria) === "bronce") {
