@@ -522,7 +522,7 @@
 		const isBronze = normalize(platform.Categoria) === "bronce";
 
 		// Ocultar vistas principales y resultados de búsqueda
-		el.mainView.hidden = true;
+		el.mainView.hidden = false;
 		el.searchResults.hidden = true;
 		el.searchPagination.hidden = true;
 		el.platformView.hidden = true;
@@ -550,19 +550,23 @@
 
 		// Información de la plataforma
 		el.platformDetailFields.innerHTML = `
-			<div class="detail-field">
-				<span class="detail-field-label">Tipo</span>
-				<span class="detail-field-value">${platform.Tipo || "No disponible"}</span>
-			</div>
-			<div class="detail-field">
-				<span class="detail-field-label">Videojuegos</span>
-				<span class="detail-field-value">${games.length}</span>
-			</div>
-			<div class="detail-field">
-				<span class="detail-field-label">Tamaño</span>
-				<span class="detail-field-value">${formatSize(platform["Tamaño (MB)"])}</span>
-			</div>
-		`;
+		<div class="detail-field">
+			<span class="detail-field-label">Tipo</span>
+			<span class="detail-field-value">${platform.Tipo || "No disponible"}</span>
+		</div>
+		<div class="detail-field">
+			<span class="detail-field-label">Abreviatura</span>
+			<span class="detail-field-value">${platform.Abreviatura || "No disponible"}</span>
+		</div>
+		<div class="detail-field">
+			<span class="detail-field-label">Tamaño</span>
+			<span class="detail-field-value">${formatSize(platform["Tamaño (MB)"])}</span>
+		</div>
+		<div class="detail-field">
+			<span class="detail-field-label">Videojuegos</span>
+			<span class="detail-field-value">${games.length}</span>
+		</div>
+	`;
 
 		// Observaciones
 		el.platformDetailObservations.textContent = platform.Observaciones || "";

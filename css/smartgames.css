@@ -398,5 +398,9 @@
     padding: 2px clamp(2px, 1.5cqw, 6px);
 }
 
+#smartGamesPlatformDetailCategory {
+    margin-bottom: 18px;
+}
+
 
 
