@@ -229,10 +229,35 @@
 .sg-included-label { color:#e5b85c; font-size:.75rem; line-height:1.35; }
 .sg-collection-notice { margin:0 0 20px; padding:15px 17px; border:1px solid rgba(229,184,92,.32); border-radius:11px; color:var(--text-secondary); background:rgba(229,184,92,.07); }
 .sg-collection-notice span { display:block; margin-top:5px; color:#e5b85c; font-weight:700; }
-.sg-pagination { display:flex; justify-content:center; flex-wrap:wrap; gap:7px; margin-top:28px; }
-.sg-pagination button { min-width:38px; padding:8px 11px; border:1px solid var(--border); border-radius:8px; color:var(--text); background:var(--surface); }
-.sg-pagination button.active { border-color:#269b67; background:#12613e; }
-.sg-pagination button:disabled { opacity:.35; cursor:not-allowed; }
+.sg-pagination {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 28px;
+}
+
+.sg-pagination button {
+    min-width: 38px;
+    padding: 8px 11px;
+    border: 1px solid #D99A00;
+    border-radius: 8px;
+    color: #202020;
+    background: linear-gradient(135deg, #FFD700, #FF9800);
+    cursor: pointer;
+}
+
+.sg-pagination button.active {
+    border-color: #D99A00;
+    background: linear-gradient(135deg, #FF9800, #FFD700);
+    color: #202020;
+    font-weight: 900;
+}
+
+.sg-pagination button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
 .sg-status { padding:25px; margin:18px 0; border:1px solid var(--border); border-radius:12px; color:var(--text-secondary); text-align:center; background:var(--surface); }
 .sg-error { color:#ff8e8e; border-color:rgba(239,83,80,.35); }
 .sg-detail-modal { position:fixed; inset:0; z-index:10050; display:none; align-items:center; justify-content:center; padding:20px; }
@@ -420,6 +445,17 @@
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(155, 69, 208, 0.35);
 }
+
+/* ENCABEZADO DE LA COLECCIÓN DE JUEGOS */
+#smartGamesCollectionDetailTitle {
+    line-height: 1.5;
+}
+
+.sg-collection-platform-name {
+    display: block;
+    margin-top: 6px;
+}
+
 
 
 

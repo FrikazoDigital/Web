@@ -316,7 +316,8 @@
 
 		const games = gamesForPlatform(currentPlatform);
 
-		el.collectionDetailTitle.textContent = `Colección de Juegos - ${currentPlatform.Titulo}`;
+		el.collectionDetailTitle.innerHTML = `Colección de Juegos
+			<span class="sg-collection-platform-name">${escapeHTML(currentPlatform.Titulo)}</span>`;
 
 		renderCollectionGames(games, 1);
 
@@ -585,8 +586,7 @@
 		// Abrir modal
 		el.platformDetail.classList.add("open");
 		el.platformDetail.setAttribute("aria-hidden", "false");
-
-		el.section.scrollIntoView({ behavior: "smooth", block: "start" });
+		
 	}
 
     function showMain() {
