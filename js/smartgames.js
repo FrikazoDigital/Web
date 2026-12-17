@@ -552,15 +552,15 @@
 		el.platformDetailFields.innerHTML = `
 		<div class="detail-field">
 			<span class="detail-field-label">Tipo</span>
-			<span class="detail-field-value">${platform.Tipo || "No disponible"}</span>
+			<span class="detail-field-value">${platform.Tipo || "No Disponible"}</span>
 		</div>
 		<div class="detail-field">
 			<span class="detail-field-label">Abreviatura</span>
-			<span class="detail-field-value">${platform.Abreviatura || "No disponible"}</span>
+			<span class="detail-field-value">${platform.Abreviatura || "No Disponible"}</span>
 		</div>
 		<div class="detail-field">
 			<span class="detail-field-label">Tamaño (MB)</span>
-			<span class="detail-field-value">${Number(platform["Tamaño (MB)"]).toLocaleString("es-CO")}</span>
+			<span class="detail-field-value">${numberValue(platform["Tamaño (MB)"])?.toLocaleString("es-CO") || "No Disponible"}</span>
 		</div>
 		<div class="detail-field">
 			<span class="detail-field-label">Videojuegos Totales</span>
@@ -681,9 +681,9 @@
         el.detailTitle.textContent = game.Titulo || "";
         el.detailEnglish.textContent = game["Titulo Ingles"] || "";
         el.detailEnglish.hidden = !game["Titulo Ingles"];
-        el.detailConsole.textContent = game.Consola || game.Abreviatura || "No disponible";
-        el.detailCategory.textContent = game.Categoria || "No disponible";
-        el.detailSize.textContent = `Tamaño (MB): ${Number(game["Tamaño (MB)"]).toLocaleString("es-CO")}`;
+        el.detailConsole.textContent = game.Consola || game.Abreviatura || "No Disponible";
+        el.detailCategory.textContent = game.Categoria || "No Disponible";
+        el.detailSize.textContent = `Tamaño (MB): ${numberValue(game["Tamaño (MB)"])?.toLocaleString("es-CO") || "No Disponible"}`;
         el.detailObservations.textContent = game.Observaciones || "";
         el.detailObservations.hidden = !game.Observaciones;
         if (normalize(game.Categoria) === "bronce") {

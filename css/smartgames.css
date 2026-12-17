@@ -410,7 +410,7 @@
     border-radius: 9px;
     color: #fff;
     font-weight: 700;
-    background: linear-gradient(135deg, #7026A8, #9B45D0);
+    background: linear-gradient(135deg, #9B45D0, #7026A8);
     cursor: pointer;
     transition: all 0.2s ease;
 }
