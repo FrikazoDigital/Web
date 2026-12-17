@@ -233,7 +233,16 @@
 		title.textContent = platform.Titulo;
 
 		const meta = document.createElement("p");
-		meta.textContent = `${platform.Tipo} · ${platform.Categoria}`;
+		const type = document.createElement("span");
+		type.textContent = platform.Tipo;
+
+		const separator = document.createTextNode(" · ");
+
+		const category = document.createElement("span");
+		category.textContent = platform.Categoria;
+		category.className = `sg-category sg-category-${platform.Categoria.toLowerCase()}`;
+
+		meta.append(type, separator, category);
 
 		info.append(title, meta);
 		card.append(poster, info);

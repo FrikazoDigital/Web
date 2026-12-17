@@ -121,6 +121,41 @@
     transform: translateY(-6px);
 }
 
+/* ETIQUETAS DE CATEGORÍA */
+.sg-category {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.sg-category-bronce {
+    color: #e5b18a;
+    background: rgba(160, 90, 45, 0.22);
+    border: 1px solid rgba(190, 120, 75, 0.4);
+}
+
+.sg-category-plata {
+    color: #d5dce5;
+    background: rgba(160, 175, 190, 0.18);
+    border: 1px solid rgba(180, 195, 210, 0.4);
+}
+
+.sg-category-oro {
+    color: #f5d477;
+    background: rgba(210, 165, 40, 0.18);
+    border: 1px solid rgba(230, 190, 65, 0.4);
+}
+
+.sg-category-diamante {
+    color: #8ee8f2;
+    background: rgba(50, 190, 215, 0.17);
+    border: 1px solid rgba(80, 210, 230, 0.4);
+}
+
 .sg-poster {
     position: relative;
     overflow: hidden;
