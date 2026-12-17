@@ -525,8 +525,13 @@
 
 		// Ocultar vistas principales y resultados de búsqueda
 		el.mainView.hidden = false;
+
+		el.platformGrid.hidden = false;
+		el.platformPagination.hidden = false;
+
 		el.searchResults.hidden = true;
 		el.searchPagination.hidden = true;
+
 		el.platformView.hidden = true;
 
 		// Preparar póster
@@ -605,11 +610,17 @@
 		el.platformView.hidden = true;
 		el.mainView.hidden = false;
 
+		el.platformGrid.hidden = true;
+		el.platformPagination.hidden = true;
+
 		if (el.search.value.trim()) {
 			runGlobalSearch();
 		} else {
 			el.searchResults.hidden = true;
 			el.searchPagination.hidden = true;
+
+			el.platformGrid.hidden = false;
+			el.platformPagination.hidden = false;
 		}
 	}
 
@@ -622,6 +633,9 @@
 			el.searchResults.hidden = true;
 			el.searchPagination.hidden = true;
 			el.empty.hidden = true;
+			
+			el.platformGrid.hidden = false;
+			el.platformPagination.hidden = false;
 
 			el.searchInfo.textContent = "Puedes Buscar un Videojuego sin importar a que Emulador pertenezca.";
 
@@ -655,8 +669,12 @@
 		el.collectionDetail.classList.remove("open");
 		el.collectionDetail.setAttribute("aria-hidden", "true");
 
-		el.mainView.hidden = true;
+		el.mainView.hidden = false;
 		el.platformView.hidden = true;
+
+		el.platformGrid.hidden = true;
+		el.platformPagination.hidden = true;
+
 		el.searchResults.hidden = false;
 
 		el.searchInfo.textContent = `${globalSearchResults.length} Videojuego(s) Encontrado(s) en Todas las Plataformas.`;
