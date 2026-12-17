@@ -837,6 +837,10 @@
 			if (!platform) return;
 
 			closeGameDetails();
+
+			el.collectionDetail.classList.remove("open");
+			el.collectionDetail.setAttribute("aria-hidden", "true");
+
 			openPlatform(platform);
 		});
         el.platformDetailAdd.addEventListener("click", () => {
