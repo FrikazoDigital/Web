@@ -33,6 +33,28 @@
         platformGrid: document.getElementById("smartGamesPlatformGrid"),
 		platformPagination: document.getElementById("smartGamesPlatformPagination"),
         platformView: document.getElementById("smartGamesPlatformView"),
+		
+		// Modal de detalle de emulador o instalador
+		platformDetail: document.getElementById("smartGamesPlatformDetail"),
+		platformDetailOverlay: document.getElementById("smartGamesPlatformDetailOverlay"),
+		platformDetailClose: document.getElementById("smartGamesPlatformDetailClose"),
+		platformDetailPoster: document.getElementById("smartGamesPlatformDetailPoster"),
+		platformDetailCategory: document.getElementById("smartGamesPlatformDetailCategory"),
+		platformDetailTitle: document.getElementById("smartGamesPlatformDetailTitle"),
+		platformDetailFields: document.getElementById("smartGamesPlatformDetailFields"),
+		platformDetailObservations: document.getElementById("smartGamesPlatformDetailObservations"),
+		platformDetailAdd: document.getElementById("smartGamesPlatformDetailAdd"),
+		viewCollection: document.getElementById("smartGamesViewCollection"),
+		platformDetailFeedback: document.getElementById("smartGamesPlatformDetailFeedback"),
+
+		// Modal de colección de juegos
+		collectionDetail: document.getElementById("smartGamesCollectionDetail"),
+		collectionDetailOverlay: document.getElementById("smartGamesCollectionDetailOverlay"),
+		collectionDetailClose: document.getElementById("smartGamesCollectionDetailClose"),
+		collectionDetailTitle: document.getElementById("smartGamesCollectionDetailTitle"),
+		collectionDetailGrid: document.getElementById("smartGamesCollectionDetailGrid"),
+		collectionDetailPagination: document.getElementById("smartGamesCollectionDetailPagination"),
+
         platformTitle: document.getElementById("smartGamesPlatformTitle"),
         platformDescription: document.getElementById("smartGamesPlatformDescription"),
         platformPoster: document.getElementById("smartGamesPlatformPoster"),
@@ -249,6 +271,58 @@
 
 		return card;
 	}
+	
+	function createCollectionGameCard(game) {
+		const card = document.createElement("article");
+		card.className = "sg-platform-card sg-collection-game-card";
+
+		const poster = createPoster(getPoster(game), game.Titulo);
+
+		const info = document.createElement("div");
+		info.className = "sg-card-info";
+
+		const title = document.createElement("h4");
+		title.textContent = game.Titulo;
+
+		info.append(title);
+		card.append(poster, info);
+
+		card.dataset.code = game.Codigo;
+
+		return card;
+	}
+	
+	function renderCollectionGames(games, page = 1) {
+		const totalPages = Math.ceil(games.length / PAGE_SIZE);
+		const start = (page - 1) * PAGE_SIZE;
+		const pageGames = games.slice(start, start + PAGE_SIZE);
+
+		el.collectionDetailGrid.innerHTML = "";
+
+		pageGames.forEach(game => {
+			el.collectionDetailGrid.appendChild(createCollectionGameCard(game));
+		});
+
+		renderPagination(
+			totalPages,
+			page,
+			nextPage => renderCollectionGames(games, nextPage),
+			el.collectionDetailPagination
+		);
+	}
+	
+	function openCollectionDetail() {
+		if (!currentPlatform) return;
+
+		const games = gamesForPlatform(currentPlatform);
+
+		el.collectionDetailTitle.textContent = `Colección de Juegos - ${currentPlatform.Titulo}`;
+
+		renderCollectionGames(games, 1);
+
+		el.collectionDetail.classList.add("open");
+		el.collectionDetail.setAttribute("aria-hidden", "false");
+	}
 
     function renderPlatforms() {
 		el.platformGrid.innerHTML = "";
@@ -440,87 +514,158 @@
     }
 
     function openPlatform(platform, selectedCode = null) {
-        currentPlatform = platform;
-        currentPage = 1;
-        el.mainView.hidden = true;
-        el.searchResults.hidden = true;
-        el.searchPagination.hidden = true;
-        el.platformView.hidden = false;
-        el.platformTitle.textContent = platform.Titulo;
-        const games = gamesForPlatform(platform);
-        el.platformDescription.textContent = `${platform.Consola || platform.Titulo} · ${platform.Tipo} · ${platform.Categoria} · ${games.length} Videojuegos · ${formatSize(platform["Tamaño (MB)"])}`;
-        const platformPoster = getPoster(platform, true);
-        el.platformPoster.onerror = () => { el.platformPoster.hidden = true; };
-        el.platformPoster.onload = () => { el.platformPoster.hidden = false; };
-        el.platformPoster.hidden = !platformPoster;
-        el.platformPoster.src = platformPoster || "";
-        el.platformObservations.textContent = platform.Observaciones || "";
-        el.platformObservations.hidden = !platform.Observaciones;
-        const isBronze = normalize(platform.Categoria) === "bronce";
-        el.platformAdd.hidden = !isBronze;
-        el.platformAdd.textContent = `🛒 Agregar al Carrito`;
-        if (isBronze) {
-            el.notice.hidden = false;
-            el.notice.innerHTML = `<strong>Coleccion Bronce:</strong> Esta Plataforma se ofrece como Coleccion Completa. Los Videojuegos No se Ofrecen Individualmente.`;
-        } else {
-            el.notice.hidden = true;
-            el.notice.textContent = "";
-        }
-        el.empty.hidden = games.length > 0;
-        const renderPlatformPage = page => {
-            currentPage = page;
-            currentPage = renderPage(games, el.gamesGrid, currentPage, renderPlatformPage);
-        };
-        const selectedIndex = selectedCode
-            ? games.findIndex(game => String(game.Codigo) === String(selectedCode))
-            : 0;
-        const selectedPage = selectedIndex >= 0 ? Math.floor(selectedIndex / PAGE_SIZE) + 1 : 1;
-        renderPlatformPage(selectedPage);
-        if (selectedCode) {
-            requestAnimationFrame(() => {
-                const selected = [...el.gamesGrid.querySelectorAll(".sg-game-card")]
-                    .find(card => normalize(card.querySelector("h4")?.textContent) === normalize(games.find(g => String(g.Codigo) === String(selectedCode))?.Titulo));
-                selected?.scrollIntoView({ behavior: "smooth", block: "center" });
-            });
-        }
-        el.section.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+		currentPlatform = platform;
+		currentPage = 1;
+
+		const games = gamesForPlatform(platform);
+		const platformPoster = getPoster(platform, true);
+		const isBronze = normalize(platform.Categoria) === "bronce";
+
+		// Ocultar vistas principales y resultados de búsqueda
+		el.mainView.hidden = true;
+		el.searchResults.hidden = true;
+		el.searchPagination.hidden = true;
+		el.platformView.hidden = true;
+
+		// Preparar póster
+		el.platformDetailPoster.onerror = () => {
+			el.platformDetailPoster.hidden = true;
+		};
+
+		el.platformDetailPoster.onload = () => {
+			el.platformDetailPoster.hidden = false;
+		};
+
+		el.platformDetailPoster.hidden = !platformPoster;
+		el.platformDetailPoster.src = platformPoster || "";
+
+		// Categoría y título
+		el.platformDetailCategory.innerHTML = `
+			<span class="sg-category-badge sg-category-${normalize(platform.Categoria)}">
+				${platform.Categoria || ""}
+			</span>
+		`;
+
+		el.platformDetailTitle.textContent = platform.Titulo;
+
+		// Información de la plataforma
+		el.platformDetailFields.innerHTML = `
+			<div class="detail-field">
+				<span class="detail-field-label">Tipo</span>
+				<span class="detail-field-value">${platform.Tipo || "No disponible"}</span>
+			</div>
+			<div class="detail-field">
+				<span class="detail-field-label">Videojuegos</span>
+				<span class="detail-field-value">${games.length}</span>
+			</div>
+			<div class="detail-field">
+				<span class="detail-field-label">Tamaño</span>
+				<span class="detail-field-value">${formatSize(platform["Tamaño (MB)"])}</span>
+			</div>
+		`;
+
+		// Observaciones
+		el.platformDetailObservations.textContent = platform.Observaciones || "";
+		el.platformDetailObservations.hidden = !platform.Observaciones;
+
+		// Botón de carrito
+		el.platformDetailAdd.hidden = !isBronze;
+		el.platformDetailAdd.disabled = false;
+		el.platformDetailAdd.textContent = "🛒 Agregar al Carrito";
+		el.platformDetailFeedback.hidden = true;
+		el.platformDetailFeedback.textContent = "";
+
+		// Mostrar botón de colección
+		el.viewCollection.hidden = games.length === 0;
+
+		// Abrir modal
+		el.platformDetail.classList.add("open");
+		el.platformDetail.setAttribute("aria-hidden", "false");
+
+		el.section.scrollIntoView({ behavior: "smooth", block: "start" });
+	}
 
     function showMain() {
-        currentPlatform = null;
-        el.platformView.hidden = true;
-        el.mainView.hidden = false;
-        if (el.search.value.trim()) runGlobalSearch();
-        else el.searchResults.hidden = true;
-    }
+		currentPlatform = null;
+
+		// Cerrar modal de detalle de plataforma
+		el.platformDetail.classList.remove("open");
+		el.platformDetail.setAttribute("aria-hidden", "true");
+
+		// Cerrar modal de colección
+		el.collectionDetail.classList.remove("open");
+		el.collectionDetail.setAttribute("aria-hidden", "true");
+
+		// Recuperar catálogo principal
+		el.platformView.hidden = true;
+		el.mainView.hidden = false;
+
+		if (el.search.value.trim()) {
+			runGlobalSearch();
+		} else {
+			el.searchResults.hidden = true;
+			el.searchPagination.hidden = true;
+		}
+	}
 
     function runGlobalSearch() {
-        const query = normalize(el.search.value.trim());
-        el.clearSearch.classList.toggle("visible", Boolean(query));
-        if (!query) {
-            el.searchResults.hidden = true;
-            el.searchPagination.hidden = true;
-            el.empty.hidden = true;
-            el.searchInfo.textContent = "Puedes Buscar un Videojuego sin importar a que Emulador pertenezca.";
-            if (currentPlatform) el.platformView.hidden = false;
-            else el.mainView.hidden = false;
-            return;
-        }
-        globalSearchResults = allRecords.filter(record => record.Tipo === "Juego" && (
-            normalize(record.Titulo).includes(query) || normalize(record["Titulo Ingles"]).includes(query)
-        ));
-        el.mainView.hidden = true;
-        el.platformView.hidden = true;
-        el.searchResults.hidden = false;
-        el.searchInfo.textContent = `${globalSearchResults.length} Videojuego(s) Encontrado(s) en Todas las Plataformas.`;
-        el.empty.hidden = globalSearchResults.length > 0;
-        if (!globalSearchResults.length) {
-            el.searchPagination.hidden = true;
-            el.searchResults.innerHTML = "";
-            return;
-        }
-        renderGlobalSearchPage();
-    }
+		const query = normalize(el.search.value.trim());
+
+		el.clearSearch.classList.toggle("visible", Boolean(query));
+
+		if (!query) {
+			el.searchResults.hidden = true;
+			el.searchPagination.hidden = true;
+			el.empty.hidden = true;
+
+			el.searchInfo.textContent = "Puedes Buscar un Videojuego sin importar a que Emulador pertenezca.";
+
+			if (currentPlatform) {
+				el.mainView.hidden = true;
+				el.platformView.hidden = true;
+
+				el.platformDetail.classList.add("open");
+				el.platformDetail.setAttribute("aria-hidden", "false");
+			} else {
+				el.platformDetail.classList.remove("open");
+				el.platformDetail.setAttribute("aria-hidden", "true");
+
+				el.mainView.hidden = false;
+			}
+
+			return;
+		}
+
+		globalSearchResults = allRecords.filter(record =>
+			record.Tipo === "Juego" && (
+				normalize(record.Titulo).includes(query) ||
+				normalize(record["Titulo Ingles"]).includes(query)
+			)
+		);
+
+		// Ocultar los modales de plataforma y colección
+		el.platformDetail.classList.remove("open");
+		el.platformDetail.setAttribute("aria-hidden", "true");
+
+		el.collectionDetail.classList.remove("open");
+		el.collectionDetail.setAttribute("aria-hidden", "true");
+
+		el.mainView.hidden = true;
+		el.platformView.hidden = true;
+		el.searchResults.hidden = false;
+
+		el.searchInfo.textContent = `${globalSearchResults.length} Videojuego(s) Encontrado(s) en Todas las Plataformas.`;
+
+		el.empty.hidden = globalSearchResults.length > 0;
+
+		if (!globalSearchResults.length) {
+			el.searchPagination.hidden = true;
+			el.searchResults.innerHTML = "";
+			return;
+		}
+
+		renderGlobalSearchPage();
+	}
 
     function openGameDetails(game) {
         currentDetailRecord = game;
@@ -610,15 +755,10 @@
         if (el.movieBanner) movieBannerWasHidden = el.movieBanner.hidden;
         el.smartMode.addEventListener("click", () => setMode(true));
         el.movieMode.addEventListener("click", () => setMode(false));
-        el.back.addEventListener("click", showMain);
         el.search.addEventListener("input", () => {
-            searchPage = 1;
-            if (currentPlatform && !el.search.value.trim()) {
-                el.platformView.hidden = false;
-                el.mainView.hidden = true;
-                el.searchResults.hidden = true;
-            } else runGlobalSearch();
-        });
+			searchPage = 1;
+			runGlobalSearch();
+		});
 		document.getElementById("searchSmartGamesButton").addEventListener("click", () => {
 			searchPage = 1;
 			runGlobalSearch();
@@ -633,20 +773,88 @@
         el.detailAdd.addEventListener("click", () => {
             if (currentDetailRecord) addGameToCart(currentDetailRecord);
         });
-        el.platformAdd.addEventListener("click", () => {
-            if (currentPlatform) addCollectionToCart(currentPlatform);
-        });
-		el.platformPoster.addEventListener("click", () => {
-			if (el.platformPoster.hidden || !el.platformPoster.src) return;
+        el.platformDetailAdd.addEventListener("click", () => {
+			if (!currentPlatform) return;
+
+			const price = priceFor(currentPlatform.Categoria);
+
+			if (price === null || !window.FRIKAZO_CART?.addItem) {
+				addCollectionToCart(currentPlatform);
+				return;
+			}
+
+			addCollectionToCart(currentPlatform);
+
+			el.platformDetailAdd.disabled = true;
+			el.platformDetailAdd.classList.add("added");
+			el.platformDetailAdd.textContent = "¡Agregado al Carrito Correctamente!";
+
+			el.platformDetailFeedback.textContent = "¡Agregado al Carrito Correctamente!";
+			el.platformDetailFeedback.hidden = false;
+		});
+		
+		el.platformDetailPoster.addEventListener("click", () => {
+			if (el.platformDetailPoster.hidden || !el.platformDetailPoster.src) return;
 
 			window.FRIKAZO_POSTER_VIEWER?.open(
-				el.platformPoster.src,
-				el.platformPoster.alt
+				el.platformDetailPoster.src,
+				el.platformDetailPoster.alt
 			);
 		});
+
+		// Cerrar detalle de emulador o instalador
+		const closePlatformDetail = () => {
+			el.platformDetail.classList.remove("open");
+			el.platformDetail.setAttribute("aria-hidden", "true");
+		};
+
+		el.platformDetailClose.addEventListener("click", closePlatformDetail);
+		el.platformDetailOverlay.addEventListener("click", closePlatformDetail);
+		
+		// Abrir colección de juegos
+		el.viewCollection.addEventListener("click", openCollectionDetail);
+
+		// Cerrar colección de juegos
+		const closeCollectionDetail = () => {
+			el.collectionDetail.classList.remove("open");
+			el.collectionDetail.setAttribute("aria-hidden", "true");
+		};
+
+		el.collectionDetailClose.addEventListener("click", closeCollectionDetail);
+		el.collectionDetailOverlay.addEventListener("click", closeCollectionDetail);
+
+		// Abrir detalle individual del videojuego seleccionado
+		el.collectionDetailGrid.addEventListener("click", event => {
+			const card = event.target.closest(".sg-collection-game-card");
+			if (!card) return;
+
+			const game = allRecords.find(
+				item => String(item.Codigo) === String(card.dataset.code)
+			);
+
+			if (game) openGameDetails(game);
+		});
+		
         document.addEventListener("keydown", event => {
-            if (event.key === "Escape" && el.detail.classList.contains("open")) closeGameDetails();
-        });
+			if (event.key !== "Escape") return;
+
+			// Cerrar primero la colección, si está abierta
+			if (el.collectionDetail.classList.contains("open")) {
+				closeCollectionDetail();
+				return;
+			}
+
+			// Cerrar detalle de emulador o instalador
+			if (el.platformDetail.classList.contains("open")) {
+				closePlatformDetail();
+				return;
+			}
+
+			// Cerrar detalle individual del videojuego
+			if (el.detail.classList.contains("open")) {
+				closeGameDetails();
+			}
+		});
         el.cartButton.addEventListener("click", () => window.FRIKAZO_CART?.open());
         el.gamesGrid.addEventListener("click", event => {
             const card = event.target.closest(".sg-game-card");

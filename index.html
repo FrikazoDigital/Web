@@ -274,37 +274,60 @@
 
 			</div>
 
-			<!-- VISTA INTERNA DE UNA PLATAFORMA -->
+			<!-- VISTA PRINCIPAL: DETALLE DE EMULADOR O INSTALADOR -->
 			<div id="smartGamesPlatformView" hidden>
+			</div>
 
-				<button type="button" id="backToSmartGames" class="sg-back-button">
-					← Volver a Smart Games
-				</button>
+			<!-- MODAL: DETALLE DE EMULADOR O INSTALADOR -->
+			<div id="smartGamesPlatformDetail" class="modal" aria-hidden="true">
+				<div id="smartGamesPlatformDetailOverlay" class="modal-overlay"></div>
 
-				<h2 id="smartGamesPlatformTitle"></h2>
+				<div class="modal-content">
+					<button type="button" id="smartGamesPlatformDetailClose" class="sg-detail-close">✕</button>
 
-				<p id="smartGamesPlatformDescription"></p>
+					<div class="detail-layout">
+						<div class="detail-poster-container">
+							<img id="smartGamesPlatformDetailPoster" src="" alt="">
+						</div>
 
-				<img
-					id="smartGamesPlatformPoster"
-					class="sg-platform-detail-poster"
-					src=""
-					alt=""
-					hidden
-				>
+						<div class="detail-information">
+							<div id="smartGamesPlatformDetailCategory"></div>
 
-				<p id="smartGamesPlatformObservations"></p>
+							<h2 id="smartGamesPlatformDetailTitle"></h2>
 
-				<button type="button" id="smartGamesPlatformAdd" class="sg-primary-button">
-					Agregar al Carrito
-				</button>
+							<div id="smartGamesPlatformDetailFields" class="detail-fields"></div>
 
-				<div id="smartGamesCollectionNotice" class="sg-collection-notice" hidden></div>
+							<p id="smartGamesPlatformDetailObservations"></p>
 
-				<div id="smartGamesGamesGrid" class="sg-game-grid"></div>
+							<div class="detail-cart-actions">
+								<button type="button" id="smartGamesPlatformDetailAdd" class="add-to-cart">
+									Agregar al Carrito
+								</button>
 
-				<div id="smartGamesPagination" class="sg-pagination"></div>
+								<button type="button" id="smartGamesViewCollection">
+									Ver Colección de Juegos
+								</button>
+							</div>
 
+							<p id="smartGamesPlatformDetailFeedback" class="cart-feedback" hidden></p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- MODAL: COLECCIÓN DE JUEGOS -->
+			<div id="smartGamesCollectionDetail" class="modal" aria-hidden="true">
+				<div id="smartGamesCollectionDetailOverlay" class="modal-overlay"></div>
+
+				<div class="modal-content">
+					<button type="button" id="smartGamesCollectionDetailClose" class="sg-detail-close">✕</button>
+
+					<h2 id="smartGamesCollectionDetailTitle"></h2>
+
+					<div id="smartGamesCollectionDetailGrid" class="sg-platform-grid"></div>
+
+					<div id="smartGamesCollectionDetailPagination" class="sg-pagination"></div>
+				</div>
 			</div>
 			
 		</section>
@@ -1397,7 +1420,7 @@
     <footer class="footer">
 
         <p>
-            Frikazo Digital - Catalogo de Peliculas y Series
+            Frikazo Digital - Catalogo de Peliculas, Series y Videojuegos.
         </p>
 
     </footer>
