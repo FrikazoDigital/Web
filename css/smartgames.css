@@ -238,20 +238,30 @@
 }
 
 .sg-pagination button {
-    min-width: 38px;
-    padding: 8px 11px;
-    border: 1px solid #D99A00;
-    border-radius: 8px;
-    color: #202020;
-    background: linear-gradient(135deg, #FFD700, #FF9800);
-    cursor: pointer;
+    min-width: 37px;
+    height: 37px;
+    padding: 0 11px;
+
+    background: var(--surface);
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    font-size: 12px;
+    transition: var(--transition);
+}
+
+.sg-pagination button:hover {
+    border-color: var(--primary);
+    color: var(--primary);
 }
 
 .sg-pagination button.active {
-    border-color: #D99A00;
-    background: linear-gradient(135deg, #FF9800, #FFD700);
-    color: #202020;
-    font-weight: 900;
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #111;
+    font-weight: 800;
 }
 
 .sg-pagination button:disabled {
