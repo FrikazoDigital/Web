@@ -856,13 +856,6 @@
 			}
 		});
         el.cartButton.addEventListener("click", () => window.FRIKAZO_CART?.open());
-        el.gamesGrid.addEventListener("click", event => {
-            const card = event.target.closest(".sg-game-card");
-            if (!card || event.target.closest("button")) return;
-            const title = card.querySelector("h4")?.textContent;
-            const game = gamesForPlatform(currentPlatform).find(item => item.Titulo === title);
-            if (game) openGameDetails(game);
-        });
         el.platformGrid.addEventListener("click", event => {
             const card = event.target.closest(".sg-platform-card");
             if (!card || event.target.closest("button")) return;
