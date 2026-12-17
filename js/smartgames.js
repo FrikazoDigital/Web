@@ -7,7 +7,7 @@
     "use strict";
 
     const CONFIG = window.CATALOGO_CONFIG || {};
-    const PAGE_SIZE = Number(CONFIG.SMART_GAMES_PAGE_SIZE) || 24;
+    const PAGE_SIZE = Number(CONFIG.SMART_GAMES_PAGE_SIZE) || 18;
     const JSON_URL = CONFIG.SMART_GAMES_JSON_URL || "SmartGames.json";
     const CATEGORY_ORDER = ["Bronce", "Plata", "Oro", "Diamante"];
 
@@ -559,11 +559,11 @@
 			<span class="detail-field-value">${platform.Abreviatura || "No disponible"}</span>
 		</div>
 		<div class="detail-field">
-			<span class="detail-field-label">Tamaño</span>
+			<span class="detail-field-label">Tamaño (MB)</span>
 			<span class="detail-field-value">${formatSize(platform["Tamaño (MB)"])}</span>
 		</div>
 		<div class="detail-field">
-			<span class="detail-field-label">Videojuegos</span>
+			<span class="detail-field-label">Videojuegos Totales</span>
 			<span class="detail-field-value">${games.length}</span>
 		</div>
 	`;

@@ -402,5 +402,25 @@
     margin-bottom: 18px;
 }
 
+/* Botón morado: Ver Colección de Juegos */
+#smartGamesViewCollection {
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: 9px;
+    color: #fff;
+    font-weight: 700;
+    background: linear-gradient(135deg, #7026A8, #9B45D0);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#smartGamesViewCollection:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(155, 69, 208, 0.35);
+}
+
+
 
 
