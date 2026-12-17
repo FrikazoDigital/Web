@@ -201,10 +201,12 @@
 
 				<label for="smartGamesSearch">Buscar Videojuegos</label>
 
-				<div class="sg-search-box">
+				<div class="search-container sg-search-container">
+
+					<span class="search-icon">⌕</span>
 
 					<input
-						type="text"
+						type="search"
 						id="smartGamesSearch"
 						placeholder="Buscar Videojuegos..."
 						autocomplete="off"
@@ -212,8 +214,20 @@
 
 					<button
 						type="button"
+						id="searchSmartGamesButton"
+						class="search-button"
+						aria-label="Buscar"
+						title="Buscar"
+					>
+						<span class="search-button-icon">🔍</span>
+					</button>
+
+					<button
+						type="button"
 						id="clearSmartGamesSearch"
+						class="clear-search"
 						aria-label="Limpiar búsqueda"
+						title="Limpiar búsqueda"
 					>
 						×
 					</button>

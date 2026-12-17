@@ -619,6 +619,10 @@
                 el.searchResults.hidden = true;
             } else runGlobalSearch();
         });
+		document.getElementById("searchSmartGamesButton").addEventListener("click", () => {
+			searchPage = 1;
+			runGlobalSearch();
+		});
         el.clearSearch.addEventListener("click", () => {
             el.search.value = "";
             runGlobalSearch();
