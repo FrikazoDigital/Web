@@ -167,7 +167,7 @@
 }
 
 .sg-banner-card small {
-    color: var(--text-muted);
+    color: var(--text-secondary);
     font-size: .68rem;
 }
 
