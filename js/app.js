@@ -1132,7 +1132,6 @@
 			);
 
 			if (alreadyExists) {
-				alert("Este Producto Ya se Encuentra en tu Carrito.");
 				return false;
 			}
 
