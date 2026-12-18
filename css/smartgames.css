@@ -113,7 +113,7 @@
 .sg-banner-track {
     display: flex;
     width: max-content;
-    animation: sgBannerMove var(--movie-banner-duration) linear infinite;
+    animation: sgBannerMove var(--smartgames-banner-duration) linear infinite;
     will-change: transform;
 }
 

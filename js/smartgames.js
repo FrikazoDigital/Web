@@ -977,7 +977,7 @@
                 const title = document.createElement("span");
                 title.textContent = game.Titulo;
                 const category = document.createElement("small");
-                category.textContent = `${game.Consola || game.Abreviatura} · ${game.Categoria}`;
+                category.textContent = game.Abreviatura || game.Consola || "";
                 button.append(poster, title, category);
                 button.addEventListener("click", () => {
                     setMode(true);
