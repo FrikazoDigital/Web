@@ -1132,7 +1132,6 @@
             if (!isActive) return;
             pausedForCart = true;
             el.section.hidden = true;
-            el.banner.hidden = true;
         },
         onCartClose: () => {
             if (!isActive || !pausedForCart) return;
