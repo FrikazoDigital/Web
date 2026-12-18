@@ -401,6 +401,7 @@
     background: var(--surface-hover);
     font-size: .84rem;
     line-height: 1.5;
+	white-space: pre-line;
 }
 
 .sg-platform-detail-poster[hidden],
@@ -547,7 +548,13 @@
     text-overflow: ellipsis;
 }
 
+#smartGameDetailTrailer {
+    white-space: nowrap;
+}
 
+.sg-detail-content .sg-category-badge {
+    margin-bottom: 12px;
+}
 
 
 

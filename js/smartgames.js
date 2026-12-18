@@ -761,13 +761,13 @@
 		// Mensaje según la categoría
 		if (category === "bronce") {
 			el.detailPurchase.textContent =
-				"Este Videojuego Viene Incluido en la Colección de Juegos de su Consola. Puedes tenerlo al Adquirir el Emulador con su Colección Completa.";
+				"Este Videojuego Viene Incluido en la Colección de Juegos de su Consola.\nPuedes tenerlo al Adquirir el Emulador con su Colección Completa.";
 		} else if (category === "plata" || category === "oro") {
 			el.detailPurchase.textContent =
-				"Juego Individual. Al Adquirirlo el Emulador viene Incluido.";
+				"Juego Individual.\nAl Adquirirlo el Emulador viene Incluido.";
 		} else if (category === "diamante") {
 			el.detailPurchase.textContent =
-				"Juego Individual. Debe Instalarse en el PC.";
+				"Juego Individual.\nDebe Instalarse en el PC.";
 		} else {
 			el.detailPurchase.textContent = "";
 		}
