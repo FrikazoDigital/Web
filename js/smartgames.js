@@ -623,6 +623,7 @@
 		// Botón de carrito
 		el.platformDetailAdd.hidden = !isBronze;
 		el.platformDetailAdd.disabled = false;
+		el.platformDetailAdd.classList.remove("added");
 		el.platformDetailAdd.textContent = "🛒 Agregar al Carrito";
 		el.platformDetailFeedback.hidden = true;
 		el.platformDetailFeedback.textContent = "";
@@ -792,11 +793,6 @@
 				</div>
 			`)
 			.join("");
-			<div class="detail-field">
-				<span class="detail-field-label">${escapeHTML(label)}</span>
-				<span class="detail-field-value">${escapeHTML(String(value))}</span>
-			</div>
-		`).join("");
 
 		// Mensaje según la categoría
 		if (category === "bronce") {
@@ -945,7 +941,7 @@
 
 			el.detailAdd.disabled = true;
 			el.detailAdd.classList.add("added");
-			el.detailAdd.textContent = "¡Agregado al Carrito!";
+			el.detailAdd.textContent = "¡✓ Agregado al Carrito!";
 
 			el.detailFeedback.textContent = "¡Agregado al Carrito Correctamente!";
 			el.detailFeedback.hidden = false;
@@ -1021,7 +1017,7 @@
 
 			el.platformDetailAdd.disabled = true;
 			el.platformDetailAdd.classList.add("added");
-			el.platformDetailAdd.textContent = "¡Agregado al Carrito!";
+			el.platformDetailAdd.textContent = "¡✓ Agregado al Carrito!";
 
 			el.platformDetailFeedback.textContent = "¡Agregado al Carrito Correctamente!";
 			el.platformDetailFeedback.hidden = false;
