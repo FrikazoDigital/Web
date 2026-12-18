@@ -848,7 +848,7 @@
     }
 
     async function initialize() {
-        if (!el.section || !el.smartMode) return;
+        if (!el.section || !el.smartMode || !el.movieMode) return;
         if (el.movieBanner) movieBannerWasHidden = el.movieBanner.hidden;
         el.smartMode.addEventListener("click", () => setMode(true));
         el.movieMode.addEventListener("click", () => setMode(false));
