@@ -804,9 +804,9 @@
 		}
 
 		// Botones según categoría
-		const isBronze = category === "bronce";
+		const hasPlatform = getPlatformForGame(game);
 
-		el.detailEmulator.hidden = !isBronze || !getPlatformForGame(game);
+		el.detailEmulator.hidden = !hasPlatform;
 
 		el.detailAdd.hidden = isBronze;
 		el.detailAdd.disabled = false;
