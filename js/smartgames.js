@@ -764,7 +764,7 @@
 				"Este Videojuego Viene Incluido en la Colección de Juegos de su Consola.\nPuedes tenerlo al Adquirir el Emulador con su Colección Completa.";
 		} else if (category === "plata" || category === "oro") {
 			el.detailPurchase.textContent =
-				"Juego Individual.\nAl Adquirirlo el Emulador viene Incluido.";
+				"Juego Individual.\nAl Adquirirlo, el Emulador viene Incluido.";
 		} else if (category === "diamante") {
 			el.detailPurchase.textContent =
 				"Juego Individual.\nDebe Instalarse en el PC.";
@@ -780,7 +780,7 @@
 		el.detailAdd.hidden = isBronze;
 		el.detailAdd.disabled = false;
 		el.detailAdd.classList.remove("added");
-		el.detailAdd.textContent = "Agregar al Carrito";
+		el.detailAdd.textContent = "🛒 Agregar al Carrito";
 
 		el.detailTrailer.hidden = false;
 
