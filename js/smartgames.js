@@ -385,7 +385,7 @@
             alert("No fue posible conectar Smart Games con el Carrito.");
             return;
         }
-        window.FRIKAZO_CART.addItem(item);
+        return window.FRIKAZO_CART.addItem(item);
     }
 
     function addGameToCart(game) {
@@ -413,7 +413,7 @@
             alert("No fue posible conectar Smart Games con el Carrito.");
             return;
         }
-        window.FRIKAZO_CART.addItem(item);
+        return window.FRIKAZO_CART.addItem(item);
     }
 
     function createGameCard(game, fromSearch = false) {
@@ -930,14 +930,13 @@
         el.detailAdd.addEventListener("click", () => {
 			if (!currentDetailRecord) return;
 
-			const price = priceFor(currentDetailRecord.Categoria);
+			const added = addGameToCart(currentDetailRecord);
 
-			if (price === null || !window.FRIKAZO_CART?.addItem) {
-				addGameToCart(currentDetailRecord);
+			if (!added) {
+				el.detailFeedback.textContent = "Este Videojuego Ya Se Encuentra en tu Carrito.";
+				el.detailFeedback.hidden = false;
 				return;
 			}
-
-			addGameToCart(currentDetailRecord);
 
 			el.detailAdd.disabled = true;
 			el.detailAdd.classList.add("added");
@@ -1006,14 +1005,13 @@
         el.platformDetailAdd.addEventListener("click", () => {
 			if (!currentPlatform) return;
 
-			const price = priceFor(currentPlatform.Categoria);
+			const added = addCollectionToCart(currentPlatform);
 
-			if (price === null || !window.FRIKAZO_CART?.addItem) {
-				addCollectionToCart(currentPlatform);
+			if (!added) {
+				el.platformDetailFeedback.textContent = "Esta Colección Ya Se Encuentra en tu Carrito.";
+				el.platformDetailFeedback.hidden = false;
 				return;
 			}
-
-			addCollectionToCart(currentPlatform);
 
 			el.platformDetailAdd.disabled = true;
 			el.platformDetailAdd.classList.add("added");
