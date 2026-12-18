@@ -289,7 +289,6 @@
 .sg-detail-content .detail-poster-container {
     width: 220px;
     flex: 0 0 220px;
-    cursor: zoom-in;
 }
 .sg-detail-content .detail-layout {
     display: flex;

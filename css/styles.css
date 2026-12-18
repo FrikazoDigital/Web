@@ -1657,7 +1657,7 @@ button {
     display: none;
     position: fixed;
     inset: 0;
-    z-index: 10000;
+    z-index: 10100;
     background: rgba(0, 0, 0, 0.96);
     justify-content: center;
     align-items: center;
