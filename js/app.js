@@ -5963,7 +5963,7 @@
 		
 		// BOTÓN ATRÁS DEL NAVEGADOR O DISPOSITIVO
 
-        window.addEventListener("popstate", () => {
+        window.addEventListener("popstate", (event) => {
 
             // Primero cerrar el visor del póster.
             if (elements.posterViewer.classList.contains("active")) {

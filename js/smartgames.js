@@ -102,7 +102,7 @@
 	// =====================================================
 
 	let smartGamesHistory = [];
-
+	
 	function registerSmartGamesHistory(view) {
 
 		history.pushState(
@@ -113,46 +113,7 @@
 			""
 		);
 
-		smartGamesHistory.push(view);
-
 	}
-
-	function handleSmartGamesBack() {
-
-		if (smartGamesHistory.length === 0) {
-			return false;
-		}
-
-		const view = smartGamesHistory.pop();
-
-		switch (view) {
-
-			case "game":
-				closeGameDetails(true);
-				break;
-
-			case "collection":
-				closeCollectionDetail(true);
-				break;
-
-			case "platform":
-				showMain(true);
-				break;
-
-		}
-
-		return true;
-
-	}
-
-	// Conectar Smart Games con el historial general.
-	window.FRIKAZO_SMARTGAMES = {
-
-		hasOpenView: () => smartGamesHistory.length > 0,
-
-		handleBack: handleSmartGamesBack
-
-	};
 	
     function normalize(value) {
         return String(value ?? "")
@@ -595,7 +556,7 @@
         renderSearchPagination(totalPages, searchPage);
     }
 
-    function openPlatform(platform, selectedCode = null) {
+    function openPlatform(platform, selectedCode = null, registerHistory = true) {
 		currentPlatform = platform;
 		currentPage = 1;
 
@@ -672,7 +633,10 @@
 		// Abrir modal
 		el.platformDetail.classList.add("open");
 		el.platformDetail.setAttribute("aria-hidden", "false");
-		registerSmartGamesHistory("platform");
+
+		if (registerHistory) {
+			registerSmartGamesHistory("platform");
+		}
 		
 	}
 
@@ -1003,18 +967,35 @@
 			window.open(youtubeURL, "_blank");
 		});
 		el.detailEmulator.addEventListener("click", () => {
+
 			if (!currentDetailRecord) return;
 
 			const platform = getPlatformForGame(currentDetailRecord);
 
 			if (!platform) return;
 
-			closeGameDetails();
+			// Cerrar visualmente las fichas anteriores sin retroceder.
+			closeGameDetails(true);
 
 			el.collectionDetail.classList.remove("open");
 			el.collectionDetail.setAttribute("aria-hidden", "true");
 
-			openPlatform(platform);
+			// Sustituir el estado actual del historial.
+			if (smartGamesHistory.length > 0) {
+				smartGamesHistory.pop();
+			}
+
+			history.replaceState(
+				{
+					...(history.state || {}),
+					frikazoSmartGames: "platform"
+				},
+				""
+			);
+
+			// Abrir la ficha del emulador sin crear otra entrada.
+			openPlatform(platform, null, false);
+
 		});
         el.platformDetailAdd.addEventListener("click", () => {
 			if (!currentPlatform) return;
