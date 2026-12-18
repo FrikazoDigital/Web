@@ -1206,7 +1206,8 @@
 				closeGameDetails();
 			}
 			else if (currentView === "collection") {
-				closeCollectionDetail();
+				el.collectionDetail.classList.remove("open");
+				el.collectionDetail.setAttribute("aria-hidden", "true");
 			}
 			else if (currentView === "platform") {
 				showMain();
