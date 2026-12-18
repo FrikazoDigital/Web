@@ -72,14 +72,13 @@
         detailClose: document.getElementById("smartGameDetailClose"),
         detailPoster: document.getElementById("smartGameDetailPoster"),
         detailTitle: document.getElementById("smartGameDetailTitle"),
-        detailEnglish: document.getElementById("smartGameDetailEnglish"),
-        detailConsole: document.getElementById("smartGameDetailConsole"),
+        detailFields: document.getElementById("smartGameDetailFields"),
         detailCategory: document.getElementById("smartGameDetailCategory"),
-        detailSize: document.getElementById("smartGameDetailSize"),
-        detailObservations: document.getElementById("smartGameDetailObservations"),
         detailPurchase: document.getElementById("smartGameDetailPurchase"),
         detailAdd: document.getElementById("smartGameDetailAdd"),
-		detailEmulator: document.getElementById("smartGameDetailEmulator"),
+        detailEmulator: document.getElementById("smartGameDetailEmulator"),
+        detailTrailer: document.getElementById("smartGameDetailTrailer"),
+        detailFeedback: document.getElementById("smartGameDetailFeedback"),
         cartButton: document.getElementById("smartGamesCartButton"),
         searchPagination: document.getElementById("smartGamesSearchPagination")
     };
@@ -714,33 +713,87 @@
 	}
 
     function openGameDetails(game) {
-        currentDetailRecord = game;
-        const poster = getPoster(game, false);
-        el.detailPoster.onerror = () => { el.detailPoster.hidden = true; };
-        el.detailPoster.onload = () => { el.detailPoster.hidden = false; };
-        el.detailPoster.src = poster || "";
-        el.detailPoster.hidden = !poster;
-        el.detailTitle.textContent = game.Titulo || "";
-        el.detailEnglish.textContent = game["Titulo Ingles"] || "";
-        el.detailEnglish.hidden = !game["Titulo Ingles"];
-        el.detailConsole.textContent = game.Consola || game.Abreviatura || "No Disponible";
-        el.detailCategory.textContent = game.Categoria || "No Disponible";
-        el.detailSize.textContent = `Tamaño (MB): ${numberValue(game["Tamaño (MB)"])?.toLocaleString("es-CO") || "No Disponible"}`;
-        el.detailObservations.textContent = game.Observaciones || "";
-        el.detailObservations.hidden = !game.Observaciones;
-		el.detailEmulator.hidden = !getPlatformForGame(game);
-        if (normalize(game.Categoria) === "bronce") {
-            el.detailPurchase.textContent = "Este Videojuego Pertenece a una Coleccion Bronce y No se Ofrece Individualmente. Puedes Adquirir la Coleccion Completa desde la Ficha de su Emulador.";
-            el.detailAdd.hidden = true;
-        } else {
-            el.detailPurchase.textContent = `Compra Individual`;
-            el.detailAdd.hidden = false;
-            el.detailAdd.textContent = "🛒 Agregar al Carrito";
-        }
-        el.detail.classList.add("open");
-        el.detail.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
-    }
+		currentDetailRecord = game;
+
+		const poster = getPoster(game, false);
+
+		el.detailPoster.onerror = () => {
+			el.detailPoster.hidden = true;
+		};
+
+		el.detailPoster.onload = () => {
+			el.detailPoster.hidden = false;
+		};
+
+		el.detailPoster.src = poster || "";
+		el.detailPoster.hidden = !poster;
+
+		el.detailTitle.textContent = game.Titulo || "";
+
+		// Categoría
+		const category = normalize(game.Categoria);
+		const categoryName = game.Categoria || "No Disponible";
+
+		el.detailCategory.innerHTML = `
+			<span class="sg-category-badge sg-category-${category}">
+				${escapeHTML(categoryName)}
+			</span>
+		`;
+
+		// Campos de información
+		const fields = [
+			["Consola", game.Consola || "No Disponible"],
+			["Abreviatura", game.Abreviatura || "No Disponible"],
+			[
+				"Tamaño (MB)",
+				numberValue(game["Tamaño (MB)"])?.toLocaleString("es-CO") || "No Disponible"
+			],
+			["Observaciones", game.Observaciones || "No Disponible"]
+		];
+
+		el.detailFields.innerHTML = fields.map(([label, value]) => `
+			<div class="detail-field">
+				<span class="detail-field-label">${escapeHTML(label)}</span>
+				<span class="detail-field-value">${escapeHTML(String(value))}</span>
+			</div>
+		`).join("");
+
+		// Mensaje según la categoría
+		if (category === "bronce") {
+			el.detailPurchase.textContent =
+				"Este Videojuego Viene Incluido en la Colección de Juegos de su Consola. Puedes tenerlo al Adquirir el Emulador con su Colección Completa.";
+		} else if (category === "plata" || category === "oro") {
+			el.detailPurchase.textContent =
+				"Juego Individual. Al Adquirirlo el Emulador viene Incluido.";
+		} else if (category === "diamante") {
+			el.detailPurchase.textContent =
+				"Juego Individual. Debe Instalarse en el PC.";
+		} else {
+			el.detailPurchase.textContent = "";
+		}
+
+		// Botones según categoría
+		const isBronze = category === "bronce";
+
+		el.detailEmulator.hidden = !isBronze || !getPlatformForGame(game);
+
+		el.detailAdd.hidden = isBronze;
+		el.detailAdd.disabled = false;
+		el.detailAdd.classList.remove("added");
+		el.detailAdd.textContent = "Agregar al Carrito";
+
+		el.detailTrailer.hidden = false;
+
+		// Reiniciar mensaje de confirmación
+		el.detailFeedback.hidden = true;
+		el.detailFeedback.textContent = "";
+
+		// Abrir ficha
+		el.detail.classList.add("open");
+		el.detail.setAttribute("aria-hidden", "false");
+
+		document.body.style.overflow = "hidden";
+	}
 
     function closeGameDetails() {
         el.detail.classList.remove("open");
@@ -827,8 +880,50 @@
         el.detailClose.addEventListener("click", closeGameDetails);
         el.detailOverlay.addEventListener("click", closeGameDetails);
         el.detailAdd.addEventListener("click", () => {
-            if (currentDetailRecord) addGameToCart(currentDetailRecord);
-        });
+			if (!currentDetailRecord) return;
+
+			const price = priceFor(currentDetailRecord.Categoria);
+
+			if (price === null || !window.FRIKAZO_CART?.addItem) {
+				addGameToCart(currentDetailRecord);
+				return;
+			}
+
+			addGameToCart(currentDetailRecord);
+
+			el.detailAdd.disabled = true;
+			el.detailAdd.classList.add("added");
+			el.detailAdd.textContent = "¡Agregado al Carrito!";
+
+			el.detailFeedback.textContent = "¡Agregado al Carrito Correctamente!";
+			el.detailFeedback.hidden = false;
+		});
+		el.detailPoster.addEventListener("click", () => {
+			if (!el.detailPoster.hidden && el.detailPoster.src) {
+				window.FRIKAZO_POSTER_VIEWER.open(
+					el.detailPoster.src,
+					el.detailPoster.alt
+				);
+			}
+		});
+		el.detailTrailer.addEventListener("click", () => {
+			if (!currentDetailRecord) return;
+
+			const title = String(
+				currentDetailRecord.Titulo || ""
+			).trim();
+
+			const consoleAbbreviation = String(
+				currentDetailRecord.Abreviatura || ""
+			).trim();
+
+			const searchText = `${title} ${consoleAbbreviation}`;
+
+			const youtubeURL =
+				`https://www.youtube.com/results?search_query=${encodeURIComponent(searchText)}`;
+
+			window.open(youtubeURL, "_blank");
+		});
 		el.detailEmulator.addEventListener("click", () => {
 			if (!currentDetailRecord) return;
 
@@ -857,7 +952,7 @@
 
 			el.platformDetailAdd.disabled = true;
 			el.platformDetailAdd.classList.add("added");
-			el.platformDetailAdd.textContent = "¡Agregado al Carrito Correctamente!";
+			el.platformDetailAdd.textContent = "¡Agregado al Carrito!";
 
 			el.platformDetailFeedback.textContent = "¡Agregado al Carrito Correctamente!";
 			el.platformDetailFeedback.hidden = false;
