@@ -860,7 +860,101 @@
         }
         return copy;
     }
+	
+	function connectSmartGamesBannerEvents() {
 
+		const track = el.bannerTrack;
+		const banner = el.banner;
+		const windowElement = banner.querySelector(".sg-banner-window");
+
+		if (!track || !windowElement) return;
+
+		let startX = 0;
+		let startTime = 0;
+		let bannerAnimation = null;
+		let bannerDuration = 0;
+		let bannerWidth = 0;
+		let isDragging = false;
+		let suppressBannerClick = false;
+
+		windowElement.addEventListener("click", event => {
+
+			if (suppressBannerClick) {
+				event.preventDefault();
+				event.stopPropagation();
+				suppressBannerClick = false;
+			}
+
+		}, true);
+
+		windowElement.addEventListener("pointerdown", event => {
+
+			if (event.pointerType === "mouse" && event.button !== 0) return;
+
+			bannerAnimation = track.getAnimations()[0];
+
+			if (!bannerAnimation) return;
+
+			const timing = bannerAnimation.effect.getComputedTiming();
+
+			bannerDuration = timing.duration;
+
+			bannerWidth = track.firstElementChild?.getBoundingClientRect().width || 0;
+
+			if (!bannerWidth || !bannerDuration) return;
+
+			startX = event.clientX;
+			startTime = Number(bannerAnimation.currentTime) || 0;
+
+			isDragging = true;
+			suppressBannerClick = false;
+
+			banner.classList.add("is-paused", "is-dragging");
+
+			windowElement.setPointerCapture(event.pointerId);
+
+		});
+
+		windowElement.addEventListener("pointermove", event => {
+
+			if (!isDragging || !bannerAnimation) return;
+
+			const deltaX = event.clientX - startX;
+
+			if (Math.abs(deltaX) > 5) {
+				suppressBannerClick = true;
+			}
+
+			let newTime = startTime - (deltaX / bannerWidth) * bannerDuration;
+
+			newTime = ((newTime % bannerDuration) + bannerDuration) % bannerDuration;
+
+			bannerAnimation.currentTime = newTime;
+
+		});
+
+		const finishDragging = event => {
+
+			if (!isDragging) return;
+
+			isDragging = false;
+
+			banner.classList.remove("is-dragging");
+			banner.classList.remove("is-paused");
+
+			if (bannerAnimation) {
+				bannerAnimation.play();
+			}
+
+		};
+
+		windowElement.addEventListener("pointerup", finishDragging);
+		windowElement.addEventListener("pointercancel", finishDragging);
+
+		windowElement.addEventListener("lostpointercapture", finishDragging);
+
+	}
+	
     function initializeBanner() {
         const perCategory = Number(CONFIG.BANNER_GAMES_PER_CATEGORY) || 10;
         bannerGames = [];
@@ -895,6 +989,7 @@
             return group;
         };
         el.bannerTrack.append(makeGroup(false), makeGroup(true));
+		connectSmartGamesBannerEvents();
     }
 
     async function initialize() {
