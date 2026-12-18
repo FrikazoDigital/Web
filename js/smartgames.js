@@ -773,16 +773,25 @@
 
 		// Campos de información
 		const fields = [
-			["Consola", game.Consola || "No Disponible"],
-			["Abreviatura", game.Abreviatura || "No Disponible"],
-			[
-				"Tamaño (MB)",
-				numberValue(game["Tamaño (MB)"])?.toLocaleString("es-CO") || "No Disponible"
-			],
-			["Observaciones", game.Observaciones || "No Disponible"]
+			["Consola", game.Consola],
+			["Abreviatura", game.Abreviatura],
+			["Tamaño (MB)", numberValue(game["Tamaño (MB)"])?.toLocaleString("es-CO")],
+			["Observaciones", game.Observaciones]
 		];
 
-		el.detailFields.innerHTML = fields.map(([label, value]) => `
+		el.detailFields.innerHTML = fields
+			.filter(([label, value]) =>
+				value !== null &&
+				value !== undefined &&
+				String(value).trim() !== ""
+			)
+			.map(([label, value]) => `
+				<div class="detail-field">
+					<span class="detail-field-label">${escapeHTML(label)}</span>
+					<span class="detail-field-value">${escapeHTML(String(value))}</span>
+				</div>
+			`)
+			.join("");
 			<div class="detail-field">
 				<span class="detail-field-label">${escapeHTML(label)}</span>
 				<span class="detail-field-value">${escapeHTML(String(value))}</span>
