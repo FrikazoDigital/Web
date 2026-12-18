@@ -933,7 +933,7 @@
 			const added = addGameToCart(currentDetailRecord);
 
 			if (!added) {
-				el.detailFeedback.textContent = "Este Videojuego Ya Se Encuentra en tu Carrito.";
+				el.detailFeedback.textContent = "Este Videojuego, Ya está en tu Carrito.";
 				el.detailFeedback.hidden = false;
 				return;
 			}
@@ -1008,7 +1008,7 @@
 			const added = addCollectionToCart(currentPlatform);
 
 			if (!added) {
-				el.platformDetailFeedback.textContent = "Esta Colección Ya Se Encuentra en tu Carrito.";
+				el.platformDetailFeedback.textContent = "Este Emulador, Ya está en tu Carrito.";
 				el.platformDetailFeedback.hidden = false;
 				return;
 			}

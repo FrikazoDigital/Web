@@ -658,7 +658,7 @@
 		if (alreadyExists) {
 
 			elements.cartFeedback.textContent =
-				"Esta Película o Serie Ya está en tu Carrito.";
+				"Esta Película o Serie, Ya está en tu Carrito.";
 
 			elements.cartFeedback.hidden = false;
 
