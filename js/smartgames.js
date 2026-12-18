@@ -813,6 +813,8 @@
 		const hasPlatform = getPlatformForGame(game);
 
 		el.detailEmulator.hidden = !hasPlatform;
+		el.detailEmulator.textContent =
+			game.Tipo === "Instalador" ? "Categoría Instalador" : "Emulador";
 		
 		el.detailAdd.hidden = isBronze;
 		el.detailAdd.disabled = false;
