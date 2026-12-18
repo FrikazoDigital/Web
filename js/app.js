@@ -5177,14 +5177,20 @@
 
 		elements.posterViewer.classList.add("active");
 		
-		if (detailHistoryActive && !posterHistoryActive) {
-            history.pushState(
-                { ...(history.state || {}), frikazoPoster: true },
-                ""
-            );
+		if (
+			(
+				detailHistoryActive ||
+				window.FRIKAZO_SMARTGAMES?.hasOpenView()
+			) &&
+			!posterHistoryActive
+		) {
+			history.pushState(
+				{ ...(history.state || {}), frikazoPoster: true },
+				""
+			);
 
-            posterHistoryActive = true;
-        }
+			posterHistoryActive = true;
+		}
 
 		document.body.style.overflow = "hidden";
 
@@ -5966,6 +5972,11 @@
                 return;
 
             }
+			
+			// Después, gestionar las interfaces de Smart Games.
+			if (window.FRIKAZO_SMARTGAMES?.handleBack(event)) {
+				return;
+			}
 
             // Después cerrar la ficha de detalles.
             if (elements.detailModal.classList.contains("open")) {

@@ -96,7 +96,64 @@
     let movieBannerWasHidden = true;
     let movieViewSnapshot = null;
     let globalSearchResults = [];
+	
+	// =====================================================
+	// CONTROL DEL HISTORIAL - SMART GAMES
+	// =====================================================
 
+	let smartGamesHistory = [];
+
+	function registerSmartGamesHistory(view) {
+
+		history.pushState(
+			{
+				...(history.state || {}),
+				frikazoSmartGames: view
+			},
+			""
+		);
+
+		smartGamesHistory.push(view);
+
+	}
+
+	function handleSmartGamesBack() {
+
+		if (smartGamesHistory.length === 0) {
+			return false;
+		}
+
+		const view = smartGamesHistory.pop();
+
+		switch (view) {
+
+			case "game":
+				closeGameDetails(true);
+				break;
+
+			case "collection":
+				closeCollectionDetail(true);
+				break;
+
+			case "platform":
+				showMain(true);
+				break;
+
+		}
+
+		return true;
+
+	}
+
+	// Conectar Smart Games con el historial general.
+	window.FRIKAZO_SMARTGAMES = {
+
+		hasOpenView: () => smartGamesHistory.length > 0,
+
+		handleBack: handleSmartGamesBack
+
+	};
+	
     function normalize(value) {
         return String(value ?? "")
             .normalize("NFD")
@@ -323,6 +380,7 @@
 
 		el.collectionDetail.classList.add("open");
 		el.collectionDetail.setAttribute("aria-hidden", "false");
+		registerSmartGamesHistory("collection");
 	}
 
     function renderPlatforms() {
@@ -614,10 +672,19 @@
 		// Abrir modal
 		el.platformDetail.classList.add("open");
 		el.platformDetail.setAttribute("aria-hidden", "false");
+		registerSmartGamesHistory("platform");
 		
 	}
 
-    function showMain() {
+    function showMain(fromHistory = false) {
+
+		if (
+			!fromHistory &&
+			smartGamesHistory[smartGamesHistory.length - 1] === "platform"
+		) {
+			history.back();
+			return;
+		}
 		currentPlatform = null;
 
 		// Cerrar modal de detalle de plataforma
@@ -791,16 +858,27 @@
 		// Abrir ficha
 		el.detail.classList.add("open");
 		el.detail.setAttribute("aria-hidden", "false");
-
+		registerSmartGamesHistory("game");
+		
 		document.body.style.overflow = "hidden";
 	}
 
-    function closeGameDetails() {
-        el.detail.classList.remove("open");
-        el.detail.setAttribute("aria-hidden", "true");
-        document.body.style.overflow = "";
-        currentDetailRecord = null;
-    }
+    function closeGameDetails(fromHistory = false) {
+
+		if (
+			!fromHistory &&
+			smartGamesHistory[smartGamesHistory.length - 1] === "game"
+		) {
+			history.back();
+			return;
+		}
+
+		el.detail.classList.remove("open");
+		el.detail.setAttribute("aria-hidden", "true");
+		document.body.style.overflow = "";
+		currentDetailRecord = null;
+
+	}
 
     function shuffle(items) {
         const copy = [...items];
@@ -979,9 +1057,19 @@
 		el.viewCollection.addEventListener("click", openCollectionDetail);
 
 		// Cerrar colección de juegos
-		const closeCollectionDetail = () => {
+		const closeCollectionDetail = (fromHistory = false) => {
+
+			if (
+				!fromHistory &&
+				smartGamesHistory[smartGamesHistory.length - 1] === "collection"
+			) {
+				history.back();
+				return;
+			}
+
 			el.collectionDetail.classList.remove("open");
 			el.collectionDetail.setAttribute("aria-hidden", "true");
+
 		};
 
 		el.collectionDetailClose.addEventListener("click", closeCollectionDetail);
@@ -1082,4 +1170,62 @@
     };
 
     document.addEventListener("DOMContentLoaded", initialize);
+	
+	// =====================================================
+	// CONTROL DEL BOTÓN ATRÁS DEL NAVEGADOR
+	// =====================================================
+
+	function getOpenSmartGamesView() {
+
+		if (el.detail.classList.contains("open")) {
+			return "game";
+		}
+
+		if (el.collectionDetail.classList.contains("open")) {
+			return "collection";
+		}
+
+		if (el.platformDetail.classList.contains("open")) {
+			return "platform";
+		}
+
+		return null;
+
+	}
+
+	window.FRIKAZO_SMARTGAMES = {
+
+		hasOpenView: () => {
+			return getOpenSmartGamesView() !== null;
+		},
+
+		handleBack: (event) => {
+
+			const currentView = getOpenSmartGamesView();
+
+			const previousView =
+				event?.state?.frikazoSmartGames || null;
+
+			// No cerrar otra interfaz si el historial
+			// ya corresponde a la vista que está abierta.
+			if (!currentView || currentView === previousView) {
+				return false;
+			}
+
+			if (currentView === "game") {
+				closeGameDetails();
+			}
+			else if (currentView === "collection") {
+				closeCollectionDetail();
+			}
+			else if (currentView === "platform") {
+				showMain();
+			}
+
+			return true;
+
+		}
+
+	};
+	
 })();
