@@ -455,7 +455,7 @@
     .catalog-mode-button { flex:1; padding:11px 8px; font-size:.83rem; }
     .sg-banner-heading { align-items:flex-start; flex-direction:column; }
     .sg-intro { align-items:flex-start; flex-direction:column; }
-    .sg-banner-heading h2 { font-size:1.2rem; }
+    .sg-banner-heading h2 { font-size:1.05rem; }
     .sg-banner-card,.sg-banner-poster { width:105px; }
     .sg-banner-card { flex-basis:105px; }
     .sg-banner-poster { height:140px; }
