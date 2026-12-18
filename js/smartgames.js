@@ -1174,7 +1174,7 @@
 
 	}
 
-	window.FRIKAZO_SMARTGAMES = {
+	Object.assign(window.FRIKAZO_SMARTGAMES, {
 
 		hasOpenView: () => {
 			return getOpenSmartGamesView() !== null;
@@ -1207,6 +1207,6 @@
 
 		}
 
-	};
+	});
 	
 })();
