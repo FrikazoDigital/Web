@@ -167,7 +167,7 @@
 }
 
 .sg-banner-card small {
-    color: var(--text-secondary);
+    color: var(--primary);
     font-size: .68rem;
 }
 
@@ -453,9 +453,20 @@
 @media(max-width:650px) {
     .catalog-mode-nav { width:100%; gap:6px; }
     .catalog-mode-button { flex:1; padding:11px 8px; font-size:.83rem; }
-    .sg-banner-heading { align-items:flex-start; flex-direction:column; }
-    .sg-intro { align-items:flex-start; flex-direction:column; }
-    .sg-banner-heading h2 { font-size:1.05rem; }
+    .sg-banner-heading {
+		padding: 0 14px 14px;
+		align-items: flex-start;
+		flex-direction: column;
+		gap: 5px;
+	}
+
+	.sg-banner-heading h2 {
+		font-size: 16px;
+	}
+
+	.sg-banner-hint {
+		font-size: 10px;
+	}
     .sg-banner-card,.sg-banner-poster { width:105px; }
     .sg-banner-card { flex-basis:105px; }
     .sg-banner-poster { height:140px; }
