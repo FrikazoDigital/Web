@@ -431,10 +431,20 @@
 		title.textContent = game.Titulo;
 
 		if (fromSearch) {
-			const consoleName = document.createElement("p");
-			consoleName.textContent = game.Consola || game.Abreviatura;
+			const meta = document.createElement("p");
 
-			info.append(title, consoleName);
+			const abbreviation = document.createElement("span");
+			abbreviation.textContent = game.Abreviatura || "";
+
+			const separator = document.createTextNode(" · ");
+
+			const category = document.createElement("span");
+			category.textContent = game.Categoria || "";
+			category.className = `sg-category-badge sg-category-${normalize(game.Categoria)}`;
+
+			meta.append(abbreviation, separator, category);
+
+			info.append(title, meta);
 			card.append(poster, info);
 
 			card.addEventListener("click", () => {
