@@ -639,8 +639,10 @@
 		const platformPoster = getPoster(platform, true);
 		const isBronze = normalize(platform.Categoria) === "bronce";
 
-		// Ocultar vistas principales y resultados de búsqueda
+		// Mantener visible el encabezado de resultados.
 		el.mainView.hidden = false;
+
+		el.searchHeading.hidden = false;
 
 		el.platformGrid.hidden = false;
 		el.platformPagination.hidden = false;
