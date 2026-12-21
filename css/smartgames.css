@@ -690,18 +690,6 @@
     margin-bottom: 18px;
 }
 
-/* =========================================================
-   MODAL SMART GAMES - MANTENER VISIBLE EL ENCABEZADO
-   ========================================================= */
-
-#smartGamesPlatformDetail {
-    align-items: flex-start;
-    padding-top: 150px;
-}
-
-#smartGamesPlatformDetail .modal-overlay {
-    top: 150px;
-}
 
 
 
