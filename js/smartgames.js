@@ -28,7 +28,11 @@
         search: document.getElementById("smartGamesSearch"),
         clearSearch: document.getElementById("clearSmartGamesSearch"),
         searchInfo: document.getElementById("smartGamesSearchInfo"),
-        searchResults: document.getElementById("smartGamesSearchResults"),
+		searchHeading: document.getElementById("smartGamesSearchHeading"),
+		resultsTitle: document.getElementById("smartGamesResultsTitle"),
+		resultsInfo: document.getElementById("smartGamesResultsInfo"),
+		currentPageInfo: document.getElementById("smartGamesCurrentPageInfo"),
+		searchResults: document.getElementById("smartGamesSearchResults"),
         mainView: document.getElementById("smartGamesMainView"),
         platformGrid: document.getElementById("smartGamesPlatformGrid"),
 		platformPagination: document.getElementById("smartGamesPlatformPagination"),
@@ -577,9 +581,24 @@
 
 		el.searchResults.innerHTML = "";
 
-		const totalPages = Math.max(1, Math.ceil(globalSearchResults.length / PAGE_SIZE));
+		const totalResults = globalSearchResults.length;
+		const totalPages = Math.max(1, Math.ceil(totalResults / PAGE_SIZE));
 		const start = (searchPage - 1) * PAGE_SIZE;
 
+		// Mostrar encabezado de resultados.
+		el.searchHeading.hidden = false;
+
+		el.resultsTitle.textContent = "Resultados en el Catálogo";
+
+		el.resultsInfo.textContent = totalResults === 1
+			? "1 resultado encontrado"
+			: totalResults + " resultados encontrados";
+
+		el.currentPageInfo.textContent = totalResults > 0
+			? "Página " + searchPage + " de " + totalPages
+			: "";
+
+		// Mostrar juegos de la página actual.
 		globalSearchResults.slice(start, start + PAGE_SIZE).forEach(game => {
 			el.searchResults.appendChild(createGameCard(game, true));
 		});
@@ -609,6 +628,7 @@
 		el.platformPagination.hidden = false;
 
 		el.searchResults.hidden = true;
+		el.searchHeading.hidden = true;
 		el.searchPagination.hidden = true;
 
 		el.platformView.hidden = true;
@@ -709,6 +729,7 @@
 			runGlobalSearch();
 		} else {
 			el.searchResults.hidden = true;
+			el.searchHeading.hidden = true;
 			el.searchPagination.hidden = true;
 
 			el.platformGrid.hidden = false;
@@ -723,6 +744,7 @@
 
 		if (!query) {
 			el.searchResults.hidden = true;
+			el.searchHeading.hidden = true;
 			el.searchPagination.hidden = true;
 			el.empty.hidden = true;
 			
@@ -774,8 +796,16 @@
 		el.empty.hidden = globalSearchResults.length > 0;
 
 		if (!globalSearchResults.length) {
+
+			el.searchHeading.hidden = false;
+
+			el.resultsTitle.textContent = "Resultados en el Catálogo";
+			el.resultsInfo.textContent = "0 resultados encontrados";
+			el.currentPageInfo.textContent = "";
+
 			el.searchPagination.hidden = true;
 			el.searchResults.innerHTML = "";
+
 			return;
 		}
 
