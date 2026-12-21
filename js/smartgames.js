@@ -564,7 +564,7 @@
             button.classList.toggle("active", active);
             button.addEventListener("click", () => {
                 searchPage = target;
-                renderGlobalSearchPage();
+                renderGlobalSearchPage(true);
             });
             el.searchPagination.appendChild(button);
         };
@@ -646,7 +646,6 @@
 		el.platformPagination.hidden = false;
 
 		el.searchResults.hidden = true;
-		el.searchHeading.hidden = true;
 		el.searchPagination.hidden = true;
 
 		el.platformView.hidden = true;
