@@ -1066,8 +1066,13 @@
         el.smartMode.addEventListener("click", () => setMode(true));
         el.movieMode.addEventListener("click", () => setMode(false));
         el.search.addEventListener("input", () => {
-			searchPage = 1;
-			runGlobalSearch();
+
+			// Mostrar u ocultar el botón para limpiar el buscador.
+			el.clearSearch.classList.toggle(
+				"visible",
+				Boolean(el.search.value.trim())
+			);
+
 		});
 
 		// BUSCAR DESDE EL TECLADO DEL CELULAR
