@@ -593,7 +593,7 @@
 
 	}
 	
-    function renderGlobalSearchPage() {
+    function renderGlobalSearchPage(shouldFocus = false) {
 
 		el.searchResults.innerHTML = "";
 
@@ -621,11 +621,13 @@
 
 		renderSearchPagination(totalPages, searchPage);
 
-		// Desplazarse al comienzo de los resultados.
-		el.searchResults.scrollIntoView({
-			behavior: "smooth",
-			block: "start"
-		});
+		// Desplazarse al comienzo de los resultados solo cuando se solicite.
+		if (shouldFocus) {
+			el.searchHeading.scrollIntoView({
+				behavior: "smooth",
+				block: "start"
+			});
+		}
 
 	}
 
@@ -753,7 +755,7 @@
 		}
 	}
 
-    function runGlobalSearch() {
+    function runGlobalSearch(shouldFocus = false) {
 		const query = normalize(el.search.value.trim());
 
 		el.clearSearch.classList.toggle("visible", Boolean(query));
@@ -827,7 +829,7 @@
 			return;
 		}
 
-		renderGlobalSearchPage();
+		renderGlobalSearchPage(shouldFocus);
 	}
 
     function openGameDetails(game) {
@@ -1091,6 +1093,9 @@
 				Boolean(el.search.value.trim())
 			);
 
+			// Actualizar resultados sin desplazar la pantalla.
+			runGlobalSearch();
+
 		});
 
 		// BUSCAR DESDE EL TECLADO DEL CELULAR
@@ -1099,13 +1104,10 @@
 
 			searchPage = 1;
 
-			runGlobalSearch();
+			runGlobalSearch(true);
 
 			// Ocultar el teclado del celular.
 			el.search.blur();
-
-			// Desplazarse y enfocar los resultados.
-			focusGlobalSearchResults();
 
 		});
 
@@ -1116,13 +1118,10 @@
 
 			searchPage = 1;
 
-			runGlobalSearch();
+			runGlobalSearch(true);
 
 			// Ocultar el teclado del celular.
 			el.search.blur();
-
-			// Desplazarse y enfocar los resultados.
-			focusGlobalSearchResults();
 
 		});
 		
