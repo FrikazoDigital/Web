@@ -557,7 +557,7 @@
     }
 	
 	// =====================================================
-	// ENFOCAR RESULTADOS DE BÚSQUEDA
+	// DESPLAZAR HASTA LOS RESULTADOS DE BÚSQUEDA
 	// =====================================================
 
 	function focusGlobalSearchResults() {
@@ -565,31 +565,34 @@
 		// No hacer nada si el buscador está vacío.
 		if (!el.search.value.trim()) return;
 
-		// Permitir que el contenedor reciba el foco.
-		el.searchResults.setAttribute("tabindex", "-1");
-
 		// Desplazarse hasta los resultados.
 		el.searchResults.scrollIntoView({
 			behavior: "smooth",
 			block: "start"
 		});
 
-		// Dar el foco al contenedor de resultados.
-		el.searchResults.focus({
-			preventScroll: true
-		});
-
 	}
 	
     function renderGlobalSearchPage() {
-        el.searchResults.innerHTML = "";
-        const totalPages = Math.max(1, Math.ceil(globalSearchResults.length / PAGE_SIZE));
-        const start = (searchPage - 1) * PAGE_SIZE;
-        globalSearchResults.slice(start, start + PAGE_SIZE).forEach(game => {
-            el.searchResults.appendChild(createGameCard(game, true));
-        });
-        renderSearchPagination(totalPages, searchPage);
-    }
+
+		el.searchResults.innerHTML = "";
+
+		const totalPages = Math.max(1, Math.ceil(globalSearchResults.length / PAGE_SIZE));
+		const start = (searchPage - 1) * PAGE_SIZE;
+
+		globalSearchResults.slice(start, start + PAGE_SIZE).forEach(game => {
+			el.searchResults.appendChild(createGameCard(game, true));
+		});
+
+		renderSearchPagination(totalPages, searchPage);
+
+		// Desplazarse al comienzo de los resultados.
+		el.searchResults.scrollIntoView({
+			behavior: "smooth",
+			block: "start"
+		});
+
+	}
 
     function openPlatform(platform, selectedCode = null, registerHistory = true) {
 		currentPlatform = platform;
