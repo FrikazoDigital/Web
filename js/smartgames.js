@@ -555,7 +555,32 @@
         }
         addButton("›", page + 1, page === totalPages);
     }
+	
+	// =====================================================
+	// ENFOCAR RESULTADOS DE BÚSQUEDA
+	// =====================================================
 
+	function focusGlobalSearchResults() {
+
+		// No hacer nada si el buscador está vacío.
+		if (!el.search.value.trim()) return;
+
+		// Permitir que el contenedor reciba el foco.
+		el.searchResults.setAttribute("tabindex", "-1");
+
+		// Desplazarse hasta los resultados.
+		el.searchResults.scrollIntoView({
+			behavior: "smooth",
+			block: "start"
+		});
+
+		// Dar el foco al contenedor de resultados.
+		el.searchResults.focus({
+			preventScroll: true
+		});
+
+	}
+	
     function renderGlobalSearchPage() {
         el.searchResults.innerHTML = "";
         const totalPages = Math.max(1, Math.ceil(globalSearchResults.length / PAGE_SIZE));
@@ -1012,21 +1037,39 @@
 			runGlobalSearch();
 		});
 
-		el.search.addEventListener("search", () => {
-			searchPage = 1;
-			runGlobalSearch();
-			el.search.blur();
-		});
+		// BUSCAR DESDE EL TECLADO DEL CELULAR
 
 		el.search.addEventListener("search", () => {
+
 			searchPage = 1;
+
 			runGlobalSearch();
+
+			// Ocultar el teclado del celular.
 			el.search.blur();
+
+			// Desplazarse y enfocar los resultados.
+			focusGlobalSearchResults();
+
 		});
+
+
+		// BOTÓN DE BÚSQUEDA (LUPA)
+
 		document.getElementById("searchSmartGamesButton").addEventListener("click", () => {
+
 			searchPage = 1;
+
 			runGlobalSearch();
+
+			// Ocultar el teclado del celular.
+			el.search.blur();
+
+			// Desplazarse y enfocar los resultados.
+			focusGlobalSearchResults();
+
 		});
+		
         el.clearSearch.addEventListener("click", () => {
             el.search.value = "";
             runGlobalSearch();
