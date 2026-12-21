@@ -349,11 +349,26 @@
 	}
 
     function renderPlatforms() {
+
 		el.platformGrid.innerHTML = "";
 
-		const totalPages = Math.max(1, Math.ceil(platforms.length / PAGE_SIZE));
+		const totalResults = platforms.length;
+		const totalPages = Math.max(1, Math.ceil(totalResults / PAGE_SIZE));
 		const start = (platformPage - 1) * PAGE_SIZE;
 
+		// Mostrar encabezado del catálogo de plataformas.
+		el.searchHeading.hidden = false;
+
+		el.resultsTitle.textContent = "Resultados en el Catálogo";
+
+		el.resultsInfo.textContent = totalResults === 1
+			? "1 resultado encontrado"
+			: totalResults + " resultados encontrados";
+
+		el.currentPageInfo.textContent =
+			"Página " + platformPage + " de " + totalPages;
+
+		// Mostrar plataformas de la página actual.
 		platforms.slice(start, start + PAGE_SIZE).forEach(platform => {
 			el.platformGrid.appendChild(createPlatformCard(platform));
 		});
@@ -364,6 +379,7 @@
 		}, el.platformPagination);
 
 		el.empty.hidden = platforms.length > 0;
+
 	}
 
     function addCollectionToCart(platform) {
@@ -744,12 +760,14 @@
 
 		if (!query) {
 			el.searchResults.hidden = true;
-			el.searchHeading.hidden = true;
 			el.searchPagination.hidden = true;
 			el.empty.hidden = true;
-			
+
+			// Restaurar el catálogo de emuladores e instaladores.
 			el.platformGrid.hidden = false;
 			el.platformPagination.hidden = false;
+
+			renderPlatforms();
 
 			el.searchInfo.textContent = "Puedes Buscar un Videojuego sin importar a que Emulador pertenezca.";
 
