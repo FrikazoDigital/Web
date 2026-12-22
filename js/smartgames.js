@@ -650,7 +650,9 @@
 		const isBronze = normalize(platform.Categoria) === "bronce";
 
 		// Mantener visible el encabezado de resultados.
-		el.mainView.hidden = false;
+		if (!openedFromCart) {
+			el.mainView.hidden = false;
+		}
 
 		el.searchHeading.hidden = false;
 
@@ -1379,12 +1381,14 @@
             if (!isActive || !pausedForCart) return;
             pausedForCart = false;
             el.section.hidden = false;
+			el.mainView.hidden = false;
             el.banner.hidden = !bannerGames.length;
         },
         openItem: item => {
 
 			openedFromCart = true;
 			el.section.hidden = false;
+			el.mainView.hidden = true;
 
 			// Si es un videojuego individual, abrir su ficha.
 			if (item.productType === "individual") {
