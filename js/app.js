@@ -702,7 +702,7 @@
 		elements.cartInfo.textContent =
 			cartItems.length === 1
 				? "Tienes 1 título en tu carrito."
-				: `Tienes ${cartItems.length} Títulos en tu Carrito.`;
+				: `Tienes ${cartItems.length} títulos en tu carrito.`;
 
 		elements.emptyCart.hidden = cartItems.length > 0;
 		elements.cartList.hidden = cartItems.length === 0;
@@ -724,25 +724,46 @@
 			if (item.type === "smartgame" && item.posterUrl) {
 
 				const image = document.createElement("img");
+
 				image.src = item.posterUrl;
 				image.alt = item.title;
 				image.loading = "lazy";
 
 				posterContainer.appendChild(image);
 
+				// INDICADOR DE AMPLIACIÓN
+				const zoomHint = document.createElement("span");
+
+				zoomHint.className = "poster-zoom-hint";
+
+				zoomHint.innerHTML = `
+					<svg viewBox="0 0 24 24" aria-hidden="true">
+						<circle cx="10.8" cy="10.8" r="6.8"></circle>
+						<path d="m16 16 5 5"></path>
+						<path d="M10.8 7.5v6.6"></path>
+						<path d="M7.5 10.8h6.6"></path>
+					</svg>
+				`;
+
+				posterContainer.appendChild(zoomHint);
+
 			} else if (movie) {
 
 				const poster = getMoviePoster(movie);
 
 				if (poster) {
+
 					const image = document.createElement("img");
+
 					image.src = poster;
 					image.alt = movie.Titulo;
+
 					posterContainer.appendChild(image);
 
-					// INDICADOR DE AMPLIACIÓN
 					const zoomHint = document.createElement("span");
+
 					zoomHint.className = "poster-zoom-hint";
+
 					zoomHint.innerHTML = `
 						<svg viewBox="0 0 24 24" aria-hidden="true">
 							<circle cx="10.8" cy="10.8" r="6.8"></circle>
@@ -772,31 +793,57 @@
 			information.className = "cart-item-information";
 
 			const title = document.createElement("h4");
-
-			title.textContent = item.title;
-
 			const genre = document.createElement("p");
+			const year = document.createElement("p");
 
 			if (item.type === "smartgame") {
 
-				genre.textContent =
-					`${item.productType === "collection" ? "Coleccion Completa" : "Videojuego Individual"} · ${item.platform || "Plataforma No Disponible"}`;
+				if (item.productType === "collection") {
+
+					// EMULADOR
+					title.textContent = `Emulador (${item.title})`;
+
+					genre.textContent =
+						`${item.abbreviation || "N/D"} · ${item.category || "Categoría No Disponible"}`;
+
+					year.textContent =
+						`${item.totalGames ??} Juegos Totales`;
+
+				} else {
+
+					// JUEGO INDIVIDUAL
+					title.textContent = item.title;
+
+					if (item.category === "Diamante") {
+
+						genre.textContent = "Instalador en PC";
+						year.textContent = "Diamante";
+
+					} else {
+
+						genre.textContent =
+							`Emulador (${item.abbreviation || "N/D"})`;
+
+						year.textContent =
+							item.category || "Categoría No Disponible";
+
+					}
+
+				}
 
 			} else {
 
+				title.textContent = item.title;
+
 				genre.textContent = movie
-					? movie.Genero || "Genero No Disponible"
+					? movie.Genero || "Género No Disponible"
 					: "No Disponible en el Catálogo";
 
-			}
-
-			const year = document.createElement("p");
-
-			year.textContent = item.type === "smartgame"
-				? `Categoría: ${item.category || "No Disponible"}`
-				: movie
+				year.textContent = movie
 					? movie["Año"] || "Año No Disponible"
 					: "";
+
+			}
 
 			information.appendChild(title);
 			information.appendChild(genre);
@@ -805,18 +852,58 @@
 				information.appendChild(year);
 			}
 
+			// ABRIR FICHA DE SMART GAMES
+			if (item.type === "smartgame") {
+
+				cartItem.style.cursor = "pointer";
+
+				cartItem.setAttribute("role", "button");
+				cartItem.setAttribute("tabindex", "0");
+
+				const openSmartGame = () => {
+
+					window.FRIKAZO_SMARTGAMES?.openItem?.(item);
+
+				};
+
+				cartItem.addEventListener("click", event => {
+
+					if (event.target.closest(".remove-cart-item")) {
+						return;
+					}
+
+					openSmartGame();
+
+				});
+
+				cartItem.addEventListener("keydown", event => {
+
+					if (
+						event.key === "Enter" ||
+						event.key === " "
+					) {
+
+						event.preventDefault();
+						openSmartGame();
+
+					}
+
+				});
+
+			}
+
 			// BOTÓN ELIMINAR
 			const removeButton = document.createElement("button");
 
 			removeButton.type = "button";
-
 			removeButton.className = "remove-cart-item";
-
 			removeButton.textContent = "×";
-
 			removeButton.title = "Eliminar del Carrito";
 
-			removeButton.setAttribute("aria-label", "Eliminar " + item.title);
+			removeButton.setAttribute(
+				"aria-label",
+				"Eliminar " + item.title
+			);
 
 			removeButton.dataset.cartKey = item.key;
 

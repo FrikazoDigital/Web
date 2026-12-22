@@ -407,6 +407,7 @@
             sizeMB: numberValue(platform["Tamaño (MB)"]),
             price,
             posterUrl: getPoster(platform, true),
+			totalGames: getGameCount(platform),
             code: platform.Codigo
         };
         if (!window.FRIKAZO_CART?.addItem) {
@@ -1358,13 +1359,40 @@
             el.banner.hidden = !bannerGames.length;
         },
         openItem: item => {
-            const platform = platforms.find(p => platformKey(p.Abreviatura) === platformKey(item.abbreviation));
-            window.FRIKAZO_CART?.close();
-            if (platform) {
-                setMode(true);
-                openPlatform(platform, item.productType === "individual" ? item.code : null);
-            }
-        }
+
+			window.FRIKAZO_CART?.close();
+
+			setMode(true);
+
+			// Si es un videojuego individual, abrir su ficha.
+			if (item.productType === "individual") {
+
+				const game = allRecords.find(record =>
+					record.Tipo === "Juego" &&
+					String(record.Codigo) === String(item.code)
+				);
+
+				if (game) {
+					openGameDetails(game);
+				}
+
+				return;
+			}
+
+			// Si es una colección, abrir la ficha del emulador.
+			if (item.productType === "collection") {
+
+				const platform = platforms.find(p =>
+					platformKey(p.Abreviatura) === platformKey(item.abbreviation)
+				);
+
+				if (platform) {
+					openPlatform(platform);
+				}
+
+			}
+
+		}
     };
 
     document.addEventListener("DOMContentLoaded", initialize);
