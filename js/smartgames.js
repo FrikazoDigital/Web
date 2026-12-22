@@ -748,7 +748,7 @@
 			runGlobalSearch();
 		} else {
 			el.searchResults.hidden = true;
-			el.searchHeading.hidden = true;
+			/*el.searchHeading.hidden = true;*/
 			el.searchPagination.hidden = true;
 
 			el.platformGrid.hidden = false;
