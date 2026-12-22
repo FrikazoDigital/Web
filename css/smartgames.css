@@ -173,7 +173,7 @@
 }
 
 .sg-banner-card:hover .sg-banner-poster {
-    outline: 2px solid #22a66a;
+    outline: none;
     transform: translateY(-3px);
 }
 
