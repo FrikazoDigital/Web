@@ -954,6 +954,7 @@
     function closeGameDetails(fromHistory = false) {
 
 		if (
+			!openedFromCart &&
 			!fromHistory &&
 			smartGamesHistory[smartGamesHistory.length - 1] === "game"
 		) {
