@@ -328,7 +328,15 @@
 		renderPagination(
 			totalPages,
 			page,
-			nextPage => renderCollectionGames(games, nextPage),
+			nextPage => {
+				renderCollectionGames(games, nextPage);
+
+				// Desplazarse al comienzo del título de la colección.
+				el.collectionDetailTitle.scrollIntoView({
+					behavior: "smooth",
+					block: "start"
+				});
+			},
 			el.collectionDetailPagination
 		);
 	}
