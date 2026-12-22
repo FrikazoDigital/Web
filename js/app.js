@@ -807,7 +807,7 @@
 						`${item.abbreviation || "N/D"} · ${item.category || "Categoría No Disponible"}`;
 
 					year.textContent =
-						`${item.totalGames ??} Juegos Totales`;
+						`${item.totalGames} Juegos Totales`;
 
 				} else {
 
