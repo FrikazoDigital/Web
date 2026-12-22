@@ -801,7 +801,7 @@
 				if (item.productType === "collection") {
 
 					// EMULADOR
-					title.textContent = `Emulador (${item.title})`;
+					title.textContent = `Emulador ${item.platform}`;
 
 					genre.textContent =
 						`${item.abbreviation || "N/D"} · ${item.category || "Categoría No Disponible"}`;
@@ -822,7 +822,7 @@
 					} else {
 
 						genre.textContent =
-							`Emulador (${item.abbreviation || "N/D"})`;
+							`Emulador ${item.abbreviation || "N/D"}`;
 
 						year.textContent =
 							item.category || "Categoría No Disponible";
