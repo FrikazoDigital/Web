@@ -822,7 +822,7 @@
 					} else {
 
 						genre.textContent =
-							`Emulador ${item.abbreviation || "N/D"}`;
+							`Emulador ${item.platform || "N/D"}`;
 
 						year.textContent =
 							item.category || "Categoría No Disponible";

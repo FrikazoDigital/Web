@@ -97,6 +97,7 @@
     let pausedForCart = false;
     let currentDetailRecord = null;
     let bannerGames = [];
+	let openedFromCart = false;
     let movieBannerWasHidden = true;
     let movieViewSnapshot = null;
     let globalSearchResults = [];
@@ -728,7 +729,24 @@
 	}
 
     function showMain(fromHistory = false) {
+		
+		if (openedFromCart) {
 
+			openedFromCart = false;
+
+			el.platformDetail.classList.remove("open");
+			el.platformDetail.setAttribute("aria-hidden", "true");
+
+			el.collectionDetail.classList.remove("open");
+			el.collectionDetail.setAttribute("aria-hidden", "true");
+
+			el.section.hidden = true;
+
+			currentPlatform = null;
+
+			return;
+		}
+		
 		if (
 			!fromHistory &&
 			smartGamesHistory[smartGamesHistory.length - 1] === "platform"
@@ -947,7 +965,11 @@
 		el.detail.setAttribute("aria-hidden", "true");
 		document.body.style.overflow = "";
 		currentDetailRecord = null;
-
+		
+		if (openedFromCart && !fromHistory) {
+			openedFromCart = false;
+			el.section.hidden = true;
+		}
 	}
 
     function shuffle(items) {
@@ -1360,9 +1382,8 @@
         },
         openItem: item => {
 
-			window.FRIKAZO_CART?.close();
-
-			setMode(true);
+			openedFromCart = true;
+			el.section.hidden = false;
 
 			// Si es un videojuego individual, abrir su ficha.
 			if (item.productType === "individual") {
