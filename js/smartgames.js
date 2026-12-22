@@ -26,6 +26,8 @@
         collection: document.getElementById("myCollectionSection"),
         cart: document.getElementById("cartSection"),
         search: document.getElementById("smartGamesSearch"),
+		searchPanel: document.querySelector(".sg-search-panel"),
+		cartButton: document.getElementById("smartGamesCartButton"),
         clearSearch: document.getElementById("clearSmartGamesSearch"),
         searchInfo: document.getElementById("smartGamesSearchInfo"),
 		searchHeading: document.getElementById("smartGamesSearchHeading"),
@@ -1382,6 +1384,8 @@
             pausedForCart = false;
             el.section.hidden = false;
 			el.mainView.hidden = false;
+			el.searchPanel.hidden = false;
+			el.cartButton.hidden = false;
             el.banner.hidden = !bannerGames.length;
         },
         openItem: item => {
@@ -1389,6 +1393,8 @@
 			openedFromCart = true;
 			el.section.hidden = false;
 			el.mainView.hidden = true;
+			el.searchPanel.hidden = true;
+			el.cartButton.hidden = true;
 
 			// Si es un videojuego individual, abrir su ficha.
 			if (item.productType === "individual") {
