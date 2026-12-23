@@ -751,6 +751,7 @@
 			el.collectionDetail.classList.remove("open");
 			el.collectionDetail.setAttribute("aria-hidden", "true");
 
+			el.section.classList.remove("sg-item-from-cart");
 			el.section.hidden = true;
 
 			currentPlatform = null;
