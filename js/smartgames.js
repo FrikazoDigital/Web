@@ -112,6 +112,8 @@
 	
 	function registerSmartGamesHistory(view) {
 
+		smartGamesHistory.push(view);
+
 		history.pushState(
 			{
 				...(history.state || {}),
@@ -1474,6 +1476,10 @@
 
 			const previousView =
 				event?.state?.frikazoSmartGames || null;
+			
+			if (smartGamesHistory.length > 0) {
+				smartGamesHistory.pop();
+			}
 
 			// No cerrar otra interfaz si el historial
 			// ya corresponde a la vista que está abierta.
