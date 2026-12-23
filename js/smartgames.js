@@ -1390,6 +1390,7 @@
         onCartClose: () => {
             if (!isActive || !pausedForCart) return;
             pausedForCart = false;
+			el.section.classList.remove("sg-item-from-cart");
             el.section.hidden = false;
 			el.mainView.hidden = false;
 			el.searchPanel.hidden = false;
