@@ -233,7 +233,9 @@
         el.section.hidden = !active;
         el.banner.hidden = !active || !bannerGames.length;
         if (active) {
-            if (!wasActive) {
+			const returningToCart = el.cart && !el.cart.hidden;
+
+			if (!wasActive) {
                 movieBannerWasHidden = el.movieBanner.hidden;
                 movieViewSnapshot = {
                     hero: el.hero?.hidden ?? false,
@@ -248,6 +250,8 @@
 			el.mainView.hidden = false;
 			el.searchPanel.hidden = false;
 			el.cartButton.hidden = false;
+			pausedForCart = returningToCart;
+			el.section.hidden = returningToCart;
             el.movieBanner.hidden = true;
             if (el.hero) el.hero.hidden = true;
             if (el.filters) el.filters.hidden = true;
@@ -255,7 +259,7 @@
             if (el.upcoming) el.upcoming.hidden = true;
             if (el.random) el.random.hidden = true;
             if (el.collection) el.collection.hidden = true;
-            if (el.cart) el.cart.hidden = true;
+            if (el.cart) el.cart.hidden = !returningToCart;
         } else if (wasActive) {
             el.movieBanner.hidden = movieBannerWasHidden;
             if (movieViewSnapshot) {
