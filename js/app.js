@@ -816,7 +816,16 @@
 
 					if (item.category === "Diamante") {
 
-						genre.textContent = "Instalador en PC";
+						if (normalize(item.platform) === "celulargaming") {
+
+							genre.textContent = "Emulador en Celular";
+
+						} else {
+
+							genre.textContent = "Instalador en PC";
+
+						}
+
 						year.textContent = "Diamante";
 
 					} else {

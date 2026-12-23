@@ -931,6 +931,12 @@
 		} else if (category === "plata" || category === "oro") {
 			el.detailPurchase.textContent =
 				"Juego Individual.\nAl Adquirirlo, el Emulador viene Incluido.";
+		} else if (
+			category === "diamante" &&
+			normalize(getPlatformForGame(game)?.Titulo) === "celulargaming"
+		) {
+			el.detailPurchase.textContent =
+				"Juego Individual.\nAl Adquirirlo, el Emulador viene Incluido.";
 		} else if (category === "diamante") {
 			el.detailPurchase.textContent =
 				"Juego Individual.\nDebe Instalarse en el PC.";
