@@ -47,7 +47,7 @@
 
 .sg-banner {
     width: 100%;
-    margin: 22px auto 2px;
+    margin: 22px auto 8px;
     padding: 20px 0 18px;
 
     background:
@@ -591,6 +591,14 @@
     .sg-search-heading p {
         font-size: 13px;
     }
+	
+	.smartgames-section.sg-item-from-cart {
+        padding: 18px 0 55px;
+    }
+	
+	.sg-banner {
+		margin-bottom: 2px;
+	}
 }
 
 /* AJUSTE RESPONSIVE DE EMULADOR / INSTALADOR Y CATEGORÍA */
@@ -698,11 +706,6 @@
     padding: 0;
 }
 
-@media (max-width: 650px) {
-    .smartgames-section.sg-item-from-cart {
-        padding: 18px 0 55px;
-    }
-}
 
 
 
