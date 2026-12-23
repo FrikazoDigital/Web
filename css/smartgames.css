@@ -694,6 +694,12 @@
     padding: 0;
 }
 
+@media (max-width: 650px) {
+    .smartgames-section.sg-item-from-cart {
+        padding: 18px 0 55px;
+    }
+}
+
 
 
 
