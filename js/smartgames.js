@@ -245,6 +245,9 @@
                     cart: el.cart?.hidden ?? true
                 };
             }
+			el.mainView.hidden = false;
+			el.searchPanel.hidden = false;
+			el.cartButton.hidden = false;
             el.movieBanner.hidden = true;
             if (el.hero) el.hero.hidden = true;
             if (el.filters) el.filters.hidden = true;
