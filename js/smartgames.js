@@ -763,7 +763,7 @@
 		
 		if (
 			!fromHistory &&
-			smartGamesHistory[smartGamesHistory.length - 1] === "platform"
+			history.state?.frikazoSmartGames === "platform"
 		) {
 			history.back();
 			return;
@@ -970,7 +970,7 @@
 		if (
 			!openedFromCart &&
 			!fromHistory &&
-			smartGamesHistory[smartGamesHistory.length - 1] === "game"
+			history.state?.frikazoSmartGames === "game"
 		) {
 			history.back();
 			return;
@@ -1476,10 +1476,6 @@
 
 			const previousView =
 				event?.state?.frikazoSmartGames || null;
-			
-			if (smartGamesHistory.length > 0) {
-				smartGamesHistory.pop();
-			}
 
 			// No cerrar otra interfaz si el historial
 			// ya corresponde a la vista que está abierta.
