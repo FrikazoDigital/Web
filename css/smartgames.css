@@ -182,7 +182,11 @@
     to { transform: translateX(-50%); }
 }
 
-.smartgames-section { width:100%; padding:18px 0 55px; animation:sgFadeIn .35s ease; }
+.smartgames-section {
+    width:100%;
+    padding:8px 0 55px;
+    animation:sgFadeIn .35s ease;
+}
 @keyframes sgFadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
 .sg-intro { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:24px; }
 .sg-cart-button {
