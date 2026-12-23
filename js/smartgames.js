@@ -1391,15 +1391,20 @@
             el.section.hidden = true;
         },
         onCartClose: () => {
-            if (!isActive || !pausedForCart) return;
-            pausedForCart = false;
+			if (!isActive || !pausedForCart) return;
+
+			pausedForCart = false;
+			openedFromCart = false;
+
 			el.section.classList.remove("sg-item-from-cart");
-            el.section.hidden = false;
+			el.section.hidden = false;
+
 			el.mainView.hidden = false;
 			el.searchPanel.hidden = false;
 			el.cartButton.hidden = false;
-            el.banner.hidden = !bannerGames.length;
-        },
+
+			el.banner.hidden = !bannerGames.length;
+		},
         openItem: item => {
 
 			openedFromCart = true;
