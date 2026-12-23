@@ -980,6 +980,7 @@
 		
 		if (openedFromCart && !fromHistory) {
 			openedFromCart = false;
+			el.section.classList.remove("sg-item-from-cart");
 			el.section.hidden = true;
 		}
 	}
@@ -1399,6 +1400,7 @@
 
 			openedFromCart = true;
 			el.section.hidden = false;
+			el.section.classList.add("sg-item-from-cart");
 			el.mainView.hidden = true;
 			el.searchPanel.hidden = true;
 			el.cartButton.hidden = true;
