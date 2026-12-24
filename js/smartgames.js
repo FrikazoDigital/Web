@@ -950,7 +950,9 @@
 
 		el.detailEmulator.hidden = !hasPlatform;
 		el.detailEmulator.textContent =
-			game.Tipo === "Instalador" ? "Categoría Instalador" : "Emulador";
+			normalize(getPlatformForGame(game)?.Titulo) === "pcgaming"
+				? "Juegos PC Gaming"
+				: "Emulador";
 		
 		el.detailAdd.hidden = isBronze;
 		el.detailAdd.disabled = false;

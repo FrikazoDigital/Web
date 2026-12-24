@@ -986,8 +986,8 @@
 				return "No disponible";
 			}
 
-			if (size >= 1024) {
-				return `${(size / 1024).toFixed(2)} GB`;
+			if (size >= 1000) {
+				return `${(size / 1000).toFixed(2)} GB`;
 			}
 
 			return `${Math.round(size)} MB`;
