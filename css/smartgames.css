@@ -441,10 +441,9 @@
 }
 
 .sg-detail-close:hover {
-    border-color: #269b67;
-    color: #fff;
-    background: #12613e;
-    transform: rotate(90deg);
+    background: var(--primary);
+    color: #111;
+    /*transform: rotate(90deg);*/
 }
 
 .sg-detail-purchase { margin:18px 0; padding:13px; border-radius:10px; background:var(--surface); }
