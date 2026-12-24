@@ -1121,7 +1121,7 @@
 					chaptersText +
 					yearText +
 					`   💾 Peso: ${sizeText}\n` +
-					`   💰 Valor: ${priceText}\n` +
+					`   💵 Valor: ${priceText}\n` +
 					`   🎟️ Tickets: ${ticketsText}`;
 
 			})
@@ -1138,9 +1138,10 @@
 			`${movieList}\n\n` +
 			`🎬 Productos Totales: ${cartItems.length}\n` +
 			`💾 Peso Total: ${totalSizeText}\n` +
-			`💰 Valor Total: ${totalPriceText}\n` +
+			`💵 Valor Total: ${totalPriceText}\n` +
 			`🎟️ Tickets Totales: ${(missingPrices || missingTickets) ? "No Disponible" : totalTickets.toLocaleString("es-CO")}\n\n` +
-			`📢 Recuerda Ver los Combos y Promociones Vigentes para Aplicar a Descuentos !!!` +
+			`📢 Recuerda Ver los Combos y Promociones Vigentes para Aplicar a Descuentos !!!\n\n` +
+			`🏦 El Pago puede realizarse a través de Nequi, Daviplata o Breve` +
 			(missingSizes
 				? `\n⚠️ Algunos Tamaños no están Disponibles en el Catálogo.`
 				: "") +
