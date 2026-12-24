@@ -4673,6 +4673,36 @@ html {
     scrollbar-gutter: stable;
 }
 
+/* =====================================================
+   AJUSTE DE UNA SOLA LÍNEA EN LAS TARJETAS DEL CATÁLOGO
+   ===================================================== */
+
+.catalog-grid .movie-info {
+    min-width: 0;
+    width: 100%;
+}
+
+.catalog-grid .movie-meta {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    white-space: nowrap;
+    min-width: 0;
+    width: 100%;
+}
+
+.catalog-grid .movie-meta span {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.catalog-grid .movie-genre {
+    display: inline-block;
+    max-width: 100%;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
 
 
 

@@ -3750,7 +3750,54 @@
 		return genreColors.get(genre);
 
 	}
+	
+	// =====================================================
+	// AJUSTAR TEXTO A UNA SOLA LÍNEA EN EL CATÁLOGO
+	// =====================================================
 
+	function fitMovieInfoText(info) {
+
+		if (!info || !info.closest(".catalog-grid")) return;
+
+		const meta = info.querySelector(".movie-meta");
+		const genre = info.querySelector(".movie-genre");
+
+		function fitElement(element, baseSize, minSize) {
+
+			if (!element) return;
+
+			element.style.fontSize = baseSize + "px";
+
+			let currentSize = baseSize;
+
+			while (
+				element.scrollWidth > element.clientWidth &&
+				currentSize > minSize
+			) {
+				currentSize -= 0.5;
+				element.style.fontSize = currentSize + "px";
+			}
+		}
+
+		fitElement(meta, 11, 7);
+		fitElement(genre, 10, 7);
+	}
+
+
+	// Reajustar los textos cuando cambia el ancho de pantalla
+	if (!window.movieInfoResizeListener) {
+
+		window.movieInfoResizeListener = true;
+
+		window.addEventListener("resize", () => {
+
+			document
+				.querySelectorAll(".catalog-grid .movie-info")
+				.forEach(info => fitMovieInfoText(info));
+
+		});
+	}
+	
     function createMovieCard(movie) {
 		
 		// Identificar si pertenece a Próximamente.
@@ -4200,6 +4247,12 @@
 			/*posterContainer.appendChild(genre);*/
 
 		}
+		
+		// Ajustar automáticamente el texto si la ficha pertenece
+		// al catálogo principal
+		requestAnimationFrame(() => {
+			fitMovieInfoText(info);
+		});
 
         card.appendChild(posterContainer);
         card.appendChild(info);
