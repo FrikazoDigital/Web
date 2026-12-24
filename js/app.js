@@ -1018,7 +1018,13 @@
 					: "No Disponible";
 
 				const genre = isSmartGame
-					? `${item.productType === "collection" ? "Coleccion Completa" : "Videojuego Individual"} · ${item.platform || "Plataforma No Disponible"} · ${item.category || "Categoría No Disponible"}`
+					? item.productType === "collection"
+						? `🎮 Total Juegos: ${item.totalGames ?? "No Disponible"}`
+						: normalize(item.platform) === "pcgaming"
+							? "💻 Instalador en PC · Diamante"
+							: normalize(item.platform) === "celulargaming"
+								? "📱 Emulador en Celular · Diamante"
+								: `🎮 Emulador: ${item.platform || "No Disponible"} · ${item.category || "No Disponible"}`
 					: movie
 						? movie.Genero || "No Disponible"
 						: "No Disponible";
@@ -1102,8 +1108,16 @@
 					? ""
 					: `   📅 Año: ${year}\n`;
 
-				return `${index + 1}. ${item.title}\n` +
-					`   🎭 Género: ${genre}\n` +
+				const orderTitle = isSmartGame && item.productType === "collection"
+					? `🎮 Emulador ${item.platform || "Consola No Disponible"}`
+					: item.title;
+
+				const detailsText = isSmartGame
+					? `   ${genre}\n`
+					: `   🎭 Género: ${genre}\n`;
+
+				return `${index + 1}. ${orderTitle}\n` +
+					detailsText +
 					chaptersText +
 					yearText +
 					`   💾 Peso: ${sizeText}\n` +
