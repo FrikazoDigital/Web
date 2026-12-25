@@ -665,9 +665,9 @@
 			el.mainView.hidden = false;
 		}
 
-		el.searchHeading.hidden = openedFromCart;
-		el.platformGrid.hidden = openedFromCart;
-		el.platformPagination.hidden = openedFromCart;
+		el.searchHeading.hidden = false;
+		el.platformGrid.hidden = false;
+		el.platformPagination.hidden = false;
 
 		el.searchResults.hidden = true;
 		el.searchPagination.hidden = true;
